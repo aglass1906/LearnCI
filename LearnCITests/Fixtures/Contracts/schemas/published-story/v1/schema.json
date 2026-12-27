@@ -11,202 +11,1423 @@
     "content_hash",
     "published_at",
     "metadata",
+    "chapters",
+    "characters",
     "text_units",
+    "layout",
     "audio_manifest",
+    "podcast",
     "learning_manifest",
     "lineage"
   ],
   "properties": {
     "published_format_version": {
       "type": "integer",
-      "const": 1,
-      "description": "Must be 1 for Published Story Asset Format V1."
+      "const": 1
     },
     "story_id": {
       "type": "string",
-      "pattern": "^[0-9a-fA-F-]+$|^story_[a-zA-Z0-9_-]+$",
-      "description": "Unique story identifier."
+      "pattern": "^[0-9a-fA-F-]+$|^story_[a-zA-Z0-9_-]+$"
     },
     "content_revision": {
       "type": "integer",
-      "minimum": 1,
-      "description": "Incremented each time learner-visible content changes."
+      "minimum": 1
     },
     "content_hash": {
       "type": "string",
-      "pattern": "^sha256:[0-9a-f]{64}$|^[0-9a-f]{64}$",
-      "description": "SHA-256 hash of canonical learner-visible content."
+      "pattern": "^sha256:[0-9a-f]{64}$"
     },
     "published_at": {
       "type": "string",
-      "format": "date-time",
-      "description": "ISO 8601 timestamp of publication."
+      "format": "date-time"
     },
     "metadata": {
-      "type": "object",
-      "required": ["title", "target_language", "native_language"],
-      "properties": {
-        "title": { "type": "string" },
-        "description": { "type": "string" },
-        "target_language": { "type": "string", "minLength": 2 },
-        "native_language": { "type": "string", "minLength": 2 },
-        "level": { "type": "string" },
-        "story_type": { "type": "string" },
-        "cover_art_url": { "type": "string" },
-        "cover_art_path": { "type": "string" }
+      "$ref": "#/$defs/StoryMetadata"
+    },
+    "chapters": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/PublishedChapter"
+      }
+    },
+    "characters": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/PublishedCharacter"
       }
     },
     "text_units": {
       "type": "array",
       "items": {
-        "type": "object",
-        "required": ["id", "chapter_id", "scene_id", "sequence", "kind", "by_language", "content_hash"],
-        "properties": {
-          "id": { "type": "string", "pattern": "^tu_" },
-          "chapter_id": { "type": "string" },
-          "scene_id": { "type": "string" },
-          "sequence": { "type": "integer", "minimum": 0 },
-          "kind": {
-            "type": "string",
-            "enum": ["dialogue_turn", "narration_sentence", "narration_segment", "caption", "chapter_intro", "reading_matter"]
-          },
-          "speaker_id": { "type": ["string", "null"] },
-          "by_language": {
-            "type": "object",
-            "additionalProperties": {
-              "type": "object",
-              "required": ["text"],
-              "properties": {
-                "text": { "type": "string" }
-              }
-            }
-          },
-          "content_hash": { "type": "string" }
+        "$ref": "#/$defs/TextUnit"
+      }
+    },
+    "layout": {
+      "$ref": "#/$defs/PublishedLayout"
+    },
+    "audio_manifest": {
+      "$ref": "#/$defs/AudioManifest"
+    },
+    "podcast": {
+      "$ref": "#/$defs/PublishedPodcast"
+    },
+    "learning_manifest": {
+      "$ref": "#/$defs/LearningManifest"
+    },
+    "lineage": {
+      "$ref": "#/$defs/StoryLineage"
+    }
+  },
+  "$defs": {
+    "StoryType": {
+      "type": "string",
+      "enum": [
+        "story_book",
+        "audio_story",
+        "interactive_story",
+        "comic_book",
+        "picture_book",
+        "dialogue_story"
+      ]
+    },
+    "AudioStyle": {
+      "type": "string",
+      "enum": [
+        "single",
+        "dramatized"
+      ]
+    },
+    "TextUnitKind": {
+      "type": "string",
+      "enum": [
+        "dialogue_turn",
+        "narration_sentence",
+        "narration_segment",
+        "caption",
+        "chapter_intro",
+        "reading_matter"
+      ]
+    },
+    "SpokenUnitKind": {
+      "type": "string",
+      "enum": [
+        "speaker_turn",
+        "narration_sentence",
+        "narration_segment",
+        "chapter_intro",
+        "reading_matter"
+      ]
+    },
+    "StoryLineageOrigin": {
+      "type": "string",
+      "enum": [
+        "curated",
+        "remix",
+        "personalized_from_learning",
+        "fully_custom"
+      ]
+    },
+    "PublishedImage": {
+      "type": "object",
+      "required": [],
+      "properties": {
+        "url": {
+          "type": "string"
+        },
+        "storage_path": {
+          "type": "string"
+        },
+        "alt": {
+          "type": "string"
         }
       }
     },
-    "audio_manifest": {
+    "StoryMetadata": {
       "type": "object",
-      "required": ["spoken_units", "assets"],
+      "required": [
+        "title",
+        "target_language",
+        "native_language",
+        "story_type",
+        "audio_style"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "target_language": {
+          "type": "string"
+        },
+        "native_language": {
+          "type": "string"
+        },
+        "level": {
+          "type": "string"
+        },
+        "story_type": {
+          "$ref": "#/$defs/StoryType"
+        },
+        "audio_style": {
+          "$ref": "#/$defs/AudioStyle"
+        },
+        "titles_by_language": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "cover_art_url": {
+          "type": "string"
+        },
+        "cover_art_path": {
+          "type": "string"
+        }
+      }
+    },
+    "PublishedChapter": {
+      "type": "object",
+      "required": [
+        "id",
+        "sequence",
+        "chapter_type",
+        "title",
+        "scenes"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "chapter_type": {
+          "type": "string",
+          "enum": [
+            "chapter",
+            "prologue",
+            "epilogue",
+            "front_matter",
+            "back_matter"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "intro_titles": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "image": {
+          "$ref": "#/$defs/PublishedImage"
+        },
+        "scenes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PublishedScene"
+          }
+        }
+      }
+    },
+    "PublishedScene": {
+      "type": "object",
+      "required": [
+        "id",
+        "sequence",
+        "scene_type",
+        "title"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "scene_type": {
+          "type": "string",
+          "enum": [
+            "scene",
+            "chapter_intro",
+            "reading_matter"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "image": {
+          "$ref": "#/$defs/PublishedImage"
+        },
+        "replay_hook": {
+          "$ref": "#/$defs/PublishedReplayHook"
+        }
+      }
+    },
+    "PublishedReplayHook": {
+      "type": "object",
+      "required": [
+        "target_scene_id",
+        "hints"
+      ],
+      "properties": {
+        "target_scene_id": {
+          "type": "string"
+        },
+        "target_text_unit_id": {
+          "type": "string"
+        },
+        "hints": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "PublishedCharacter": {
+      "type": "object",
+      "required": [
+        "speaker_id",
+        "name"
+      ],
+      "properties": {
+        "speaker_id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "portrait": {
+          "$ref": "#/$defs/PublishedImage"
+        }
+      }
+    },
+    "PublishedToken": {
+      "type": "object",
+      "required": [
+        "id",
+        "text",
+        "character_start",
+        "character_end"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "character_start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "character_end": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "description": "Ranges are zero-based, end-exclusive Unicode code-point offsets into the clean text of this language."
+    },
+    "QuotedSpeech": {
+      "type": "object",
+      "required": [
+        "speaker_id",
+        "character_start",
+        "character_end"
+      ],
+      "properties": {
+        "speaker_id": {
+          "type": "string"
+        },
+        "character_start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "character_end": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "LocalizedTextEntry": {
+      "type": "object",
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "tokens": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PublishedToken"
+          }
+        },
+        "quoted_speech": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QuotedSpeech"
+          }
+        }
+      }
+    },
+    "PublishedTwist": {
+      "type": "object",
+      "required": [
+        "ah_ha",
+        "ah_ha_hints"
+      ],
+      "properties": {
+        "ah_ha": {
+          "type": "boolean"
+        },
+        "ah_ha_hints": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "TextUnit": {
+      "type": "object",
+      "required": [
+        "id",
+        "chapter_id",
+        "scene_id",
+        "sequence",
+        "kind",
+        "by_language",
+        "content_hash",
+        "paragraph_start"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^tu_"
+        },
+        "chapter_id": {
+          "type": "string"
+        },
+        "scene_id": {
+          "type": "string"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kind": {
+          "$ref": "#/$defs/TextUnitKind"
+        },
+        "speaker_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "by_language": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/LocalizedTextEntry"
+          }
+        },
+        "content_hash": {
+          "type": "string"
+        },
+        "paragraph_start": {
+          "type": "boolean"
+        },
+        "delivery_cue": {
+          "type": "string"
+        },
+        "tone": {
+          "type": "string"
+        },
+        "twist": {
+          "$ref": "#/$defs/PublishedTwist"
+        }
+      }
+    },
+    "PublishedLayout": {
+      "type": "object",
+      "required": [
+        "version",
+        "reader",
+        "spine",
+        "geometry",
+        "readingMatterPages"
+      ],
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 2
+        },
+        "reader": {
+          "$ref": "#/$defs/PublishedReader"
+        },
+        "spine": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PublishedSpineEntry"
+          }
+        },
+        "geometry": {
+          "$ref": "#/$defs/PublishedGeometry"
+        },
+        "readingMatterPages": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PublishedReadingPage"
+          }
+        }
+      }
+    },
+    "PublishedReader": {
+      "type": "object",
+      "required": [
+        "storyType"
+      ],
+      "properties": {
+        "storyType": {
+          "$ref": "#/$defs/StoryType"
+        },
+        "margin": {
+          "type": "number"
+        },
+        "font": {
+          "type": "string"
+        },
+        "heading_style": {
+          "type": "string"
+        },
+        "scene_breaks": {
+          "type": "string"
+        },
+        "body_font_size": {
+          "type": "number"
+        },
+        "line_height": {
+          "type": "number"
+        },
+        "panels_per_page": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "PublishedSpineEntry": {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "cover",
+            "reading_matter",
+            "chapter_intro",
+            "scene",
+            "vocabulary",
+            "quiz"
+          ]
+        },
+        "chapter_id": {
+          "type": "string"
+        },
+        "scene_id": {
+          "type": "string"
+        },
+        "reading_page_id": {
+          "type": "string"
+        }
+      }
+    },
+    "PublishedGeometry": {
+      "type": "object",
+      "required": [
+        "pages"
+      ],
+      "properties": {
+        "pages": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PublishedLayoutPage"
+          }
+        }
+      }
+    },
+    "PublishedLayoutPage": {
+      "type": "object",
+      "required": [
+        "id",
+        "canvases"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "canvases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PublishedCanvas"
+          }
+        }
+      }
+    },
+    "PublishedCanvas": {
+      "type": "object",
+      "required": [
+        "id",
+        "panels"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "panels": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PublishedPanel"
+          }
+        }
+      }
+    },
+    "PublishedPanel": {
+      "type": "object",
+      "required": [
+        "id",
+        "chapter_id",
+        "scene_id",
+        "text_unit_ids"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "chapter_id": {
+          "type": "string"
+        },
+        "scene_id": {
+          "type": "string"
+        },
+        "text_unit_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "image": {
+          "$ref": "#/$defs/PublishedImage"
+        },
+        "crop": {
+          "type": "string",
+          "enum": [
+            "full",
+            "topLeft",
+            "topRight",
+            "bottomLeft",
+            "bottomRight",
+            "topHalf",
+            "bottomHalf"
+          ]
+        }
+      }
+    },
+    "PublishedReadingPage": {
+      "type": "object",
+      "required": [
+        "id",
+        "placement",
+        "kind",
+        "title",
+        "chapter_id",
+        "scene_id",
+        "text_unit_ids",
+        "headings"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "placement": {
+          "type": "string",
+          "enum": [
+            "beforeChapters",
+            "afterChapters"
+          ]
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "prose",
+            "characters",
+            "glossary"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "chapter_id": {
+          "type": "string"
+        },
+        "scene_id": {
+          "type": "string"
+        },
+        "text_unit_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "headings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PublishedReadingHeading"
+          }
+        }
+      }
+    },
+    "PublishedReadingHeading": {
+      "type": "object",
+      "required": [
+        "text_unit_id",
+        "heading"
+      ],
+      "properties": {
+        "text_unit_id": {
+          "type": "string"
+        },
+        "heading": {
+          "type": "string"
+        }
+      }
+    },
+    "WordTiming": {
+      "type": "object",
+      "required": [
+        "token_id",
+        "text_unit_id",
+        "text",
+        "start_ms",
+        "end_ms"
+      ],
+      "properties": {
+        "token_id": {
+          "type": "string"
+        },
+        "text_unit_id": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "character_start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "character_end": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "start_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end_ms": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "SpokenUnit": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "text_unit_ids",
+        "language_code",
+        "audio_asset_id",
+        "duration_ms",
+        "word_timings"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^su_"
+        },
+        "kind": {
+          "$ref": "#/$defs/SpokenUnitKind"
+        },
+        "text_unit_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "language_code": {
+          "type": "string"
+        },
+        "speaker_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "voice_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "audio_asset_id": {
+          "type": "string"
+        },
+        "duration_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "word_timings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/WordTiming"
+          }
+        }
+      }
+    },
+    "AudioAsset": {
+      "type": "object",
+      "required": [
+        "id",
+        "storage_path",
+        "content_hash",
+        "duration_ms"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^aud_"
+        },
+        "storage_path": {
+          "type": "string"
+        },
+        "content_hash": {
+          "type": "string"
+        },
+        "duration_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "media_type": {
+          "type": "string"
+        },
+        "byte_size": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "provider": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        }
+      }
+    },
+    "PublishedSoundCue": {
+      "type": "object",
+      "required": [
+        "id",
+        "description",
+        "anchor_text_unit_id",
+        "placement",
+        "audio_asset_id",
+        "volume"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "anchor_text_unit_id": {
+          "type": "string"
+        },
+        "placement": {
+          "type": "string",
+          "enum": [
+            "before",
+            "after"
+          ]
+        },
+        "audio_asset_id": {
+          "type": "string"
+        },
+        "volume": {
+          "type": "number"
+        }
+      }
+    },
+    "PublishedAudioOffset": {
+      "type": "object",
+      "required": [
+        "spoken_unit_id",
+        "start_ms",
+        "end_ms"
+      ],
+      "properties": {
+        "spoken_unit_id": {
+          "type": "string"
+        },
+        "start_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end_ms": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "PublishedAudioTrack": {
+      "type": "object",
+      "required": [
+        "id",
+        "chapter_id",
+        "language_code",
+        "audio_asset_id",
+        "duration_ms",
+        "offsets"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "chapter_id": {
+          "type": "string"
+        },
+        "scene_id": {
+          "type": "string"
+        },
+        "language_code": {
+          "type": "string"
+        },
+        "audio_asset_id": {
+          "type": "string"
+        },
+        "duration_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "offsets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PublishedAudioOffset"
+          }
+        }
+      }
+    },
+    "AudioManifest": {
+      "type": "object",
+      "required": [
+        "spoken_units",
+        "assets",
+        "sound_cues",
+        "scene_tracks",
+        "intro_tracks",
+        "chapter_tracks"
+      ],
       "properties": {
         "spoken_units": {
           "type": "array",
           "items": {
-            "type": "object",
-            "required": ["id", "kind", "text_unit_ids", "language_code", "audio_asset_id", "duration_ms", "word_timings"],
-            "properties": {
-              "id": { "type": "string", "pattern": "^su_" },
-              "kind": { "type": "string", "enum": ["speaker_turn", "narration_sentence", "narration_segment", "chapter_intro", "reading_matter"] },
-              "text_unit_ids": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
-              "language_code": { "type": "string" },
-              "speaker_id": { "type": ["string", "null"] },
-              "voice_id": { "type": ["string", "null"] },
-              "audio_asset_id": { "type": "string", "pattern": "^aud_" },
-              "duration_ms": { "type": "integer", "minimum": 0 },
-              "word_timings": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "required": ["token_id", "text_unit_id", "text", "start_ms", "end_ms"],
-                  "properties": {
-                    "token_id": { "type": "string" },
-                    "text_unit_id": { "type": "string" },
-                    "text": { "type": "string" },
-                    "start_ms": { "type": "integer", "minimum": 0 },
-                    "end_ms": { "type": "integer", "minimum": 0 },
-                    "character_start": { "type": "integer", "minimum": 0 },
-                    "character_end": { "type": "integer", "minimum": 0 }
-                  }
-                }
-              }
-            }
+            "$ref": "#/$defs/SpokenUnit"
           }
         },
         "assets": {
           "type": "array",
           "items": {
-            "type": "object",
-            "required": ["id", "storage_path", "content_hash", "duration_ms"],
-            "properties": {
-              "id": { "type": "string", "pattern": "^aud_" },
-              "storage_path": { "type": "string" },
-              "content_hash": { "type": "string" },
-              "duration_ms": { "type": "integer", "minimum": 0 },
-              "media_type": { "type": "string", "default": "audio/mpeg" },
-              "byte_size": { "type": "integer", "minimum": 0 },
-              "provider": { "type": "string" },
-              "model": { "type": "string" }
+            "$ref": "#/$defs/AudioAsset"
+          }
+        },
+        "sound_cues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PublishedSoundCue"
+          }
+        },
+        "scene_tracks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PublishedAudioTrack"
+          }
+        },
+        "intro_tracks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PublishedAudioTrack"
+          }
+        },
+        "chapter_tracks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PublishedAudioTrack"
+          }
+        }
+      }
+    },
+    "PublishedPodcast": {
+      "type": "object",
+      "required": [
+        "title",
+        "language_code",
+        "episodes"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "language_code": {
+          "type": "string"
+        },
+        "episodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PublishedPodcastEpisode"
+          }
+        }
+      }
+    },
+    "PublishedPodcastEpisode": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "chapter_id",
+        "kind",
+        "text_unit_ids",
+        "audio_asset_ids",
+        "duration_ms"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "chapter_id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "chapter_intro",
+            "chapter",
+            "prologue",
+            "epilogue",
+            "reading_matter"
+          ]
+        },
+        "text_unit_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "audio_asset_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "duration_ms": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "VocabularyOccurrence": {
+      "type": "object",
+      "required": [
+        "text_unit_id",
+        "token_id"
+      ],
+      "properties": {
+        "text_unit_id": {
+          "type": "string"
+        },
+        "token_id": {
+          "type": "string"
+        },
+        "character_start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "character_end": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "VocabularyEntry": {
+      "type": "object",
+      "required": [
+        "id",
+        "chapter_id",
+        "language_code",
+        "lemma",
+        "examples",
+        "occurrences"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^voc_"
+        },
+        "chapter_id": {
+          "type": "string"
+        },
+        "language_code": {
+          "type": "string"
+        },
+        "lemma": {
+          "type": "string"
+        },
+        "translation": {
+          "type": "string"
+        },
+        "translation_language": {
+          "type": "string"
+        },
+        "part_of_speech": {
+          "type": "string"
+        },
+        "estimated_cefr": {
+          "type": "string"
+        },
+        "examples": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "occurrences": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VocabularyOccurrence"
+          }
+        }
+      }
+    },
+    "PublishedVocabularyNote": {
+      "type": "object",
+      "required": [
+        "chapter_id",
+        "language_code",
+        "text"
+      ],
+      "properties": {
+        "chapter_id": {
+          "type": "string"
+        },
+        "language_code": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      }
+    },
+    "PublishedQuestionText": {
+      "type": "object",
+      "required": [
+        "prompt",
+        "options"
+      ],
+      "properties": {
+        "prompt": {
+          "type": "string"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "explanation": {
+          "type": "string"
+        }
+      }
+    },
+    "ComprehensionQuestion": {
+      "type": "object",
+      "required": [
+        "id",
+        "chapter_id",
+        "prompt",
+        "options",
+        "correct_index",
+        "by_language"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "chapter_id": {
+          "type": "string"
+        },
+        "prompt": {
+          "type": "string"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 2
+        },
+        "correct_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "explanation": {
+          "type": "string"
+        },
+        "by_language": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/PublishedQuestionText"
+          }
+        }
+      }
+    },
+    "PublishedGrammarOccurrence": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "label",
+        "text_unit_id",
+        "language_code",
+        "token_ids"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "tense",
+            "phrase"
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "text_unit_id": {
+          "type": "string"
+        },
+        "language_code": {
+          "type": "string"
+        },
+        "token_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "PublishedCloze": {
+      "type": "object",
+      "required": [
+        "id",
+        "text_unit_id",
+        "language_code",
+        "token_ids",
+        "answer",
+        "distractors"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "text_unit_id": {
+          "type": "string"
+        },
+        "language_code": {
+          "type": "string"
+        },
+        "vocabulary_id": {
+          "type": "string"
+        },
+        "token_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "answer": {
+          "type": "string"
+        },
+        "distractors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "LanguageCapabilities": {
+      "type": "object",
+      "required": [
+        "story",
+        "text_units"
+      ],
+      "properties": {
+        "story": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "text_units": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
             }
           }
         }
       }
     },
-    "learning_manifest": {
+    "LearningCapabilities": {
       "type": "object",
-      "required": ["vocabulary", "questions", "capabilities"],
+      "required": [
+        "story",
+        "by_language"
+      ],
+      "properties": {
+        "story": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "text_units": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "by_language": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/LanguageCapabilities"
+          }
+        }
+      }
+    },
+    "LearningManifest": {
+      "type": "object",
+      "required": [
+        "vocabulary",
+        "vocabulary_notes",
+        "questions",
+        "grammar",
+        "cloze",
+        "capabilities"
+      ],
       "properties": {
         "vocabulary": {
           "type": "array",
           "items": {
-            "type": "object",
-            "required": ["id", "lemma", "occurrences"],
-            "properties": {
-              "id": { "type": "string", "pattern": "^voc_" },
-              "lemma": { "type": "string" },
-              "translation": { "type": "string" },
-              "part_of_speech": { "type": "string" },
-              "estimated_cefr": { "type": "string" },
-              "occurrences": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "required": ["text_unit_id", "token_id"],
-                  "properties": {
-                    "text_unit_id": { "type": "string" },
-                    "token_id": { "type": "string" },
-                    "character_start": { "type": "integer" },
-                    "character_end": { "type": "integer" }
-                  }
-                }
-              }
-            }
+            "$ref": "#/$defs/VocabularyEntry"
+          }
+        },
+        "vocabulary_notes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PublishedVocabularyNote"
           }
         },
         "questions": {
           "type": "array",
           "items": {
-            "type": "object",
-            "required": ["id", "prompt", "options", "correct_index"],
-            "properties": {
-              "id": { "type": "string" },
-              "chapter_id": { "type": ["string", "null"] },
-              "prompt": { "type": "string" },
-              "options": { "type": "array", "items": { "type": "string" }, "minItems": 2 },
-              "correct_index": { "type": "integer", "minimum": 0 },
-              "explanation": { "type": "string" }
-            }
+            "$ref": "#/$defs/ComprehensionQuestion"
+          }
+        },
+        "grammar": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PublishedGrammarOccurrence"
+          }
+        },
+        "cloze": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PublishedCloze"
           }
         },
         "capabilities": {
-          "type": "object",
-          "required": ["story"],
-          "properties": {
-            "story": { "type": "array", "items": { "type": "string" } },
-            "text_units": { "type": "object", "additionalProperties": { "type": "array", "items": { "type": "string" } } }
-          }
+          "$ref": "#/$defs/LearningCapabilities"
         }
       }
     },
-    "lineage": {
+    "StoryLineage": {
       "type": "object",
-      "required": ["origin", "root_story_id"],
+      "required": [
+        "origin",
+        "root_story_id"
+      ],
       "properties": {
-        "origin": { "type": "string", "enum": ["curated", "remix", "personalized_from_learning", "fully_custom"] },
-        "root_story_id": { "type": "string" },
-        "parent_story_id": { "type": ["string", "null"] },
-        "parent_revision": { "type": ["integer", "null"] },
-        "remix_spec_id": { "type": ["string", "null"] },
-        "inherited_artifact_ids": { "type": "array", "items": { "type": "string" } }
+        "origin": {
+          "$ref": "#/$defs/StoryLineageOrigin"
+        },
+        "root_story_id": {
+          "type": "string"
+        },
+        "parent_story_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "parent_revision": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "remix_spec_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "inherited_artifact_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
       }
     }
   }

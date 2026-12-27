@@ -1,0 +1,2117 @@
+{
+  "audio_manifest": {
+    "assets": [],
+    "chapter_tracks": [],
+    "intro_tracks": [],
+    "scene_tracks": [],
+    "sound_cues": [],
+    "spoken_units": []
+  },
+  "chapters": [
+    {
+      "chapter_type": "prologue",
+      "id": "ch_prologue",
+      "scenes": [
+        {
+          "id": "sc_prologue",
+          "scene_type": "scene",
+          "sequence": 0,
+          "title": "Prologue"
+        }
+      ],
+      "sequence": 0,
+      "title": "Prologue"
+    },
+    {
+      "chapter_type": "chapter",
+      "id": "ch_e1e10dbb-6fb6-4408-92a8-b77cef50bc87",
+      "scenes": [
+        {
+          "id": "sc_intro_ch_e1e10dbb-6fb6-4408-92a8-b77cef50bc87",
+          "scene_type": "chapter_intro",
+          "sequence": 0,
+          "title": "Introduction"
+        },
+        {
+          "id": "sc_b30e0d81-b6e8-40a1-8cfe-3fcabc7e94ef",
+          "scene_type": "scene",
+          "sequence": 1,
+          "title": "Scene 1.1"
+        },
+        {
+          "id": "sc_4ace0f5c-84bd-4ecf-b1a9-0b9bd108e479",
+          "scene_type": "scene",
+          "sequence": 2,
+          "title": "Scene 1.2"
+        }
+      ],
+      "sequence": 1,
+      "title": "Chapter 1"
+    },
+    {
+      "chapter_type": "chapter",
+      "id": "ch_9f4dff2d-da2b-4c8d-8212-b77dbf0209b6",
+      "scenes": [
+        {
+          "id": "sc_intro_ch_9f4dff2d-da2b-4c8d-8212-b77dbf0209b6",
+          "scene_type": "chapter_intro",
+          "sequence": 0,
+          "title": "Introduction"
+        },
+        {
+          "id": "sc_4a4614a4-90a2-4661-b1f7-e55792cab385",
+          "scene_type": "scene",
+          "sequence": 1,
+          "title": "Scene 2.1"
+        },
+        {
+          "id": "sc_fee485a4-aca0-423e-83e1-ee174a702dab",
+          "scene_type": "scene",
+          "sequence": 2,
+          "title": "Scene 2.2"
+        }
+      ],
+      "sequence": 2,
+      "title": "Chapter 2"
+    },
+    {
+      "chapter_type": "epilogue",
+      "id": "ch_epilogue",
+      "scenes": [
+        {
+          "id": "sc_epilogue",
+          "scene_type": "scene",
+          "sequence": 0,
+          "title": "Epilogue"
+        }
+      ],
+      "sequence": 3,
+      "title": "Epilogue"
+    }
+  ],
+  "characters": [
+    {
+      "name": "Elena",
+      "speaker_id": "char_a3b560f0-146a-41a9-bd5e-0fb0e1d09a2c"
+    },
+    {
+      "name": "Mateo",
+      "speaker_id": "char_0ccf2de8-d9ed-4b9f-9052-86d2eba8bda8"
+    }
+  ],
+  "content_hash": "sha256:b3dea9192e39130bed3e5e50625e5d382dadb6a52e538c7c6d8ad04b20de7277",
+  "content_revision": 1,
+  "layout": {
+    "geometry": {
+      "pages": [
+        {
+          "canvases": [
+            {
+              "id": "canvas_sc_prologue",
+              "panels": [
+                {
+                  "chapter_id": "ch_prologue",
+                  "id": "panel_sc_prologue",
+                  "scene_id": "sc_prologue",
+                  "text_unit_ids": [
+                    "tu_3882c155-1992-499a-aac2-014656c04ff5"
+                  ]
+                }
+              ]
+            }
+          ],
+          "id": "page_sc_prologue"
+        },
+        {
+          "canvases": [
+            {
+              "id": "canvas_sc_b30e0d81-b6e8-40a1-8cfe-3fcabc7e94ef",
+              "panels": [
+                {
+                  "chapter_id": "ch_e1e10dbb-6fb6-4408-92a8-b77cef50bc87",
+                  "id": "panel_sc_b30e0d81-b6e8-40a1-8cfe-3fcabc7e94ef",
+                  "scene_id": "sc_b30e0d81-b6e8-40a1-8cfe-3fcabc7e94ef",
+                  "text_unit_ids": [
+                    "tu_4122f536-7a30-4d72-b8ac-9af266cb962f",
+                    "tu_0ea855ea-5fbc-4e0d-a3c5-3760471f7649"
+                  ]
+                }
+              ]
+            }
+          ],
+          "id": "page_sc_b30e0d81-b6e8-40a1-8cfe-3fcabc7e94ef"
+        },
+        {
+          "canvases": [
+            {
+              "id": "canvas_sc_4ace0f5c-84bd-4ecf-b1a9-0b9bd108e479",
+              "panels": [
+                {
+                  "chapter_id": "ch_e1e10dbb-6fb6-4408-92a8-b77cef50bc87",
+                  "id": "panel_sc_4ace0f5c-84bd-4ecf-b1a9-0b9bd108e479",
+                  "scene_id": "sc_4ace0f5c-84bd-4ecf-b1a9-0b9bd108e479",
+                  "text_unit_ids": [
+                    "tu_5f0bdfb5-5842-4e20-b2ee-398577df848a",
+                    "tu_ee27c8f1-a695-441d-ab05-dcb0cd728ebf"
+                  ]
+                }
+              ]
+            }
+          ],
+          "id": "page_sc_4ace0f5c-84bd-4ecf-b1a9-0b9bd108e479"
+        },
+        {
+          "canvases": [
+            {
+              "id": "canvas_sc_4a4614a4-90a2-4661-b1f7-e55792cab385",
+              "panels": [
+                {
+                  "chapter_id": "ch_9f4dff2d-da2b-4c8d-8212-b77dbf0209b6",
+                  "id": "panel_sc_4a4614a4-90a2-4661-b1f7-e55792cab385",
+                  "scene_id": "sc_4a4614a4-90a2-4661-b1f7-e55792cab385",
+                  "text_unit_ids": [
+                    "tu_8bd141b6-596c-46e8-9acb-c5113ab5d423",
+                    "tu_1fe248de-5cb5-4517-aacf-f4254426952c"
+                  ]
+                }
+              ]
+            }
+          ],
+          "id": "page_sc_4a4614a4-90a2-4661-b1f7-e55792cab385"
+        },
+        {
+          "canvases": [
+            {
+              "id": "canvas_sc_fee485a4-aca0-423e-83e1-ee174a702dab",
+              "panels": [
+                {
+                  "chapter_id": "ch_9f4dff2d-da2b-4c8d-8212-b77dbf0209b6",
+                  "id": "panel_sc_fee485a4-aca0-423e-83e1-ee174a702dab",
+                  "scene_id": "sc_fee485a4-aca0-423e-83e1-ee174a702dab",
+                  "text_unit_ids": [
+                    "tu_ed3328c4-03cf-4719-aca0-c5e8b40379b6",
+                    "tu_5bfa3fa3-4c42-43b9-9b87-96e02da554f1"
+                  ]
+                }
+              ]
+            }
+          ],
+          "id": "page_sc_fee485a4-aca0-423e-83e1-ee174a702dab"
+        },
+        {
+          "canvases": [
+            {
+              "id": "canvas_sc_epilogue",
+              "panels": [
+                {
+                  "chapter_id": "ch_epilogue",
+                  "id": "panel_sc_epilogue",
+                  "scene_id": "sc_epilogue",
+                  "text_unit_ids": [
+                    "tu_789624e0-c23c-4990-a491-097f3c65c109"
+                  ]
+                }
+              ]
+            }
+          ],
+          "id": "page_sc_epilogue"
+        }
+      ]
+    },
+    "reader": {
+      "panels_per_page": 1,
+      "storyType": "picture_book"
+    },
+    "readingMatterPages": [],
+    "spine": [
+      {
+        "kind": "cover"
+      },
+      {
+        "chapter_id": "ch_prologue",
+        "kind": "scene",
+        "scene_id": "sc_prologue"
+      },
+      {
+        "chapter_id": "ch_e1e10dbb-6fb6-4408-92a8-b77cef50bc87",
+        "kind": "chapter_intro",
+        "scene_id": "sc_intro_ch_e1e10dbb-6fb6-4408-92a8-b77cef50bc87"
+      },
+      {
+        "chapter_id": "ch_e1e10dbb-6fb6-4408-92a8-b77cef50bc87",
+        "kind": "scene",
+        "scene_id": "sc_b30e0d81-b6e8-40a1-8cfe-3fcabc7e94ef"
+      },
+      {
+        "chapter_id": "ch_e1e10dbb-6fb6-4408-92a8-b77cef50bc87",
+        "kind": "scene",
+        "scene_id": "sc_4ace0f5c-84bd-4ecf-b1a9-0b9bd108e479"
+      },
+      {
+        "chapter_id": "ch_e1e10dbb-6fb6-4408-92a8-b77cef50bc87",
+        "kind": "vocabulary"
+      },
+      {
+        "chapter_id": "ch_e1e10dbb-6fb6-4408-92a8-b77cef50bc87",
+        "kind": "quiz"
+      },
+      {
+        "chapter_id": "ch_9f4dff2d-da2b-4c8d-8212-b77dbf0209b6",
+        "kind": "chapter_intro",
+        "scene_id": "sc_intro_ch_9f4dff2d-da2b-4c8d-8212-b77dbf0209b6"
+      },
+      {
+        "chapter_id": "ch_9f4dff2d-da2b-4c8d-8212-b77dbf0209b6",
+        "kind": "scene",
+        "scene_id": "sc_4a4614a4-90a2-4661-b1f7-e55792cab385"
+      },
+      {
+        "chapter_id": "ch_9f4dff2d-da2b-4c8d-8212-b77dbf0209b6",
+        "kind": "scene",
+        "scene_id": "sc_fee485a4-aca0-423e-83e1-ee174a702dab"
+      },
+      {
+        "chapter_id": "ch_9f4dff2d-da2b-4c8d-8212-b77dbf0209b6",
+        "kind": "vocabulary"
+      },
+      {
+        "chapter_id": "ch_9f4dff2d-da2b-4c8d-8212-b77dbf0209b6",
+        "kind": "quiz"
+      },
+      {
+        "chapter_id": "ch_epilogue",
+        "kind": "scene",
+        "scene_id": "sc_epilogue"
+      }
+    ],
+    "version": 2
+  },
+  "learning_manifest": {
+    "capabilities": {
+      "by_language": {
+        "es": {
+          "story": [
+            "reading",
+            "comprehension",
+            "dialogue_practice",
+            "flashcards"
+          ],
+          "text_units": {
+            "tu_0ea855ea-5fbc-4e0d-a3c5-3760471f7649": [
+              "flashcard",
+              "word_order"
+            ],
+            "tu_1fe248de-5cb5-4517-aacf-f4254426952c": [
+              "flashcard",
+              "word_order"
+            ],
+            "tu_3882c155-1992-499a-aac2-014656c04ff5": [
+              "flashcard",
+              "word_order"
+            ],
+            "tu_4122f536-7a30-4d72-b8ac-9af266cb962f": [
+              "flashcard",
+              "word_order"
+            ],
+            "tu_5bfa3fa3-4c42-43b9-9b87-96e02da554f1": [
+              "flashcard",
+              "word_order"
+            ],
+            "tu_5f0bdfb5-5842-4e20-b2ee-398577df848a": [
+              "flashcard",
+              "word_order"
+            ],
+            "tu_789624e0-c23c-4990-a491-097f3c65c109": [
+              "flashcard",
+              "word_order"
+            ],
+            "tu_8bd141b6-596c-46e8-9acb-c5113ab5d423": [
+              "flashcard",
+              "word_order"
+            ],
+            "tu_adfeb6cf-53d1-48bd-ab78-3a00bd8f97b7": [
+              "flashcard",
+              "word_order"
+            ],
+            "tu_e76d70a0-87d0-458f-a9ac-7ec2a9bead6c": [
+              "flashcard",
+              "word_order"
+            ],
+            "tu_ed3328c4-03cf-4719-aca0-c5e8b40379b6": [
+              "flashcard",
+              "word_order"
+            ],
+            "tu_ee27c8f1-a695-441d-ab05-dcb0cd728ebf": [
+              "flashcard",
+              "word_order"
+            ]
+          }
+        }
+      },
+      "story": [
+        "reading",
+        "comprehension",
+        "dialogue_practice",
+        "flashcards"
+      ],
+      "text_units": {
+        "tu_0ea855ea-5fbc-4e0d-a3c5-3760471f7649": [
+          "flashcard",
+          "word_order"
+        ],
+        "tu_1fe248de-5cb5-4517-aacf-f4254426952c": [
+          "flashcard",
+          "word_order"
+        ],
+        "tu_3882c155-1992-499a-aac2-014656c04ff5": [
+          "flashcard",
+          "word_order"
+        ],
+        "tu_4122f536-7a30-4d72-b8ac-9af266cb962f": [
+          "flashcard",
+          "word_order"
+        ],
+        "tu_5bfa3fa3-4c42-43b9-9b87-96e02da554f1": [
+          "flashcard",
+          "word_order"
+        ],
+        "tu_5f0bdfb5-5842-4e20-b2ee-398577df848a": [
+          "flashcard",
+          "word_order"
+        ],
+        "tu_789624e0-c23c-4990-a491-097f3c65c109": [
+          "flashcard",
+          "word_order"
+        ],
+        "tu_8bd141b6-596c-46e8-9acb-c5113ab5d423": [
+          "flashcard",
+          "word_order"
+        ],
+        "tu_adfeb6cf-53d1-48bd-ab78-3a00bd8f97b7": [
+          "flashcard",
+          "word_order"
+        ],
+        "tu_e76d70a0-87d0-458f-a9ac-7ec2a9bead6c": [
+          "flashcard",
+          "word_order"
+        ],
+        "tu_ed3328c4-03cf-4719-aca0-c5e8b40379b6": [
+          "flashcard",
+          "word_order"
+        ],
+        "tu_ee27c8f1-a695-441d-ab05-dcb0cd728ebf": [
+          "flashcard",
+          "word_order"
+        ]
+      }
+    },
+    "cloze": [
+      {
+        "answer": "mercado",
+        "distractors": [
+          "fruta",
+          "casa"
+        ],
+        "id": "clz_voc_es_0_0_tu_4122f536-7a30-4d72-b8ac-9af266cb962f_12",
+        "language_code": "es",
+        "text_unit_id": "tu_4122f536-7a30-4d72-b8ac-9af266cb962f",
+        "token_ids": [
+          "tu_4122f536-7a30-4d72-b8ac-9af266cb962f_tok_3"
+        ],
+        "vocabulary_id": "voc_es_0_0"
+      },
+      {
+        "answer": "mercado",
+        "distractors": [
+          "fruta",
+          "casa"
+        ],
+        "id": "clz_voc_es_0_0_tu_5f0bdfb5-5842-4e20-b2ee-398577df848a_12",
+        "language_code": "es",
+        "text_unit_id": "tu_5f0bdfb5-5842-4e20-b2ee-398577df848a",
+        "token_ids": [
+          "tu_5f0bdfb5-5842-4e20-b2ee-398577df848a_tok_3"
+        ],
+        "vocabulary_id": "voc_es_0_0"
+      },
+      {
+        "answer": "fruta",
+        "distractors": [
+          "mercado",
+          "casa"
+        ],
+        "id": "clz_voc_es_0_1_tu_4122f536-7a30-4d72-b8ac-9af266cb962f_31",
+        "language_code": "es",
+        "text_unit_id": "tu_4122f536-7a30-4d72-b8ac-9af266cb962f",
+        "token_ids": [
+          "tu_4122f536-7a30-4d72-b8ac-9af266cb962f_tok_7"
+        ],
+        "vocabulary_id": "voc_es_0_1"
+      },
+      {
+        "answer": "fruta",
+        "distractors": [
+          "mercado",
+          "casa"
+        ],
+        "id": "clz_voc_es_0_1_tu_5f0bdfb5-5842-4e20-b2ee-398577df848a_31",
+        "language_code": "es",
+        "text_unit_id": "tu_5f0bdfb5-5842-4e20-b2ee-398577df848a",
+        "token_ids": [
+          "tu_5f0bdfb5-5842-4e20-b2ee-398577df848a_tok_7"
+        ],
+        "vocabulary_id": "voc_es_0_1"
+      },
+      {
+        "answer": "casa",
+        "distractors": [
+          "mercado",
+          "fruta"
+        ],
+        "id": "clz_voc_es_0_2_tu_0ea855ea-5fbc-4e0d-a3c5-3760471f7649_16",
+        "language_code": "es",
+        "text_unit_id": "tu_0ea855ea-5fbc-4e0d-a3c5-3760471f7649",
+        "token_ids": [
+          "tu_0ea855ea-5fbc-4e0d-a3c5-3760471f7649_tok_3"
+        ],
+        "vocabulary_id": "voc_es_0_2"
+      },
+      {
+        "answer": "casa",
+        "distractors": [
+          "mercado",
+          "fruta"
+        ],
+        "id": "clz_voc_es_0_2_tu_ee27c8f1-a695-441d-ab05-dcb0cd728ebf_16",
+        "language_code": "es",
+        "text_unit_id": "tu_ee27c8f1-a695-441d-ab05-dcb0cd728ebf",
+        "token_ids": [
+          "tu_ee27c8f1-a695-441d-ab05-dcb0cd728ebf_tok_3"
+        ],
+        "vocabulary_id": "voc_es_0_2"
+      },
+      {
+        "answer": "mercado",
+        "distractors": [
+          "fruta",
+          "casa"
+        ],
+        "id": "clz_voc_es_1_0_tu_8bd141b6-596c-46e8-9acb-c5113ab5d423_12",
+        "language_code": "es",
+        "text_unit_id": "tu_8bd141b6-596c-46e8-9acb-c5113ab5d423",
+        "token_ids": [
+          "tu_8bd141b6-596c-46e8-9acb-c5113ab5d423_tok_3"
+        ],
+        "vocabulary_id": "voc_es_1_0"
+      },
+      {
+        "answer": "mercado",
+        "distractors": [
+          "fruta",
+          "casa"
+        ],
+        "id": "clz_voc_es_1_0_tu_ed3328c4-03cf-4719-aca0-c5e8b40379b6_12",
+        "language_code": "es",
+        "text_unit_id": "tu_ed3328c4-03cf-4719-aca0-c5e8b40379b6",
+        "token_ids": [
+          "tu_ed3328c4-03cf-4719-aca0-c5e8b40379b6_tok_3"
+        ],
+        "vocabulary_id": "voc_es_1_0"
+      },
+      {
+        "answer": "fruta",
+        "distractors": [
+          "mercado",
+          "casa"
+        ],
+        "id": "clz_voc_es_1_1_tu_8bd141b6-596c-46e8-9acb-c5113ab5d423_31",
+        "language_code": "es",
+        "text_unit_id": "tu_8bd141b6-596c-46e8-9acb-c5113ab5d423",
+        "token_ids": [
+          "tu_8bd141b6-596c-46e8-9acb-c5113ab5d423_tok_7"
+        ],
+        "vocabulary_id": "voc_es_1_1"
+      },
+      {
+        "answer": "fruta",
+        "distractors": [
+          "mercado",
+          "casa"
+        ],
+        "id": "clz_voc_es_1_1_tu_ed3328c4-03cf-4719-aca0-c5e8b40379b6_31",
+        "language_code": "es",
+        "text_unit_id": "tu_ed3328c4-03cf-4719-aca0-c5e8b40379b6",
+        "token_ids": [
+          "tu_ed3328c4-03cf-4719-aca0-c5e8b40379b6_tok_7"
+        ],
+        "vocabulary_id": "voc_es_1_1"
+      },
+      {
+        "answer": "casa",
+        "distractors": [
+          "mercado",
+          "fruta"
+        ],
+        "id": "clz_voc_es_1_2_tu_1fe248de-5cb5-4517-aacf-f4254426952c_16",
+        "language_code": "es",
+        "text_unit_id": "tu_1fe248de-5cb5-4517-aacf-f4254426952c",
+        "token_ids": [
+          "tu_1fe248de-5cb5-4517-aacf-f4254426952c_tok_3"
+        ],
+        "vocabulary_id": "voc_es_1_2"
+      },
+      {
+        "answer": "casa",
+        "distractors": [
+          "mercado",
+          "fruta"
+        ],
+        "id": "clz_voc_es_1_2_tu_5bfa3fa3-4c42-43b9-9b87-96e02da554f1_16",
+        "language_code": "es",
+        "text_unit_id": "tu_5bfa3fa3-4c42-43b9-9b87-96e02da554f1",
+        "token_ids": [
+          "tu_5bfa3fa3-4c42-43b9-9b87-96e02da554f1_tok_3"
+        ],
+        "vocabulary_id": "voc_es_1_2"
+      }
+    ],
+    "grammar": [
+      {
+        "id": "gr_tu_0ea855ea-5fbc-4e0d-a3c5-3760471f7649_phrase_7_0",
+        "kind": "phrase",
+        "label": "volver a casa",
+        "language_code": "es",
+        "text_unit_id": "tu_0ea855ea-5fbc-4e0d-a3c5-3760471f7649",
+        "token_ids": [
+          "tu_0ea855ea-5fbc-4e0d-a3c5-3760471f7649_tok_1",
+          "tu_0ea855ea-5fbc-4e0d-a3c5-3760471f7649_tok_2",
+          "tu_0ea855ea-5fbc-4e0d-a3c5-3760471f7649_tok_3"
+        ]
+      },
+      {
+        "id": "gr_tu_ee27c8f1-a695-441d-ab05-dcb0cd728ebf_phrase_7_1",
+        "kind": "phrase",
+        "label": "volver a casa",
+        "language_code": "es",
+        "text_unit_id": "tu_ee27c8f1-a695-441d-ab05-dcb0cd728ebf",
+        "token_ids": [
+          "tu_ee27c8f1-a695-441d-ab05-dcb0cd728ebf_tok_1",
+          "tu_ee27c8f1-a695-441d-ab05-dcb0cd728ebf_tok_2",
+          "tu_ee27c8f1-a695-441d-ab05-dcb0cd728ebf_tok_3"
+        ]
+      },
+      {
+        "id": "gr_tu_1fe248de-5cb5-4517-aacf-f4254426952c_phrase_7_2",
+        "kind": "phrase",
+        "label": "volver a casa",
+        "language_code": "es",
+        "text_unit_id": "tu_1fe248de-5cb5-4517-aacf-f4254426952c",
+        "token_ids": [
+          "tu_1fe248de-5cb5-4517-aacf-f4254426952c_tok_1",
+          "tu_1fe248de-5cb5-4517-aacf-f4254426952c_tok_2",
+          "tu_1fe248de-5cb5-4517-aacf-f4254426952c_tok_3"
+        ]
+      },
+      {
+        "id": "gr_tu_5bfa3fa3-4c42-43b9-9b87-96e02da554f1_phrase_7_3",
+        "kind": "phrase",
+        "label": "volver a casa",
+        "language_code": "es",
+        "text_unit_id": "tu_5bfa3fa3-4c42-43b9-9b87-96e02da554f1",
+        "token_ids": [
+          "tu_5bfa3fa3-4c42-43b9-9b87-96e02da554f1_tok_1",
+          "tu_5bfa3fa3-4c42-43b9-9b87-96e02da554f1_tok_2",
+          "tu_5bfa3fa3-4c42-43b9-9b87-96e02da554f1_tok_3"
+        ]
+      },
+      {
+        "id": "gr_tu_4122f536-7a30-4d72-b8ac-9af266cb962f_tense_1_4",
+        "kind": "tense",
+        "label": "Simple present",
+        "language_code": "es",
+        "text_unit_id": "tu_4122f536-7a30-4d72-b8ac-9af266cb962f",
+        "token_ids": [
+          "tu_4122f536-7a30-4d72-b8ac-9af266cb962f_tok_1"
+        ]
+      },
+      {
+        "id": "gr_tu_0ea855ea-5fbc-4e0d-a3c5-3760471f7649_tense_0_5",
+        "kind": "tense",
+        "label": "Simple present",
+        "language_code": "es",
+        "text_unit_id": "tu_0ea855ea-5fbc-4e0d-a3c5-3760471f7649",
+        "token_ids": [
+          "tu_0ea855ea-5fbc-4e0d-a3c5-3760471f7649_tok_0"
+        ]
+      },
+      {
+        "id": "gr_tu_5f0bdfb5-5842-4e20-b2ee-398577df848a_tense_1_6",
+        "kind": "tense",
+        "label": "Simple present",
+        "language_code": "es",
+        "text_unit_id": "tu_5f0bdfb5-5842-4e20-b2ee-398577df848a",
+        "token_ids": [
+          "tu_5f0bdfb5-5842-4e20-b2ee-398577df848a_tok_1"
+        ]
+      },
+      {
+        "id": "gr_tu_ee27c8f1-a695-441d-ab05-dcb0cd728ebf_tense_0_7",
+        "kind": "tense",
+        "label": "Simple present",
+        "language_code": "es",
+        "text_unit_id": "tu_ee27c8f1-a695-441d-ab05-dcb0cd728ebf",
+        "token_ids": [
+          "tu_ee27c8f1-a695-441d-ab05-dcb0cd728ebf_tok_0"
+        ]
+      },
+      {
+        "id": "gr_tu_8bd141b6-596c-46e8-9acb-c5113ab5d423_tense_1_8",
+        "kind": "tense",
+        "label": "Simple present",
+        "language_code": "es",
+        "text_unit_id": "tu_8bd141b6-596c-46e8-9acb-c5113ab5d423",
+        "token_ids": [
+          "tu_8bd141b6-596c-46e8-9acb-c5113ab5d423_tok_1"
+        ]
+      },
+      {
+        "id": "gr_tu_1fe248de-5cb5-4517-aacf-f4254426952c_tense_0_9",
+        "kind": "tense",
+        "label": "Simple present",
+        "language_code": "es",
+        "text_unit_id": "tu_1fe248de-5cb5-4517-aacf-f4254426952c",
+        "token_ids": [
+          "tu_1fe248de-5cb5-4517-aacf-f4254426952c_tok_0"
+        ]
+      },
+      {
+        "id": "gr_tu_ed3328c4-03cf-4719-aca0-c5e8b40379b6_tense_1_10",
+        "kind": "tense",
+        "label": "Simple present",
+        "language_code": "es",
+        "text_unit_id": "tu_ed3328c4-03cf-4719-aca0-c5e8b40379b6",
+        "token_ids": [
+          "tu_ed3328c4-03cf-4719-aca0-c5e8b40379b6_tok_1"
+        ]
+      },
+      {
+        "id": "gr_tu_5bfa3fa3-4c42-43b9-9b87-96e02da554f1_tense_0_11",
+        "kind": "tense",
+        "label": "Simple present",
+        "language_code": "es",
+        "text_unit_id": "tu_5bfa3fa3-4c42-43b9-9b87-96e02da554f1",
+        "token_ids": [
+          "tu_5bfa3fa3-4c42-43b9-9b87-96e02da554f1_tok_0"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "by_language": {
+          "en": {
+            "explanation": "Elena buys fruit.",
+            "options": [
+              "Fruit",
+              "A book",
+              "A car"
+            ],
+            "prompt": "What does Elena buy?"
+          },
+          "es": {
+            "explanation": "Elena compra fruta.",
+            "options": [
+              "Fruta",
+              "Un libro",
+              "Un coche"
+            ],
+            "prompt": "¿Qué compra Elena?"
+          }
+        },
+        "chapter_id": "ch_e1e10dbb-6fb6-4408-92a8-b77cef50bc87",
+        "correct_index": 0,
+        "explanation": "Elena compra fruta.",
+        "id": "q_0",
+        "options": [
+          "Fruta",
+          "Un libro",
+          "Un coche"
+        ],
+        "prompt": "¿Qué compra Elena?"
+      },
+      {
+        "by_language": {
+          "en": {
+            "explanation": "Elena buys fruit.",
+            "options": [
+              "Fruit",
+              "A book",
+              "A car"
+            ],
+            "prompt": "What does Elena buy?"
+          },
+          "es": {
+            "explanation": "Elena compra fruta.",
+            "options": [
+              "Fruta",
+              "Un libro",
+              "Un coche"
+            ],
+            "prompt": "¿Qué compra Elena?"
+          }
+        },
+        "chapter_id": "ch_9f4dff2d-da2b-4c8d-8212-b77dbf0209b6",
+        "correct_index": 0,
+        "explanation": "Elena compra fruta.",
+        "id": "q_1",
+        "options": [
+          "Fruta",
+          "Un libro",
+          "Un coche"
+        ],
+        "prompt": "¿Qué compra Elena?"
+      }
+    ],
+    "vocabulary": [
+      {
+        "chapter_id": "ch_e1e10dbb-6fb6-4408-92a8-b77cef50bc87",
+        "estimated_cefr": "A2",
+        "examples": [],
+        "id": "voc_es_0_0",
+        "language_code": "es",
+        "lemma": "mercado",
+        "occurrences": [
+          {
+            "character_end": 19,
+            "character_start": 12,
+            "text_unit_id": "tu_4122f536-7a30-4d72-b8ac-9af266cb962f",
+            "token_id": "tu_4122f536-7a30-4d72-b8ac-9af266cb962f_tok_3"
+          },
+          {
+            "character_end": 19,
+            "character_start": 12,
+            "text_unit_id": "tu_5f0bdfb5-5842-4e20-b2ee-398577df848a",
+            "token_id": "tu_5f0bdfb5-5842-4e20-b2ee-398577df848a_tok_3"
+          }
+        ],
+        "part_of_speech": "noun",
+        "translation": "market",
+        "translation_language": "en"
+      },
+      {
+        "chapter_id": "ch_e1e10dbb-6fb6-4408-92a8-b77cef50bc87",
+        "estimated_cefr": "A2",
+        "examples": [],
+        "id": "voc_es_0_1",
+        "language_code": "es",
+        "lemma": "fruta",
+        "occurrences": [
+          {
+            "character_end": 36,
+            "character_start": 31,
+            "text_unit_id": "tu_4122f536-7a30-4d72-b8ac-9af266cb962f",
+            "token_id": "tu_4122f536-7a30-4d72-b8ac-9af266cb962f_tok_7"
+          },
+          {
+            "character_end": 36,
+            "character_start": 31,
+            "text_unit_id": "tu_5f0bdfb5-5842-4e20-b2ee-398577df848a",
+            "token_id": "tu_5f0bdfb5-5842-4e20-b2ee-398577df848a_tok_7"
+          }
+        ],
+        "part_of_speech": "noun",
+        "translation": "fruit",
+        "translation_language": "en"
+      },
+      {
+        "chapter_id": "ch_e1e10dbb-6fb6-4408-92a8-b77cef50bc87",
+        "estimated_cefr": "A2",
+        "examples": [],
+        "id": "voc_es_0_2",
+        "language_code": "es",
+        "lemma": "casa",
+        "occurrences": [
+          {
+            "character_end": 20,
+            "character_start": 16,
+            "text_unit_id": "tu_0ea855ea-5fbc-4e0d-a3c5-3760471f7649",
+            "token_id": "tu_0ea855ea-5fbc-4e0d-a3c5-3760471f7649_tok_3"
+          },
+          {
+            "character_end": 20,
+            "character_start": 16,
+            "text_unit_id": "tu_ee27c8f1-a695-441d-ab05-dcb0cd728ebf",
+            "token_id": "tu_ee27c8f1-a695-441d-ab05-dcb0cd728ebf_tok_3"
+          }
+        ],
+        "part_of_speech": "noun",
+        "translation": "house",
+        "translation_language": "en"
+      },
+      {
+        "chapter_id": "ch_9f4dff2d-da2b-4c8d-8212-b77dbf0209b6",
+        "estimated_cefr": "A2",
+        "examples": [],
+        "id": "voc_es_1_0",
+        "language_code": "es",
+        "lemma": "mercado",
+        "occurrences": [
+          {
+            "character_end": 19,
+            "character_start": 12,
+            "text_unit_id": "tu_8bd141b6-596c-46e8-9acb-c5113ab5d423",
+            "token_id": "tu_8bd141b6-596c-46e8-9acb-c5113ab5d423_tok_3"
+          },
+          {
+            "character_end": 19,
+            "character_start": 12,
+            "text_unit_id": "tu_ed3328c4-03cf-4719-aca0-c5e8b40379b6",
+            "token_id": "tu_ed3328c4-03cf-4719-aca0-c5e8b40379b6_tok_3"
+          }
+        ],
+        "part_of_speech": "noun",
+        "translation": "market",
+        "translation_language": "en"
+      },
+      {
+        "chapter_id": "ch_9f4dff2d-da2b-4c8d-8212-b77dbf0209b6",
+        "estimated_cefr": "A2",
+        "examples": [],
+        "id": "voc_es_1_1",
+        "language_code": "es",
+        "lemma": "fruta",
+        "occurrences": [
+          {
+            "character_end": 36,
+            "character_start": 31,
+            "text_unit_id": "tu_8bd141b6-596c-46e8-9acb-c5113ab5d423",
+            "token_id": "tu_8bd141b6-596c-46e8-9acb-c5113ab5d423_tok_7"
+          },
+          {
+            "character_end": 36,
+            "character_start": 31,
+            "text_unit_id": "tu_ed3328c4-03cf-4719-aca0-c5e8b40379b6",
+            "token_id": "tu_ed3328c4-03cf-4719-aca0-c5e8b40379b6_tok_7"
+          }
+        ],
+        "part_of_speech": "noun",
+        "translation": "fruit",
+        "translation_language": "en"
+      },
+      {
+        "chapter_id": "ch_9f4dff2d-da2b-4c8d-8212-b77dbf0209b6",
+        "estimated_cefr": "A2",
+        "examples": [],
+        "id": "voc_es_1_2",
+        "language_code": "es",
+        "lemma": "casa",
+        "occurrences": [
+          {
+            "character_end": 20,
+            "character_start": 16,
+            "text_unit_id": "tu_1fe248de-5cb5-4517-aacf-f4254426952c",
+            "token_id": "tu_1fe248de-5cb5-4517-aacf-f4254426952c_tok_3"
+          },
+          {
+            "character_end": 20,
+            "character_start": 16,
+            "text_unit_id": "tu_5bfa3fa3-4c42-43b9-9b87-96e02da554f1",
+            "token_id": "tu_5bfa3fa3-4c42-43b9-9b87-96e02da554f1_tok_3"
+          }
+        ],
+        "part_of_speech": "noun",
+        "translation": "house",
+        "translation_language": "en"
+      }
+    ],
+    "vocabulary_notes": [
+      {
+        "chapter_id": "ch_e1e10dbb-6fb6-4408-92a8-b77cef50bc87",
+        "language_code": "es",
+        "text": "Words for visiting a market."
+      },
+      {
+        "chapter_id": "ch_9f4dff2d-da2b-4c8d-8212-b77dbf0209b6",
+        "language_code": "es",
+        "text": "Words for visiting a market."
+      }
+    ]
+  },
+  "lineage": {
+    "origin": "curated",
+    "root_story_id": "5f53016b-3ee5-4756-8c58-14a4f2565492"
+  },
+  "metadata": {
+    "audio_style": "single",
+    "description": "Elena visits the market.",
+    "level": "A2",
+    "native_language": "en",
+    "story_type": "picture_book",
+    "target_language": "es",
+    "title": "The Market",
+    "titles_by_language": {
+      "en": "The Market",
+      "es": "The Market"
+    }
+  },
+  "podcast": {
+    "episodes": [
+      {
+        "audio_asset_ids": [],
+        "chapter_id": "ch_prologue",
+        "duration_ms": 0,
+        "id": "pod_ch_prologue",
+        "kind": "prologue",
+        "text_unit_ids": [
+          "tu_3882c155-1992-499a-aac2-014656c04ff5"
+        ],
+        "title": "Prologue"
+      },
+      {
+        "audio_asset_ids": [],
+        "chapter_id": "ch_e1e10dbb-6fb6-4408-92a8-b77cef50bc87",
+        "duration_ms": 0,
+        "id": "pod_sc_intro_ch_e1e10dbb-6fb6-4408-92a8-b77cef50bc87",
+        "kind": "chapter_intro",
+        "text_unit_ids": [
+          "tu_adfeb6cf-53d1-48bd-ab78-3a00bd8f97b7"
+        ],
+        "title": "Introduction"
+      },
+      {
+        "audio_asset_ids": [],
+        "chapter_id": "ch_e1e10dbb-6fb6-4408-92a8-b77cef50bc87",
+        "duration_ms": 0,
+        "id": "pod_ch_e1e10dbb-6fb6-4408-92a8-b77cef50bc87",
+        "kind": "chapter",
+        "text_unit_ids": [
+          "tu_4122f536-7a30-4d72-b8ac-9af266cb962f",
+          "tu_0ea855ea-5fbc-4e0d-a3c5-3760471f7649",
+          "tu_5f0bdfb5-5842-4e20-b2ee-398577df848a",
+          "tu_ee27c8f1-a695-441d-ab05-dcb0cd728ebf"
+        ],
+        "title": "Chapter 1"
+      },
+      {
+        "audio_asset_ids": [],
+        "chapter_id": "ch_9f4dff2d-da2b-4c8d-8212-b77dbf0209b6",
+        "duration_ms": 0,
+        "id": "pod_sc_intro_ch_9f4dff2d-da2b-4c8d-8212-b77dbf0209b6",
+        "kind": "chapter_intro",
+        "text_unit_ids": [
+          "tu_e76d70a0-87d0-458f-a9ac-7ec2a9bead6c"
+        ],
+        "title": "Introduction"
+      },
+      {
+        "audio_asset_ids": [],
+        "chapter_id": "ch_9f4dff2d-da2b-4c8d-8212-b77dbf0209b6",
+        "duration_ms": 0,
+        "id": "pod_ch_9f4dff2d-da2b-4c8d-8212-b77dbf0209b6",
+        "kind": "chapter",
+        "text_unit_ids": [
+          "tu_8bd141b6-596c-46e8-9acb-c5113ab5d423",
+          "tu_1fe248de-5cb5-4517-aacf-f4254426952c",
+          "tu_ed3328c4-03cf-4719-aca0-c5e8b40379b6",
+          "tu_5bfa3fa3-4c42-43b9-9b87-96e02da554f1"
+        ],
+        "title": "Chapter 2"
+      },
+      {
+        "audio_asset_ids": [],
+        "chapter_id": "ch_epilogue",
+        "duration_ms": 0,
+        "id": "pod_ch_epilogue",
+        "kind": "epilogue",
+        "text_unit_ids": [
+          "tu_789624e0-c23c-4990-a491-097f3c65c109"
+        ],
+        "title": "Epilogue"
+      }
+    ],
+    "language_code": "es",
+    "title": "The Market"
+  },
+  "published_at": "2026-12-27T02:08:11Z",
+  "published_format_version": 1,
+  "story_id": "5f53016b-3ee5-4756-8c58-14a4f2565492",
+  "text_units": [
+    {
+      "by_language": {
+        "en": {
+          "text": "Elena remembers the market.",
+          "tokens": [
+            {
+              "character_end": 5,
+              "character_start": 0,
+              "id": "tu_3882c155-1992-499a-aac2-014656c04ff5_tok_0",
+              "text": "Elena"
+            },
+            {
+              "character_end": 15,
+              "character_start": 6,
+              "id": "tu_3882c155-1992-499a-aac2-014656c04ff5_tok_1",
+              "text": "remembers"
+            },
+            {
+              "character_end": 19,
+              "character_start": 16,
+              "id": "tu_3882c155-1992-499a-aac2-014656c04ff5_tok_2",
+              "text": "the"
+            },
+            {
+              "character_end": 26,
+              "character_start": 20,
+              "id": "tu_3882c155-1992-499a-aac2-014656c04ff5_tok_3",
+              "text": "market"
+            }
+          ]
+        },
+        "es": {
+          "text": "Elena recuerda el mercado.",
+          "tokens": [
+            {
+              "character_end": 5,
+              "character_start": 0,
+              "id": "tu_3882c155-1992-499a-aac2-014656c04ff5_tok_0",
+              "text": "Elena"
+            },
+            {
+              "character_end": 14,
+              "character_start": 6,
+              "id": "tu_3882c155-1992-499a-aac2-014656c04ff5_tok_1",
+              "text": "recuerda"
+            },
+            {
+              "character_end": 17,
+              "character_start": 15,
+              "id": "tu_3882c155-1992-499a-aac2-014656c04ff5_tok_2",
+              "text": "el"
+            },
+            {
+              "character_end": 25,
+              "character_start": 18,
+              "id": "tu_3882c155-1992-499a-aac2-014656c04ff5_tok_3",
+              "text": "mercado"
+            }
+          ]
+        }
+      },
+      "chapter_id": "ch_prologue",
+      "content_hash": "sha256:f249263898b8683cd1a7322f2c7cb1df61bf96b5c716b8c9e2ac470feb5f9892",
+      "id": "tu_3882c155-1992-499a-aac2-014656c04ff5",
+      "kind": "narration_sentence",
+      "paragraph_start": true,
+      "scene_id": "sc_prologue",
+      "sequence": 0
+    },
+    {
+      "by_language": {
+        "en": {
+          "text": "Elena arrives at the market.",
+          "tokens": [
+            {
+              "character_end": 5,
+              "character_start": 0,
+              "id": "tu_adfeb6cf-53d1-48bd-ab78-3a00bd8f97b7_tok_0",
+              "text": "Elena"
+            },
+            {
+              "character_end": 13,
+              "character_start": 6,
+              "id": "tu_adfeb6cf-53d1-48bd-ab78-3a00bd8f97b7_tok_1",
+              "text": "arrives"
+            },
+            {
+              "character_end": 16,
+              "character_start": 14,
+              "id": "tu_adfeb6cf-53d1-48bd-ab78-3a00bd8f97b7_tok_2",
+              "text": "at"
+            },
+            {
+              "character_end": 20,
+              "character_start": 17,
+              "id": "tu_adfeb6cf-53d1-48bd-ab78-3a00bd8f97b7_tok_3",
+              "text": "the"
+            },
+            {
+              "character_end": 27,
+              "character_start": 21,
+              "id": "tu_adfeb6cf-53d1-48bd-ab78-3a00bd8f97b7_tok_4",
+              "text": "market"
+            }
+          ]
+        },
+        "es": {
+          "text": "Elena llega al mercado.",
+          "tokens": [
+            {
+              "character_end": 5,
+              "character_start": 0,
+              "id": "tu_adfeb6cf-53d1-48bd-ab78-3a00bd8f97b7_tok_0",
+              "text": "Elena"
+            },
+            {
+              "character_end": 11,
+              "character_start": 6,
+              "id": "tu_adfeb6cf-53d1-48bd-ab78-3a00bd8f97b7_tok_1",
+              "text": "llega"
+            },
+            {
+              "character_end": 14,
+              "character_start": 12,
+              "id": "tu_adfeb6cf-53d1-48bd-ab78-3a00bd8f97b7_tok_2",
+              "text": "al"
+            },
+            {
+              "character_end": 22,
+              "character_start": 15,
+              "id": "tu_adfeb6cf-53d1-48bd-ab78-3a00bd8f97b7_tok_3",
+              "text": "mercado"
+            }
+          ]
+        }
+      },
+      "chapter_id": "ch_e1e10dbb-6fb6-4408-92a8-b77cef50bc87",
+      "content_hash": "sha256:421aed60f77fb5691a220ebf1beb9eb370193693d38c7ea634ec5aadd9856a3e",
+      "id": "tu_adfeb6cf-53d1-48bd-ab78-3a00bd8f97b7",
+      "kind": "chapter_intro",
+      "paragraph_start": true,
+      "scene_id": "sc_intro_ch_e1e10dbb-6fb6-4408-92a8-b77cef50bc87",
+      "sequence": 0
+    },
+    {
+      "by_language": {
+        "en": {
+          "text": "Elena goes to the market 😊 and buys fruit.",
+          "tokens": [
+            {
+              "character_end": 5,
+              "character_start": 0,
+              "id": "tu_4122f536-7a30-4d72-b8ac-9af266cb962f_tok_0",
+              "text": "Elena"
+            },
+            {
+              "character_end": 10,
+              "character_start": 6,
+              "id": "tu_4122f536-7a30-4d72-b8ac-9af266cb962f_tok_1",
+              "text": "goes"
+            },
+            {
+              "character_end": 13,
+              "character_start": 11,
+              "id": "tu_4122f536-7a30-4d72-b8ac-9af266cb962f_tok_2",
+              "text": "to"
+            },
+            {
+              "character_end": 17,
+              "character_start": 14,
+              "id": "tu_4122f536-7a30-4d72-b8ac-9af266cb962f_tok_3",
+              "text": "the"
+            },
+            {
+              "character_end": 24,
+              "character_start": 18,
+              "id": "tu_4122f536-7a30-4d72-b8ac-9af266cb962f_tok_4",
+              "text": "market"
+            },
+            {
+              "character_end": 26,
+              "character_start": 25,
+              "id": "tu_4122f536-7a30-4d72-b8ac-9af266cb962f_tok_5",
+              "text": "😊"
+            },
+            {
+              "character_end": 30,
+              "character_start": 27,
+              "id": "tu_4122f536-7a30-4d72-b8ac-9af266cb962f_tok_6",
+              "text": "and"
+            },
+            {
+              "character_end": 35,
+              "character_start": 31,
+              "id": "tu_4122f536-7a30-4d72-b8ac-9af266cb962f_tok_7",
+              "text": "buys"
+            },
+            {
+              "character_end": 41,
+              "character_start": 36,
+              "id": "tu_4122f536-7a30-4d72-b8ac-9af266cb962f_tok_8",
+              "text": "fruit"
+            }
+          ]
+        },
+        "es": {
+          "text": "Elena va al mercado 😊 y compra fruta.",
+          "tokens": [
+            {
+              "character_end": 5,
+              "character_start": 0,
+              "id": "tu_4122f536-7a30-4d72-b8ac-9af266cb962f_tok_0",
+              "text": "Elena"
+            },
+            {
+              "character_end": 8,
+              "character_start": 6,
+              "id": "tu_4122f536-7a30-4d72-b8ac-9af266cb962f_tok_1",
+              "text": "va"
+            },
+            {
+              "character_end": 11,
+              "character_start": 9,
+              "id": "tu_4122f536-7a30-4d72-b8ac-9af266cb962f_tok_2",
+              "text": "al"
+            },
+            {
+              "character_end": 19,
+              "character_start": 12,
+              "id": "tu_4122f536-7a30-4d72-b8ac-9af266cb962f_tok_3",
+              "text": "mercado"
+            },
+            {
+              "character_end": 21,
+              "character_start": 20,
+              "id": "tu_4122f536-7a30-4d72-b8ac-9af266cb962f_tok_4",
+              "text": "😊"
+            },
+            {
+              "character_end": 23,
+              "character_start": 22,
+              "id": "tu_4122f536-7a30-4d72-b8ac-9af266cb962f_tok_5",
+              "text": "y"
+            },
+            {
+              "character_end": 30,
+              "character_start": 24,
+              "id": "tu_4122f536-7a30-4d72-b8ac-9af266cb962f_tok_6",
+              "text": "compra"
+            },
+            {
+              "character_end": 36,
+              "character_start": 31,
+              "id": "tu_4122f536-7a30-4d72-b8ac-9af266cb962f_tok_7",
+              "text": "fruta"
+            }
+          ]
+        }
+      },
+      "chapter_id": "ch_e1e10dbb-6fb6-4408-92a8-b77cef50bc87",
+      "content_hash": "sha256:b5c576f170317d6477b9299f705a369f756c280f11b9a716eccd35b1a45ce50c",
+      "id": "tu_4122f536-7a30-4d72-b8ac-9af266cb962f",
+      "kind": "caption",
+      "paragraph_start": true,
+      "scene_id": "sc_b30e0d81-b6e8-40a1-8cfe-3fcabc7e94ef",
+      "sequence": 0
+    },
+    {
+      "by_language": {
+        "en": {
+          "text": "I want to go home.",
+          "tokens": [
+            {
+              "character_end": 1,
+              "character_start": 0,
+              "id": "tu_0ea855ea-5fbc-4e0d-a3c5-3760471f7649_tok_0",
+              "text": "I"
+            },
+            {
+              "character_end": 6,
+              "character_start": 2,
+              "id": "tu_0ea855ea-5fbc-4e0d-a3c5-3760471f7649_tok_1",
+              "text": "want"
+            },
+            {
+              "character_end": 9,
+              "character_start": 7,
+              "id": "tu_0ea855ea-5fbc-4e0d-a3c5-3760471f7649_tok_2",
+              "text": "to"
+            },
+            {
+              "character_end": 12,
+              "character_start": 10,
+              "id": "tu_0ea855ea-5fbc-4e0d-a3c5-3760471f7649_tok_3",
+              "text": "go"
+            },
+            {
+              "character_end": 17,
+              "character_start": 13,
+              "id": "tu_0ea855ea-5fbc-4e0d-a3c5-3760471f7649_tok_4",
+              "text": "home"
+            }
+          ]
+        },
+        "es": {
+          "text": "Quiero volver a casa.",
+          "tokens": [
+            {
+              "character_end": 6,
+              "character_start": 0,
+              "id": "tu_0ea855ea-5fbc-4e0d-a3c5-3760471f7649_tok_0",
+              "text": "Quiero"
+            },
+            {
+              "character_end": 13,
+              "character_start": 7,
+              "id": "tu_0ea855ea-5fbc-4e0d-a3c5-3760471f7649_tok_1",
+              "text": "volver"
+            },
+            {
+              "character_end": 15,
+              "character_start": 14,
+              "id": "tu_0ea855ea-5fbc-4e0d-a3c5-3760471f7649_tok_2",
+              "text": "a"
+            },
+            {
+              "character_end": 20,
+              "character_start": 16,
+              "id": "tu_0ea855ea-5fbc-4e0d-a3c5-3760471f7649_tok_3",
+              "text": "casa"
+            }
+          ]
+        }
+      },
+      "chapter_id": "ch_e1e10dbb-6fb6-4408-92a8-b77cef50bc87",
+      "content_hash": "sha256:79d328f84853fc7aa25e4777d26fe27bbce25709742faf8b840f036a70fca2f5",
+      "id": "tu_0ea855ea-5fbc-4e0d-a3c5-3760471f7649",
+      "kind": "dialogue_turn",
+      "paragraph_start": false,
+      "scene_id": "sc_b30e0d81-b6e8-40a1-8cfe-3fcabc7e94ef",
+      "sequence": 1,
+      "speaker_id": "char_a3b560f0-146a-41a9-bd5e-0fb0e1d09a2c"
+    },
+    {
+      "by_language": {
+        "en": {
+          "text": "Elena goes to the market 😊 and buys fruit.",
+          "tokens": [
+            {
+              "character_end": 5,
+              "character_start": 0,
+              "id": "tu_5f0bdfb5-5842-4e20-b2ee-398577df848a_tok_0",
+              "text": "Elena"
+            },
+            {
+              "character_end": 10,
+              "character_start": 6,
+              "id": "tu_5f0bdfb5-5842-4e20-b2ee-398577df848a_tok_1",
+              "text": "goes"
+            },
+            {
+              "character_end": 13,
+              "character_start": 11,
+              "id": "tu_5f0bdfb5-5842-4e20-b2ee-398577df848a_tok_2",
+              "text": "to"
+            },
+            {
+              "character_end": 17,
+              "character_start": 14,
+              "id": "tu_5f0bdfb5-5842-4e20-b2ee-398577df848a_tok_3",
+              "text": "the"
+            },
+            {
+              "character_end": 24,
+              "character_start": 18,
+              "id": "tu_5f0bdfb5-5842-4e20-b2ee-398577df848a_tok_4",
+              "text": "market"
+            },
+            {
+              "character_end": 26,
+              "character_start": 25,
+              "id": "tu_5f0bdfb5-5842-4e20-b2ee-398577df848a_tok_5",
+              "text": "😊"
+            },
+            {
+              "character_end": 30,
+              "character_start": 27,
+              "id": "tu_5f0bdfb5-5842-4e20-b2ee-398577df848a_tok_6",
+              "text": "and"
+            },
+            {
+              "character_end": 35,
+              "character_start": 31,
+              "id": "tu_5f0bdfb5-5842-4e20-b2ee-398577df848a_tok_7",
+              "text": "buys"
+            },
+            {
+              "character_end": 41,
+              "character_start": 36,
+              "id": "tu_5f0bdfb5-5842-4e20-b2ee-398577df848a_tok_8",
+              "text": "fruit"
+            }
+          ]
+        },
+        "es": {
+          "text": "Elena va al mercado 😊 y compra fruta.",
+          "tokens": [
+            {
+              "character_end": 5,
+              "character_start": 0,
+              "id": "tu_5f0bdfb5-5842-4e20-b2ee-398577df848a_tok_0",
+              "text": "Elena"
+            },
+            {
+              "character_end": 8,
+              "character_start": 6,
+              "id": "tu_5f0bdfb5-5842-4e20-b2ee-398577df848a_tok_1",
+              "text": "va"
+            },
+            {
+              "character_end": 11,
+              "character_start": 9,
+              "id": "tu_5f0bdfb5-5842-4e20-b2ee-398577df848a_tok_2",
+              "text": "al"
+            },
+            {
+              "character_end": 19,
+              "character_start": 12,
+              "id": "tu_5f0bdfb5-5842-4e20-b2ee-398577df848a_tok_3",
+              "text": "mercado"
+            },
+            {
+              "character_end": 21,
+              "character_start": 20,
+              "id": "tu_5f0bdfb5-5842-4e20-b2ee-398577df848a_tok_4",
+              "text": "😊"
+            },
+            {
+              "character_end": 23,
+              "character_start": 22,
+              "id": "tu_5f0bdfb5-5842-4e20-b2ee-398577df848a_tok_5",
+              "text": "y"
+            },
+            {
+              "character_end": 30,
+              "character_start": 24,
+              "id": "tu_5f0bdfb5-5842-4e20-b2ee-398577df848a_tok_6",
+              "text": "compra"
+            },
+            {
+              "character_end": 36,
+              "character_start": 31,
+              "id": "tu_5f0bdfb5-5842-4e20-b2ee-398577df848a_tok_7",
+              "text": "fruta"
+            }
+          ]
+        }
+      },
+      "chapter_id": "ch_e1e10dbb-6fb6-4408-92a8-b77cef50bc87",
+      "content_hash": "sha256:b5c576f170317d6477b9299f705a369f756c280f11b9a716eccd35b1a45ce50c",
+      "id": "tu_5f0bdfb5-5842-4e20-b2ee-398577df848a",
+      "kind": "caption",
+      "paragraph_start": true,
+      "scene_id": "sc_4ace0f5c-84bd-4ecf-b1a9-0b9bd108e479",
+      "sequence": 0
+    },
+    {
+      "by_language": {
+        "en": {
+          "text": "I want to go home.",
+          "tokens": [
+            {
+              "character_end": 1,
+              "character_start": 0,
+              "id": "tu_ee27c8f1-a695-441d-ab05-dcb0cd728ebf_tok_0",
+              "text": "I"
+            },
+            {
+              "character_end": 6,
+              "character_start": 2,
+              "id": "tu_ee27c8f1-a695-441d-ab05-dcb0cd728ebf_tok_1",
+              "text": "want"
+            },
+            {
+              "character_end": 9,
+              "character_start": 7,
+              "id": "tu_ee27c8f1-a695-441d-ab05-dcb0cd728ebf_tok_2",
+              "text": "to"
+            },
+            {
+              "character_end": 12,
+              "character_start": 10,
+              "id": "tu_ee27c8f1-a695-441d-ab05-dcb0cd728ebf_tok_3",
+              "text": "go"
+            },
+            {
+              "character_end": 17,
+              "character_start": 13,
+              "id": "tu_ee27c8f1-a695-441d-ab05-dcb0cd728ebf_tok_4",
+              "text": "home"
+            }
+          ]
+        },
+        "es": {
+          "text": "Quiero volver a casa.",
+          "tokens": [
+            {
+              "character_end": 6,
+              "character_start": 0,
+              "id": "tu_ee27c8f1-a695-441d-ab05-dcb0cd728ebf_tok_0",
+              "text": "Quiero"
+            },
+            {
+              "character_end": 13,
+              "character_start": 7,
+              "id": "tu_ee27c8f1-a695-441d-ab05-dcb0cd728ebf_tok_1",
+              "text": "volver"
+            },
+            {
+              "character_end": 15,
+              "character_start": 14,
+              "id": "tu_ee27c8f1-a695-441d-ab05-dcb0cd728ebf_tok_2",
+              "text": "a"
+            },
+            {
+              "character_end": 20,
+              "character_start": 16,
+              "id": "tu_ee27c8f1-a695-441d-ab05-dcb0cd728ebf_tok_3",
+              "text": "casa"
+            }
+          ]
+        }
+      },
+      "chapter_id": "ch_e1e10dbb-6fb6-4408-92a8-b77cef50bc87",
+      "content_hash": "sha256:79d328f84853fc7aa25e4777d26fe27bbce25709742faf8b840f036a70fca2f5",
+      "id": "tu_ee27c8f1-a695-441d-ab05-dcb0cd728ebf",
+      "kind": "dialogue_turn",
+      "paragraph_start": false,
+      "scene_id": "sc_4ace0f5c-84bd-4ecf-b1a9-0b9bd108e479",
+      "sequence": 1,
+      "speaker_id": "char_a3b560f0-146a-41a9-bd5e-0fb0e1d09a2c"
+    },
+    {
+      "by_language": {
+        "en": {
+          "text": "Elena arrives at the market.",
+          "tokens": [
+            {
+              "character_end": 5,
+              "character_start": 0,
+              "id": "tu_e76d70a0-87d0-458f-a9ac-7ec2a9bead6c_tok_0",
+              "text": "Elena"
+            },
+            {
+              "character_end": 13,
+              "character_start": 6,
+              "id": "tu_e76d70a0-87d0-458f-a9ac-7ec2a9bead6c_tok_1",
+              "text": "arrives"
+            },
+            {
+              "character_end": 16,
+              "character_start": 14,
+              "id": "tu_e76d70a0-87d0-458f-a9ac-7ec2a9bead6c_tok_2",
+              "text": "at"
+            },
+            {
+              "character_end": 20,
+              "character_start": 17,
+              "id": "tu_e76d70a0-87d0-458f-a9ac-7ec2a9bead6c_tok_3",
+              "text": "the"
+            },
+            {
+              "character_end": 27,
+              "character_start": 21,
+              "id": "tu_e76d70a0-87d0-458f-a9ac-7ec2a9bead6c_tok_4",
+              "text": "market"
+            }
+          ]
+        },
+        "es": {
+          "text": "Elena llega al mercado.",
+          "tokens": [
+            {
+              "character_end": 5,
+              "character_start": 0,
+              "id": "tu_e76d70a0-87d0-458f-a9ac-7ec2a9bead6c_tok_0",
+              "text": "Elena"
+            },
+            {
+              "character_end": 11,
+              "character_start": 6,
+              "id": "tu_e76d70a0-87d0-458f-a9ac-7ec2a9bead6c_tok_1",
+              "text": "llega"
+            },
+            {
+              "character_end": 14,
+              "character_start": 12,
+              "id": "tu_e76d70a0-87d0-458f-a9ac-7ec2a9bead6c_tok_2",
+              "text": "al"
+            },
+            {
+              "character_end": 22,
+              "character_start": 15,
+              "id": "tu_e76d70a0-87d0-458f-a9ac-7ec2a9bead6c_tok_3",
+              "text": "mercado"
+            }
+          ]
+        }
+      },
+      "chapter_id": "ch_9f4dff2d-da2b-4c8d-8212-b77dbf0209b6",
+      "content_hash": "sha256:421aed60f77fb5691a220ebf1beb9eb370193693d38c7ea634ec5aadd9856a3e",
+      "id": "tu_e76d70a0-87d0-458f-a9ac-7ec2a9bead6c",
+      "kind": "chapter_intro",
+      "paragraph_start": true,
+      "scene_id": "sc_intro_ch_9f4dff2d-da2b-4c8d-8212-b77dbf0209b6",
+      "sequence": 0
+    },
+    {
+      "by_language": {
+        "en": {
+          "text": "Elena goes to the market 😊 and buys fruit.",
+          "tokens": [
+            {
+              "character_end": 5,
+              "character_start": 0,
+              "id": "tu_8bd141b6-596c-46e8-9acb-c5113ab5d423_tok_0",
+              "text": "Elena"
+            },
+            {
+              "character_end": 10,
+              "character_start": 6,
+              "id": "tu_8bd141b6-596c-46e8-9acb-c5113ab5d423_tok_1",
+              "text": "goes"
+            },
+            {
+              "character_end": 13,
+              "character_start": 11,
+              "id": "tu_8bd141b6-596c-46e8-9acb-c5113ab5d423_tok_2",
+              "text": "to"
+            },
+            {
+              "character_end": 17,
+              "character_start": 14,
+              "id": "tu_8bd141b6-596c-46e8-9acb-c5113ab5d423_tok_3",
+              "text": "the"
+            },
+            {
+              "character_end": 24,
+              "character_start": 18,
+              "id": "tu_8bd141b6-596c-46e8-9acb-c5113ab5d423_tok_4",
+              "text": "market"
+            },
+            {
+              "character_end": 26,
+              "character_start": 25,
+              "id": "tu_8bd141b6-596c-46e8-9acb-c5113ab5d423_tok_5",
+              "text": "😊"
+            },
+            {
+              "character_end": 30,
+              "character_start": 27,
+              "id": "tu_8bd141b6-596c-46e8-9acb-c5113ab5d423_tok_6",
+              "text": "and"
+            },
+            {
+              "character_end": 35,
+              "character_start": 31,
+              "id": "tu_8bd141b6-596c-46e8-9acb-c5113ab5d423_tok_7",
+              "text": "buys"
+            },
+            {
+              "character_end": 41,
+              "character_start": 36,
+              "id": "tu_8bd141b6-596c-46e8-9acb-c5113ab5d423_tok_8",
+              "text": "fruit"
+            }
+          ]
+        },
+        "es": {
+          "text": "Elena va al mercado 😊 y compra fruta.",
+          "tokens": [
+            {
+              "character_end": 5,
+              "character_start": 0,
+              "id": "tu_8bd141b6-596c-46e8-9acb-c5113ab5d423_tok_0",
+              "text": "Elena"
+            },
+            {
+              "character_end": 8,
+              "character_start": 6,
+              "id": "tu_8bd141b6-596c-46e8-9acb-c5113ab5d423_tok_1",
+              "text": "va"
+            },
+            {
+              "character_end": 11,
+              "character_start": 9,
+              "id": "tu_8bd141b6-596c-46e8-9acb-c5113ab5d423_tok_2",
+              "text": "al"
+            },
+            {
+              "character_end": 19,
+              "character_start": 12,
+              "id": "tu_8bd141b6-596c-46e8-9acb-c5113ab5d423_tok_3",
+              "text": "mercado"
+            },
+            {
+              "character_end": 21,
+              "character_start": 20,
+              "id": "tu_8bd141b6-596c-46e8-9acb-c5113ab5d423_tok_4",
+              "text": "😊"
+            },
+            {
+              "character_end": 23,
+              "character_start": 22,
+              "id": "tu_8bd141b6-596c-46e8-9acb-c5113ab5d423_tok_5",
+              "text": "y"
+            },
+            {
+              "character_end": 30,
+              "character_start": 24,
+              "id": "tu_8bd141b6-596c-46e8-9acb-c5113ab5d423_tok_6",
+              "text": "compra"
+            },
+            {
+              "character_end": 36,
+              "character_start": 31,
+              "id": "tu_8bd141b6-596c-46e8-9acb-c5113ab5d423_tok_7",
+              "text": "fruta"
+            }
+          ]
+        }
+      },
+      "chapter_id": "ch_9f4dff2d-da2b-4c8d-8212-b77dbf0209b6",
+      "content_hash": "sha256:b5c576f170317d6477b9299f705a369f756c280f11b9a716eccd35b1a45ce50c",
+      "id": "tu_8bd141b6-596c-46e8-9acb-c5113ab5d423",
+      "kind": "caption",
+      "paragraph_start": true,
+      "scene_id": "sc_4a4614a4-90a2-4661-b1f7-e55792cab385",
+      "sequence": 0
+    },
+    {
+      "by_language": {
+        "en": {
+          "text": "I want to go home.",
+          "tokens": [
+            {
+              "character_end": 1,
+              "character_start": 0,
+              "id": "tu_1fe248de-5cb5-4517-aacf-f4254426952c_tok_0",
+              "text": "I"
+            },
+            {
+              "character_end": 6,
+              "character_start": 2,
+              "id": "tu_1fe248de-5cb5-4517-aacf-f4254426952c_tok_1",
+              "text": "want"
+            },
+            {
+              "character_end": 9,
+              "character_start": 7,
+              "id": "tu_1fe248de-5cb5-4517-aacf-f4254426952c_tok_2",
+              "text": "to"
+            },
+            {
+              "character_end": 12,
+              "character_start": 10,
+              "id": "tu_1fe248de-5cb5-4517-aacf-f4254426952c_tok_3",
+              "text": "go"
+            },
+            {
+              "character_end": 17,
+              "character_start": 13,
+              "id": "tu_1fe248de-5cb5-4517-aacf-f4254426952c_tok_4",
+              "text": "home"
+            }
+          ]
+        },
+        "es": {
+          "text": "Quiero volver a casa.",
+          "tokens": [
+            {
+              "character_end": 6,
+              "character_start": 0,
+              "id": "tu_1fe248de-5cb5-4517-aacf-f4254426952c_tok_0",
+              "text": "Quiero"
+            },
+            {
+              "character_end": 13,
+              "character_start": 7,
+              "id": "tu_1fe248de-5cb5-4517-aacf-f4254426952c_tok_1",
+              "text": "volver"
+            },
+            {
+              "character_end": 15,
+              "character_start": 14,
+              "id": "tu_1fe248de-5cb5-4517-aacf-f4254426952c_tok_2",
+              "text": "a"
+            },
+            {
+              "character_end": 20,
+              "character_start": 16,
+              "id": "tu_1fe248de-5cb5-4517-aacf-f4254426952c_tok_3",
+              "text": "casa"
+            }
+          ]
+        }
+      },
+      "chapter_id": "ch_9f4dff2d-da2b-4c8d-8212-b77dbf0209b6",
+      "content_hash": "sha256:79d328f84853fc7aa25e4777d26fe27bbce25709742faf8b840f036a70fca2f5",
+      "id": "tu_1fe248de-5cb5-4517-aacf-f4254426952c",
+      "kind": "dialogue_turn",
+      "paragraph_start": false,
+      "scene_id": "sc_4a4614a4-90a2-4661-b1f7-e55792cab385",
+      "sequence": 1,
+      "speaker_id": "char_a3b560f0-146a-41a9-bd5e-0fb0e1d09a2c"
+    },
+    {
+      "by_language": {
+        "en": {
+          "text": "Elena goes to the market 😊 and buys fruit.",
+          "tokens": [
+            {
+              "character_end": 5,
+              "character_start": 0,
+              "id": "tu_ed3328c4-03cf-4719-aca0-c5e8b40379b6_tok_0",
+              "text": "Elena"
+            },
+            {
+              "character_end": 10,
+              "character_start": 6,
+              "id": "tu_ed3328c4-03cf-4719-aca0-c5e8b40379b6_tok_1",
+              "text": "goes"
+            },
+            {
+              "character_end": 13,
+              "character_start": 11,
+              "id": "tu_ed3328c4-03cf-4719-aca0-c5e8b40379b6_tok_2",
+              "text": "to"
+            },
+            {
+              "character_end": 17,
+              "character_start": 14,
+              "id": "tu_ed3328c4-03cf-4719-aca0-c5e8b40379b6_tok_3",
+              "text": "the"
+            },
+            {
+              "character_end": 24,
+              "character_start": 18,
+              "id": "tu_ed3328c4-03cf-4719-aca0-c5e8b40379b6_tok_4",
+              "text": "market"
+            },
+            {
+              "character_end": 26,
+              "character_start": 25,
+              "id": "tu_ed3328c4-03cf-4719-aca0-c5e8b40379b6_tok_5",
+              "text": "😊"
+            },
+            {
+              "character_end": 30,
+              "character_start": 27,
+              "id": "tu_ed3328c4-03cf-4719-aca0-c5e8b40379b6_tok_6",
+              "text": "and"
+            },
+            {
+              "character_end": 35,
+              "character_start": 31,
+              "id": "tu_ed3328c4-03cf-4719-aca0-c5e8b40379b6_tok_7",
+              "text": "buys"
+            },
+            {
+              "character_end": 41,
+              "character_start": 36,
+              "id": "tu_ed3328c4-03cf-4719-aca0-c5e8b40379b6_tok_8",
+              "text": "fruit"
+            }
+          ]
+        },
+        "es": {
+          "text": "Elena va al mercado 😊 y compra fruta.",
+          "tokens": [
+            {
+              "character_end": 5,
+              "character_start": 0,
+              "id": "tu_ed3328c4-03cf-4719-aca0-c5e8b40379b6_tok_0",
+              "text": "Elena"
+            },
+            {
+              "character_end": 8,
+              "character_start": 6,
+              "id": "tu_ed3328c4-03cf-4719-aca0-c5e8b40379b6_tok_1",
+              "text": "va"
+            },
+            {
+              "character_end": 11,
+              "character_start": 9,
+              "id": "tu_ed3328c4-03cf-4719-aca0-c5e8b40379b6_tok_2",
+              "text": "al"
+            },
+            {
+              "character_end": 19,
+              "character_start": 12,
+              "id": "tu_ed3328c4-03cf-4719-aca0-c5e8b40379b6_tok_3",
+              "text": "mercado"
+            },
+            {
+              "character_end": 21,
+              "character_start": 20,
+              "id": "tu_ed3328c4-03cf-4719-aca0-c5e8b40379b6_tok_4",
+              "text": "😊"
+            },
+            {
+              "character_end": 23,
+              "character_start": 22,
+              "id": "tu_ed3328c4-03cf-4719-aca0-c5e8b40379b6_tok_5",
+              "text": "y"
+            },
+            {
+              "character_end": 30,
+              "character_start": 24,
+              "id": "tu_ed3328c4-03cf-4719-aca0-c5e8b40379b6_tok_6",
+              "text": "compra"
+            },
+            {
+              "character_end": 36,
+              "character_start": 31,
+              "id": "tu_ed3328c4-03cf-4719-aca0-c5e8b40379b6_tok_7",
+              "text": "fruta"
+            }
+          ]
+        }
+      },
+      "chapter_id": "ch_9f4dff2d-da2b-4c8d-8212-b77dbf0209b6",
+      "content_hash": "sha256:b5c576f170317d6477b9299f705a369f756c280f11b9a716eccd35b1a45ce50c",
+      "id": "tu_ed3328c4-03cf-4719-aca0-c5e8b40379b6",
+      "kind": "caption",
+      "paragraph_start": true,
+      "scene_id": "sc_fee485a4-aca0-423e-83e1-ee174a702dab",
+      "sequence": 0
+    },
+    {
+      "by_language": {
+        "en": {
+          "text": "I want to go home.",
+          "tokens": [
+            {
+              "character_end": 1,
+              "character_start": 0,
+              "id": "tu_5bfa3fa3-4c42-43b9-9b87-96e02da554f1_tok_0",
+              "text": "I"
+            },
+            {
+              "character_end": 6,
+              "character_start": 2,
+              "id": "tu_5bfa3fa3-4c42-43b9-9b87-96e02da554f1_tok_1",
+              "text": "want"
+            },
+            {
+              "character_end": 9,
+              "character_start": 7,
+              "id": "tu_5bfa3fa3-4c42-43b9-9b87-96e02da554f1_tok_2",
+              "text": "to"
+            },
+            {
+              "character_end": 12,
+              "character_start": 10,
+              "id": "tu_5bfa3fa3-4c42-43b9-9b87-96e02da554f1_tok_3",
+              "text": "go"
+            },
+            {
+              "character_end": 17,
+              "character_start": 13,
+              "id": "tu_5bfa3fa3-4c42-43b9-9b87-96e02da554f1_tok_4",
+              "text": "home"
+            }
+          ]
+        },
+        "es": {
+          "text": "Quiero volver a casa.",
+          "tokens": [
+            {
+              "character_end": 6,
+              "character_start": 0,
+              "id": "tu_5bfa3fa3-4c42-43b9-9b87-96e02da554f1_tok_0",
+              "text": "Quiero"
+            },
+            {
+              "character_end": 13,
+              "character_start": 7,
+              "id": "tu_5bfa3fa3-4c42-43b9-9b87-96e02da554f1_tok_1",
+              "text": "volver"
+            },
+            {
+              "character_end": 15,
+              "character_start": 14,
+              "id": "tu_5bfa3fa3-4c42-43b9-9b87-96e02da554f1_tok_2",
+              "text": "a"
+            },
+            {
+              "character_end": 20,
+              "character_start": 16,
+              "id": "tu_5bfa3fa3-4c42-43b9-9b87-96e02da554f1_tok_3",
+              "text": "casa"
+            }
+          ]
+        }
+      },
+      "chapter_id": "ch_9f4dff2d-da2b-4c8d-8212-b77dbf0209b6",
+      "content_hash": "sha256:79d328f84853fc7aa25e4777d26fe27bbce25709742faf8b840f036a70fca2f5",
+      "id": "tu_5bfa3fa3-4c42-43b9-9b87-96e02da554f1",
+      "kind": "dialogue_turn",
+      "paragraph_start": false,
+      "scene_id": "sc_fee485a4-aca0-423e-83e1-ee174a702dab",
+      "sequence": 1,
+      "speaker_id": "char_a3b560f0-146a-41a9-bd5e-0fb0e1d09a2c"
+    },
+    {
+      "by_language": {
+        "en": {
+          "text": "Elena returns home.",
+          "tokens": [
+            {
+              "character_end": 5,
+              "character_start": 0,
+              "id": "tu_789624e0-c23c-4990-a491-097f3c65c109_tok_0",
+              "text": "Elena"
+            },
+            {
+              "character_end": 13,
+              "character_start": 6,
+              "id": "tu_789624e0-c23c-4990-a491-097f3c65c109_tok_1",
+              "text": "returns"
+            },
+            {
+              "character_end": 18,
+              "character_start": 14,
+              "id": "tu_789624e0-c23c-4990-a491-097f3c65c109_tok_2",
+              "text": "home"
+            }
+          ]
+        },
+        "es": {
+          "text": "Elena vuelve a casa.",
+          "tokens": [
+            {
+              "character_end": 5,
+              "character_start": 0,
+              "id": "tu_789624e0-c23c-4990-a491-097f3c65c109_tok_0",
+              "text": "Elena"
+            },
+            {
+              "character_end": 12,
+              "character_start": 6,
+              "id": "tu_789624e0-c23c-4990-a491-097f3c65c109_tok_1",
+              "text": "vuelve"
+            },
+            {
+              "character_end": 14,
+              "character_start": 13,
+              "id": "tu_789624e0-c23c-4990-a491-097f3c65c109_tok_2",
+              "text": "a"
+            },
+            {
+              "character_end": 19,
+              "character_start": 15,
+              "id": "tu_789624e0-c23c-4990-a491-097f3c65c109_tok_3",
+              "text": "casa"
+            }
+          ]
+        }
+      },
+      "chapter_id": "ch_epilogue",
+      "content_hash": "sha256:51729599fa63a6cba1909467772d57a403ab02b714b73d30e79a5aa2902e5413",
+      "id": "tu_789624e0-c23c-4990-a491-097f3c65c109",
+      "kind": "narration_sentence",
+      "paragraph_start": true,
+      "scene_id": "sc_epilogue",
+      "sequence": 0
+    }
+  ]
+}

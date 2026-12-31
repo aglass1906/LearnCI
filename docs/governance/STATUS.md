@@ -8,8 +8,6 @@
 
 - 🟨 **Epic ab00bc-0001** — Published Story V1 on iOS (1/2 Stories complete)
   - Next: **Story ab00bc-1.2** — Chapter Comprehension Quizzes
-- 🟨 **Epic ab00bc-0010** — Accounts, Profile & Sync (0/1 Stories complete)
-  - 🟨 **Story ab00bc-10.1** (close-out; integration pending): Backend Environments (DEV, TEST, PROD)
 
 ## Rollup
 
@@ -24,7 +22,7 @@
 | ab00bc-0007 | Resource Library & Favorites | ⬜ Planned |
 | ab00bc-0008 | Progress & Coaching | ⬜ Planned |
 | ab00bc-0009 | Shared Playback & CarPlay | ⬜ Planned |
-| ab00bc-0010 | Accounts, Profile & Sync | 🟨 In progress |
+| ab00bc-0010 | Accounts, Profile & Sync | ✅ Complete |
 
 ## Epic ab00bc-0001 — Published Story V1 on iOS 🟨
 
@@ -86,8 +84,8 @@
 
 - No Stories yet.
 
-## Epic ab00bc-0010 — Accounts, Profile & Sync 🟨
+## Epic ab00bc-0010 — Accounts, Profile & Sync ✅
 
 > Canonical Plan: [`EPIC-ab00bc-0010-ACCOUNTS-SYNC.md`](./backlog/epic-ab00bc-0010-accounts-sync/EPIC-ab00bc-0010-ACCOUNTS-SYNC.md).
 
-- [ ] [**Story ab00bc-10.1**](./backlog/epic-ab00bc-0010-accounts-sync/stories/STORY-ab00bc-0010.0001-BACKEND-ENVIRONMENTS.md): Backend Environments (DEV, TEST, PROD)
+- ✅ **Epic ab00bc-0010 complete** (1 Story): [Epic plan](./backlog/epic-ab00bc-0010-accounts-sync/EPIC-ab00bc-0010-ACCOUNTS-SYNC.md)

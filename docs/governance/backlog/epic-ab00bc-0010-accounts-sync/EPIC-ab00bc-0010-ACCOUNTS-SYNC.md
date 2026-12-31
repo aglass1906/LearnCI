@@ -2,13 +2,13 @@
 id: "EPIC-ab00bc-0010"
 title: "Accounts, Profile & Sync"
 type: "epic-plan"
-status: "in_progress"
+status: "completed"
 created: "2026-12-30"
 updated: "2026-12-31"
 surfaces:
   - ios
 stories_total: 1
-stories_done: 0
+stories_done: 1
 origin_workspace_id: "ab00bc"
 horizon: "now"
 ---
@@ -16,7 +16,7 @@ horizon: "now"
 # Epic ab00bc-10 — Accounts, Profile & Sync
 
 > **Category:** Master Backlog & Epic Execution Plan  
-> **Status:** 🟨 In Progress  
+> **Status:** ✅ Completed  
 > **Master Epic Backlog:** [`docs/governance/backlog/BACKLOG.md`](../BACKLOG.md)  
 > **Living Execution Tracker:** [`docs/governance/STATUS.md`](../../STATUS.md)  
 > **Stories Directory:** [`./stories/`](./stories/)
@@ -45,7 +45,7 @@ This feature already ships. The Epic collects future work on accounts, settings,
 
 | Story | Title | Status | Specification |
 |---|---|---|---|
-| [`Story ab00bc-10.1`](./stories/STORY-ab00bc-0010.0001-BACKEND-ENVIRONMENTS.md) | Backend Environments (DEV, TEST, PROD) | 🟪 Close-out | [`STORY-ab00bc-0010.0001`](./stories/STORY-ab00bc-0010.0001-BACKEND-ENVIRONMENTS.md) |
+| [`Story ab00bc-10.1`](./stories/STORY-ab00bc-0010.0001-BACKEND-ENVIRONMENTS.md) | Backend Environments (DEV, TEST, PROD) | ✅ Completed | [`STORY-ab00bc-0010.0001`](./stories/STORY-ab00bc-0010.0001-BACKEND-ENVIRONMENTS.md) |
 
 **Candidate work, not yet scaffolded**
 - **Sync isolation**: a failure in an early `SyncManager` step, such as the profile or favorites push, still stops the remaining steps.

@@ -3,7 +3,7 @@ id: "STORY-ab00bc-0010.0001"
 epic_id: "EPIC-ab00bc-0010"
 title: "Backend Environments (DEV, TEST, PROD)"
 type: "story-spec"
-status: "closing"
+status: "completed"
 surfaces:
   - ios
 parent_epic: "docs/governance/backlog/epic-ab00bc-0010-accounts-sync/EPIC-ab00bc-0010-ACCOUNTS-SYNC.md"
@@ -19,7 +19,7 @@ review_url: ""
 # Story ab00bc-10.1 — Backend Environments (DEV, TEST, PROD)
 
 > **Parent Epic:** [Epic ab00bc-10 — Accounts, Profile & Sync](../EPIC-ab00bc-0010-ACCOUNTS-SYNC.md)  
-> **Status:** 🟪 Close-out<br>
+> **Status:** ✅ Completed  
 > **Living Tracker:** [`docs/governance/STATUS.md`](../../../STATUS.md)
 
 ---
@@ -143,3 +143,20 @@ As a LearnCI developer testing the iOS app, I want to choose the DEV, TEST, or P
 
 
 - **Reviewed revision**: `903e913733a3d7fc546f3b3e9eaac60e07066c8c`
+
+### Integration Evidence
+- Reviewed revision: `903e913733a3d7fc546f3b3e9eaac60e07066c8c`
+- Integration mode: `ancestry`
+- Integration commit: `8a4d30675634ac1b08527fa1fa7a374ec1c6dde8` on `main` (target resolved from Story override)
+- Integration evidence: Reviewed revision is an ancestor of the integration commit.
+- Final checks: `xcodebuild test -quiet -project LearnCI.xcodeproj -scheme LearnCI -destination 'platform=iOS Simulator,name=iPhone 17' -only-testing:LearnCITests -resultBundlePath /tmp/learnci-closeout-10-1.xcresult` — passed:    let lookupText = word.trimmingCharacters(in: .whitespacesAndNewlines)
+502 |         let languageName = Language(rawValue: languageCode)?.displayName ?? languageCode
+    |                                                              `- warning: main actor-isolated property 'displayName' cannot be accessed from outside of the actor; this is an error in the Swift 6 language mode
+503 |         var prompt = """
+504 |         Analyze the \(languageName) study word or phrase "\(lookupText)" for a language learner. Return JSON with string keys: translation, lemma, partOfSpeech, level, verbTense, grammarNotes. Use CEFR-style level labels when possible. Leave verbTense empty unless this is a conjugated verb form. Keep grammarNotes under 18 words.
+
+[#ActorIsolatedCall]: <https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call>
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+note: Run script build phase 'Bundle Backend Environments' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'LearnCI' from project 'LearnCI')
+Testing started
+- Merge authorization: Alan Glass

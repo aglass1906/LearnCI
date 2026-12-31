@@ -58,5 +58,6 @@ Story games reuse the same lifecycle. `PublishedStoryGameDeckBuilder` builds a l
 - **Pictures and audio**: several words can share one scene image, so picture modes and the Column Connect image round use one card per image. Picture options need enough distinct images; **Audio Only** and the Column Connect audio round need audio on every card. Story images load through `DataManager.loadImage`.
 - **Multiple Choice**: story cards use text answers, with wrong answers chosen deterministically (same part of speech, close CEFR level, no duplicate meanings).
 - **Story Mode**: offered only for story decks, in story order, with translations as a hint.
+- **Listening Challenge**: plays its own deck (`PublishedStoryClozeDeckBuilder`), one card per `learning_manifest.cloze` entry with the `audio_cloze` capability and a recording, passed to `GameView` through `gameDecks`. `ClozeManager` uses the card's `PreparedCloze` (token-range blank, published wrong answers, no padding) and keeps its current behavior for bundled decks. Offered from 3 usable exercises; option counts and **Word then Sentence** follow what every card supports.
 
 See [`05-VOCABULARY-GAMES.md`](../../docs/governance/architecture/05-VOCABULARY-GAMES.md).

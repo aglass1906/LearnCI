@@ -14,6 +14,8 @@ This page covers playing the vocabulary games with the words of a published stor
 | `StoryGameProfile` | `LearnCI/Models/PublishedStory/StoryGameProfile.swift` | The one place for eligibility thresholds and option limits |
 | `PublishedStoryGamesFlowView` | `LearnCI/Views/PublishedStory/PublishedStoryGamesFlowView.swift` | Chooser, media download, then `GameView` on the story deck |
 | `GameView` (`locksDeck`, `startsAtGameSelection`) | `LearnCI/Views/GameView.swift` | Locked-deck mode and the game menu for a story |
+| `PublishedStoryClozeDeckBuilder` | `LearnCI/Models/PublishedStory/PublishedStoryClozeDeckBuilder.swift` | Builds the Listening Challenge deck from `learning_manifest.cloze` |
+| `ClozeManager` | `LearnCI/Managers/ClozeManager.swift` | Uses a card's prepared challenge for story cards; bundled decks keep their behavior |
 | `MultipleChoiceManager` | `LearnCI/Managers/MultipleChoiceManager.swift` | Deterministic wrong answers for story cards |
 
 ## Deck
@@ -32,7 +34,7 @@ Thresholds count cards with distinct words and translations. They live in `Story
 | Memory Match, Column Connect, Multiple Choice, Word Rain | 3 cards |
 | Word Crush | 6 cards |
 
-The **Games** action on the story overview appears when the whole story supports at least one game. Listening Challenge and the ordering games are separate stories.
+The **Games** action on the story overview appears when the whole story supports at least one game. The ordering games are a separate story. Listening Challenge is described below.
 
 Options are limited the same way:
 
@@ -58,6 +60,17 @@ Story cards always use text answers. For each card the wrong answers are the sam
 
 Story Mode uses the Story preset (translations as a hint) and always plays in story order.
 
+## Listening Challenge
+
+Listening Challenge plays its own deck, built by `PublishedStoryClozeDeckBuilder` (ID `story-cloze:<story>:<scope>`, media folder `story-cloze-<story>`). `GameView` receives it through `gameDecks`, so a locked session still never falls back to an unrelated deck. The vocabulary deck and the Listening Challenge deck are prepared together; the games menu lists the union of what each supports.
+
+- **Cards**: one per `learning_manifest.cloze` entry in the target language whose text unit has the `audio_cloze` capability and a recorded clip. The entry ID is the card ID. Entries whose tokens cannot be found, or that have no wrong answer, are skipped.
+- **Blanking**: only the referenced token range is replaced (Unicode code-point offsets), so a repeated word elsewhere in the sentence stays visible and an answer spanning several tokens is blanked as one gap. The prepared blank, answer and published wrong answers are stored on the card as `PreparedCloze`.
+- **Answers**: the answer plus the published wrong answers, never padded with random words. `StoryGameProfile.audioClozeOptionCounts` offers 2 to 4 options only up to the fewest wrong answers on any card (Studio publishes two or three).
+- **Audio**: the recorded sentence, limited to the card's own unit when a clip voices several. **Word then Sentence** is offered only when every card has timings for every answer token; the isolated word spans the first to last answer token. After media downloads, a card whose sentence audio failed is dropped.
+- **Eligibility**: Listening Challenge is offered from 3 usable exercises (`Threshold.audioCloze`), even when the vocabulary deck is too small for any other game. The deck supports only this game.
+- **Teardown**: `AudioClozeGameView` stops audio when it disappears.
+
 ## Not yet supported
 
-Listening Challenge and the ordering games (Stories ab00bc-3.2 and 3.3), comprehension questions, and curated game banks.
+The ordering games (Story ab00bc-3.3), comprehension questions, text-only fill-in-the-blank, typed answers, and curated game banks.

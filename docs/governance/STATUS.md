@@ -9,7 +9,8 @@
 - 🟨 **Epic ab00bc-0001** — Published Story V1 on iOS (1/2 Stories complete)
   - Next: **Story ab00bc-1.2** — Chapter Comprehension Quizzes
 - 🟨 **Epic ab00bc-0003** — Vocabulary Games (1/3 Stories complete)
-  - Next: **Story ab00bc-3.2** — Story Listening Challenge
+  - 🟧 **Story ab00bc-3.2** (awaiting verification): Story Listening Challenge
+  - Next: **Story ab00bc-3.3** — Word Order & Scene Ordering Games
 - 🟨 **Epic ab00bc-0004** — Podcasts (1/2 Stories complete)
   - Next: **Story ab00bc-4.2** — Story Audio in the Podcasts Library
 

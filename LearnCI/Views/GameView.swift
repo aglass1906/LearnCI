@@ -18,6 +18,8 @@ struct GameView: View {
     private let initialGameType: GameConfiguration.GameType?
     private let initialDeck: DeckMetadata?
     private let locksDeck: Bool
+    /// With a locked deck, games that play their own deck (Listening Challenge on a story).
+    private let gameDecks: [GameConfiguration.GameType: DeckMetadata]
     private let startsAtGameSelection: Bool
 
     // State Management
@@ -68,7 +70,8 @@ struct GameView: View {
         initialGameType: GameConfiguration.GameType? = nil,
         initialDeck: DeckMetadata? = nil,
         locksDeck: Bool = false,
-        startsAtGameSelection: Bool = false
+        startsAtGameSelection: Bool = false,
+        gameDecks: [GameConfiguration.GameType: DeckMetadata] = [:]
     ) {
         // Story Mode needs a story deck, so only a locked deck may offer it.
         let filteredTypes = locksDeck ? availableGameTypes : availableGameTypes.filter { $0 != .story }
@@ -77,10 +80,11 @@ struct GameView: View {
         self.initialGameType = initialGameType
         self.initialDeck = initialDeck
         self.locksDeck = locksDeck
+        self.gameDecks = locksDeck ? gameDecks : [:]
         self.startsAtGameSelection = startsAtGameSelection && locksDeck
         let initialSelection = (initialGameType == .story && !locksDeck) ? nil : initialGameType
         _selectedGameType = State(initialValue: initialSelection ?? normalizedTypes.first ?? .flashcards)
-        _selectedDeck = State(initialValue: initialDeck)
+        _selectedDeck = State(initialValue: (locksDeck ? gameDecks[initialSelection ?? normalizedTypes.first ?? .flashcards] : nil) ?? initialDeck)
         _setupStage = State(initialValue: (initialDeck == nil || (startsAtGameSelection && locksDeck)) ? .gameSelection : .sessionConfiguration)
     }
 
@@ -227,6 +231,9 @@ struct GameView: View {
                 }
             }
             .onChange(of: selectedGameType) { _, newType in
+                if let own = lockedDeck(for: newType), own.id != selectedDeck?.id {
+                    selectedDeck = own
+                }
                 if !locksDeck, let profile = userProfile {
                     print("DEBUG: Saving selectedGameType \(newType.rawValue) to profile")
                     profile.currentGameType = newType
@@ -631,10 +638,17 @@ struct GameView: View {
         }
     }
 
+    /// The deck a locked session plays for this game: its own deck, or the one the session opened with.
+    private func lockedDeck(for gameType: GameConfiguration.GameType) -> DeckMetadata? {
+        guard locksDeck else { return nil }
+        return gameDecks[gameType] ?? initialDeck
+    }
+
     private func quickStartDeck(for gameType: GameConfiguration.GameType) -> DeckMetadata? {
         if locksDeck {
             // A locked deck never falls back to another deck.
-            return selectedDeck?.supportedModes.contains(gameType) == true ? selectedDeck : nil
+            let locked = lockedDeck(for: gameType) ?? selectedDeck
+            return locked?.supportedModes.contains(gameType) == true ? locked : nil
         }
         if let selectedDeck, selectedDeck.supportedModes.contains(gameType) {
             return selectedDeck
@@ -646,6 +660,7 @@ struct GameView: View {
     private func startWithDefaults() {
         if locksDeck {
             guard let locked = quickStartDeck(for: selectedGameType) else { return }
+            selectedDeck = locked
             startActiveSession(using: locked)
             return
         }
@@ -705,10 +720,10 @@ struct GameView: View {
 
         hasInitialized = true
 
-        if let initialDeck {
-            selectedDeck = initialDeck
-            dataManager.discoverDecks(language: initialDeck.language, proficiency: sessionLevel)
-            if let loaded = dataManager.loadDeck(from: initialDeck) {
+        if let startDeck = lockedDeck(for: selectedGameType) ?? initialDeck {
+            selectedDeck = startDeck
+            dataManager.discoverDecks(language: startDeck.language, proficiency: sessionLevel)
+            if let loaded = dataManager.loadDeck(from: startDeck) {
                 clampSessionCardGoal(to: loaded.cards.count)
             }
         } else if !locksDeck, let lastId = profile.lastSelectedDeckId {

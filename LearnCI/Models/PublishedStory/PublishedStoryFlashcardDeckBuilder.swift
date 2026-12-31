@@ -276,7 +276,7 @@ nonisolated enum PublishedStoryFlashcardDeckBuilder {
         lemma.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
     }
 
-    private static func learningLevel(from level: String) -> LearningLevel? {
+    static func learningLevel(from level: String) -> LearningLevel? {
         switch level.uppercased() {
         case "L0", "0": return .superBeginner
         case "A1", "1": return .beginner
@@ -286,7 +286,7 @@ nonisolated enum PublishedStoryFlashcardDeckBuilder {
         }
     }
 
-    private static func proficiency(from level: String) -> Int? {
+    static func proficiency(from level: String) -> Int? {
         switch level.uppercased() {
         case "L0", "0": return 0
         case "A1", "1": return 1

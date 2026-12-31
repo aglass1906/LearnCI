@@ -33,7 +33,7 @@ Target branch: Not configured
 
 - 🟨 **Epic ab00bc-0001** — Published Story V1 on iOS — 1/1 Story
 - 🟨 **Epic ab00bc-0003** — Vocabulary Games — 1/3 Stories
-  - ⬜ Story ab00bc-3.2 — Story Listening Challenge
+  - 🟧 Story ab00bc-3.2 — Story Listening Challenge
   - ⬜ Story ab00bc-3.3 — Word Order & Scene Ordering Games
 
 ### Past

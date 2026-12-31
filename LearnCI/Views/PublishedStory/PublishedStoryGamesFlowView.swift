@@ -17,6 +17,8 @@ struct PublishedStoryGamesFlowView: View {
 
     private struct PreparedGameDeck {
         let metadata: DeckMetadata
+        /// Games that play their own deck, such as Listening Challenge.
+        let gameDecks: [GameConfiguration.GameType: DeckMetadata]
         let gameTypes: [GameConfiguration.GameType]
     }
 
@@ -27,7 +29,8 @@ struct PublishedStoryGamesFlowView: View {
                     availableGameTypes: gameDeck.gameTypes,
                     initialDeck: gameDeck.metadata,
                     locksDeck: true,
-                    startsAtGameSelection: true
+                    startsAtGameSelection: true,
+                    gameDecks: gameDeck.gameDecks
                 )
             } else if preparingTitle != nil {
                 preparation
@@ -54,7 +57,7 @@ struct PublishedStoryGamesFlowView: View {
                         Text(choice.title)
                             .font(.headline)
                             .foregroundStyle(.primary)
-                        Text("\(choice.cardCount) word\(choice.cardCount == 1 ? "" : "s")")
+                        Text("\(choice.cardCount) \(choice.noun)\(choice.cardCount == 1 ? "" : "s")")
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }
@@ -63,7 +66,7 @@ struct PublishedStoryGamesFlowView: View {
                         .foregroundStyle(.tertiary)
                 }
             }
-            .accessibilityLabel("\(choice.title), \(choice.cardCount) words")
+            .accessibilityLabel("\(choice.title), \(choice.cardCount) \(choice.noun)\(choice.cardCount == 1 ? "" : "s")")
         }
         .navigationTitle("Games")
         .navigationBarTitleDisplayMode(.inline)
@@ -104,33 +107,71 @@ struct PublishedStoryGamesFlowView: View {
         preparingTitle = choice.title
         errorMessage = nil
         progress = .init(completed: 0, total: 0)
-        let deck = PublishedStoryGameDeckBuilder.build(story: story, scope: choice.scope)
+        let vocabulary = PublishedStoryGameDeckBuilder.vocabularyDeck(for: story, scope: choice.scope)
+        let listening = PublishedStoryGameDeckBuilder.listeningDeck(story: story, scope: choice.scope)
         let preparer = PublishedStoryFlashcardPreparer(story: story, mediaCache: library.mediaCache)
         prepareTask = Task {
             do {
-                let prepared = try await preparer.prepare(deck: deck) { update in
-                    progress = update
+                var vocabularyResult: CardDeck?
+                var offset = 0
+                if !vocabulary.cards.isEmpty {
+                    var finished = progress
+                    do {
+                        let prepared = try await preparer.prepare(deck: vocabulary) { update in
+                            finished = update
+                            progress = update
+                        }
+                        vocabularyResult = PublishedStoryGameDeckBuilder.refreshingModes(of: prepared)
+                    } catch is CancellationError {
+                        throw CancellationError()
+                    } catch {
+                        // Offer only what works without the media that could not be downloaded.
+                        vocabularyResult = PublishedStoryGameDeckBuilder.refreshingModes(of: withoutMedia(vocabulary))
+                    }
+                    offset = finished.total
+                }
+                var listeningResult: CardDeck?
+                if !listening.cards.isEmpty {
+                    do {
+                        let prepared = try await preparer.prepare(deck: listening) { update in
+                            progress = .init(completed: offset + update.completed, total: offset + update.total)
+                        }
+                        listeningResult = PublishedStoryClozeDeckBuilder.refreshingModes(of: prepared)
+                    } catch is CancellationError {
+                        throw CancellationError()
+                    } catch {
+                        // A Listening Challenge cannot be played without its recording.
+                        listeningResult = PublishedStoryClozeDeckBuilder.refreshingModes(of: withoutMedia(listening))
+                    }
                 }
                 try Task.checkCancellation()
-                open(PublishedStoryGameDeckBuilder.refreshingModes(of: prepared))
-            } catch is CancellationError {
-                preparingTitle = nil
+                open(vocabulary: vocabularyResult, listening: listeningResult)
             } catch {
-                // Offer only what works without the media that could not be downloaded.
-                open(PublishedStoryGameDeckBuilder.refreshingModes(of: withoutMedia(deck)))
+                preparingTitle = nil
             }
         }
     }
 
-    private func open(_ deck: CardDeck) {
-        let types = PublishedStoryGameDeckBuilder.gameTypes(for: deck)
-        guard !types.isEmpty else {
-            errorMessage = "This story doesn't have enough words for a game yet."
+    private func open(vocabulary: CardDeck?, listening: CardDeck?) {
+        let playableVocabulary = vocabulary.flatMap { $0.supportedModes?.isEmpty == false ? $0 : nil }
+        let playableListening = listening.flatMap { PublishedStoryClozeDeckBuilder.isPlayable($0) ? $0 : nil }
+        let decks = [playableVocabulary, playableListening].compactMap { $0 }
+        let types = PublishedStoryGameDeckBuilder.gameTypes(forDecks: decks)
+        guard let primary = decks.first, !types.isEmpty else {
+            errorMessage = "This story doesn't have enough content for a game yet."
             preparingTitle = nil
             return
         }
-        dataManager.registerVirtualDeck(deck)
-        gameDeck = PreparedGameDeck(metadata: PublishedStoryGameDeckBuilder.metadata(for: deck), gameTypes: types)
+        for deck in decks { dataManager.registerVirtualDeck(deck) }
+        var gameDecks: [GameConfiguration.GameType: DeckMetadata] = [:]
+        if let playableListening {
+            gameDecks[.audioCloze] = PublishedStoryGameDeckBuilder.metadata(for: playableListening)
+        }
+        gameDeck = PreparedGameDeck(
+            metadata: PublishedStoryGameDeckBuilder.metadata(for: primary),
+            gameDecks: gameDecks,
+            gameTypes: types
+        )
     }
 
     private func withoutMedia(_ deck: CardDeck) -> CardDeck {

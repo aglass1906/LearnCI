@@ -116,6 +116,18 @@ struct LearningCardSourceReference: Codable, Hashable, Sendable {
     }
 }
 
+/// A fill-in-the-blank exercise prepared from a published story's cloze entry. It lives in memory with the
+/// deck and is never part of a deck file.
+struct PreparedCloze: Hashable, Sendable {
+    /// The sentence with the answer's token range replaced by a blank.
+    var sentenceWithBlank: String
+    var answer: String
+    /// The published wrong answers, in published order. Never padded.
+    var wrongAnswers: [String]
+    /// The tokens the blank covers, used to time the isolated word.
+    var answerTokenIDs: [String]
+}
+
 struct LearningCard: Identifiable, Codable, Hashable {
     var id: String
     var wordTarget: String
@@ -140,6 +152,8 @@ struct LearningCard: Identifiable, Codable, Hashable {
     /// Story cards only: used to pick look-alike wrong answers.
     var partOfSpeech: String?
     var cefrLevel: String?
+    /// Listening Challenge cards built from a story's cloze entries.
+    var cloze: PreparedCloze?
     
     var masteredState: Bool {
         get { isMastered ?? false }

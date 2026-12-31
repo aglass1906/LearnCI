@@ -14,6 +14,9 @@ class ClozeManager {
     private init() {}
     
     func generateChallenge(for card: LearningCard, distractors: [LearningCard], optionCount: Int = 4) -> ClozeChallenge {
+        if let prepared = card.cloze {
+            return preparedChallenge(for: card, prepared: prepared, optionCount: optionCount)
+        }
         let targetCount = max(2, optionCount)
 
         // 1. Choose the missing word, preferring the card's target word
@@ -53,6 +56,19 @@ class ClozeManager {
             card: card,
             sentenceWithBlank: sentenceWithBlank,
             missingWord: missingWord,
+            options: options.shuffled()
+        )
+    }
+
+    /// Story cards carry their blank and published wrong answers. The first wrong answers are used so the
+    /// choices never depend on chance, and the list is never padded with other words.
+    private func preparedChallenge(for card: LearningCard, prepared: PreparedCloze, optionCount: Int) -> ClozeChallenge {
+        let wrongCount = min(max(1, optionCount - 1), prepared.wrongAnswers.count)
+        let options = [prepared.answer] + prepared.wrongAnswers.prefix(wrongCount)
+        return ClozeChallenge(
+            card: card,
+            sentenceWithBlank: prepared.sentenceWithBlank,
+            missingWord: prepared.answer,
             options: options.shuffled()
         )
     }

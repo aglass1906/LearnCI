@@ -2,11 +2,15 @@ import SwiftUI
 
 struct AudioClozeConfigView: View {
     let deck: DeckMetadata
+    @Environment(DataManager.self) private var dataManager
     @Binding var customConfig: GameConfiguration
 
     let onNext: () -> Void
     let onBack: () -> Void
     let onSkipToSummary: () -> Void
+
+    /// Story decks limit these settings to what their exercises support. Bundled decks keep every option.
+    private var profile: StoryGameProfile? { dataManager.storyGameProfile(for: deck) }
 
     var body: some View {
         VStack(spacing: 24) {
@@ -24,7 +28,7 @@ struct AudioClozeConfigView: View {
 
                 Section(header: Text("Audio")) {
                     Picker("Audio Sequence", selection: $customConfig.audioClozeAudioSequence) {
-                        ForEach(GameConfiguration.AudioClozeAudioSequence.allCases) { seq in
+                        ForEach(profile?.audioClozeAudioSequences ?? GameConfiguration.AudioClozeAudioSequence.allCases) { seq in
                             Text(seq.rawValue).tag(seq)
                         }
                     }
@@ -38,9 +42,9 @@ struct AudioClozeConfigView: View {
 
                 Section(header: Text("Answer Options")) {
                     Picker("Number of Options", selection: $customConfig.audioClozeOptionCount) {
-                        Text("2 Options").tag(2)
-                        Text("3 Options").tag(3)
-                        Text("4 Options").tag(4)
+                        ForEach(profile?.audioClozeOptionCounts ?? [2, 3, 4], id: \.self) { count in
+                            Text("\(count) Options").tag(count)
+                        }
                     }
                     .pickerStyle(.segmented)
 

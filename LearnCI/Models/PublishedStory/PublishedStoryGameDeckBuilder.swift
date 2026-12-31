@@ -6,7 +6,15 @@ import Foundation
 /// distinct words and distinct translations so matching games are never ambiguous.
 enum PublishedStoryGameDeckBuilder {
     typealias Scope = PublishedStoryFlashcardDeckBuilder.Scope
-    typealias Choice = PublishedStoryFlashcardDeckBuilder.Choice
+
+    struct Choice: Identifiable, Equatable, Sendable {
+        let id: String
+        let title: String
+        let cardCount: Int
+        /// What `cardCount` counts: words, or listening exercises when the story has no vocabulary games.
+        let noun: String
+        let scope: Scope
+    }
 
     static let folderPrefix = "story-games-"
 
@@ -25,20 +33,43 @@ enum PublishedStoryGameDeckBuilder {
 
     /// True when the whole story supports at least one game.
     static func canPlay(_ story: PublishedStoryAdapter) -> Bool {
-        story.hasLearningCapability("flashcards") && !build(story: story, scope: .wholeStory).supportedModesOrEmpty.isEmpty
+        choice(for: story, scope: .wholeStory, id: "whole", title: "Whole Story") != nil
     }
 
     static func choices(for story: PublishedStoryAdapter) -> [Choice] {
-        guard story.hasLearningCapability("flashcards") else { return [] }
-        let whole = build(story: story, scope: .wholeStory)
-        guard !whole.supportedModesOrEmpty.isEmpty else { return [] }
-        var result = [Choice(id: "whole", title: "Whole Story", cardCount: whole.cards.count, scope: .wholeStory)]
+        guard let whole = choice(for: story, scope: .wholeStory, id: "whole", title: "Whole Story") else { return [] }
+        var result = [whole]
         for chapter in story.chapters {
-            let deck = build(story: story, scope: .chapter(chapter.id))
-            guard !deck.supportedModesOrEmpty.isEmpty else { continue }
-            result.append(Choice(id: chapter.id, title: chapter.title, cardCount: deck.cards.count, scope: .chapter(chapter.id)))
+            if let item = choice(for: story, scope: .chapter(chapter.id), id: chapter.id, title: chapter.title) {
+                result.append(item)
+            }
         }
         return result
+    }
+
+    private static func choice(for story: PublishedStoryAdapter, scope: Scope, id: String, title: String) -> Choice? {
+        let vocabulary = vocabularyDeck(for: story, scope: scope)
+        if !vocabulary.supportedModesOrEmpty.isEmpty {
+            return Choice(id: id, title: title, cardCount: vocabulary.cards.count, noun: "word", scope: scope)
+        }
+        let listening = PublishedStoryClozeDeckBuilder.build(story: story, scope: scope)
+        guard PublishedStoryClozeDeckBuilder.isPlayable(listening) else { return nil }
+        return Choice(id: id, title: title, cardCount: listening.cards.count, noun: "listening exercise", scope: scope)
+    }
+
+    /// The vocabulary deck, or an empty one when the story has no flashcard vocabulary.
+    static func vocabularyDeck(for story: PublishedStoryAdapter, scope: Scope) -> CardDeck {
+        guard story.hasLearningCapability("flashcards") else {
+            var empty = build(story: story, scope: scope)
+            empty.cards = []
+            return refreshingModes(of: empty)
+        }
+        return build(story: story, scope: scope)
+    }
+
+    /// The Listening Challenge deck for the same scope.
+    static func listeningDeck(story: PublishedStoryAdapter, scope: Scope) -> CardDeck {
+        PublishedStoryClozeDeckBuilder.build(story: story, scope: scope)
     }
 
     static func build(story: PublishedStoryAdapter, scope: Scope) -> CardDeck {
@@ -77,7 +108,12 @@ enum PublishedStoryGameDeckBuilder {
 
     /// The games to list, in menu order.
     static func gameTypes(for deck: CardDeck) -> [GameConfiguration.GameType] {
-        let modes = deck.supportedModes ?? []
+        gameTypes(forDecks: [deck])
+    }
+
+    /// The games to list for several decks, in menu order.
+    static func gameTypes(forDecks decks: [CardDeck]) -> [GameConfiguration.GameType] {
+        let modes = decks.reduce(into: Set<GameConfiguration.GameType>()) { $0.formUnion($1.supportedModes ?? []) }
         return StoryGameProfile.candidateGames.filter { modes.contains($0) }
     }
 }

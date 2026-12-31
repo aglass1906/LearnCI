@@ -12,23 +12,30 @@ struct StoryGameProfile: Equatable, Sendable {
         static let wordRain = 3
         static let wordCrush = 6
         static let storyMode = 1
+        static let audioCloze = 3
         /// Distinct images needed for a picture round or picture mode.
         static let columnConnectImages = 3
         static let memoryMatchImages = 3
     }
 
-    /// Games a story deck can offer here. Listening Challenge and the ordering games belong to later stories.
+    /// Games a story can offer here. The ordering games belong to a later story.
     static let candidateGames: [GameConfiguration.GameType] = [
-        .memoryMatch, .multipleChoice, .linker, .wordCrush, .wordRain, .story
+        .memoryMatch, .multipleChoice, .linker, .wordCrush, .wordRain, .audioCloze, .story
     ]
 
     let cardCount: Int
     let distinctImageCount: Int
     let allCardsHaveWordAudio: Bool
     let allCardsHaveAudio: Bool
+    /// True for a Listening Challenge deck, whose cards are built from the story's cloze entries.
+    let isClozeDeck: Bool
+    /// The fewest published wrong answers on any card of a Listening Challenge deck.
+    let fewestWrongAnswers: Int
 
     init(cards: [LearningCard]) {
         cardCount = cards.count
+        isClozeDeck = !cards.isEmpty && cards.allSatisfy { $0.cloze != nil }
+        fewestWrongAnswers = cards.compactMap { $0.cloze?.wrongAnswers.count }.min() ?? 0
         distinctImageCount = Set(cards.compactMap(Self.imageKey)).count
         allCardsHaveWordAudio = !cards.isEmpty && cards.allSatisfy { $0.audioWordFile != nil }
         allCardsHaveAudio = !cards.isEmpty && cards.allSatisfy { $0.audioSentenceFile != nil || $0.audioWordFile != nil }
@@ -37,6 +44,8 @@ struct StoryGameProfile: Equatable, Sendable {
     // MARK: - Games
 
     var supportedModes: Set<GameConfiguration.GameType> {
+        // A Listening Challenge deck plays only that game, even though it has enough cards for others.
+        if isClozeDeck { return cardCount >= Threshold.audioCloze ? [.audioCloze] : [] }
         var modes: Set<GameConfiguration.GameType> = []
         if cardCount >= Threshold.storyMode { modes.insert(.story) }
         if cardCount >= Threshold.memoryMatch { modes.insert(.memoryMatch) }
@@ -85,12 +94,31 @@ struct StoryGameProfile: Equatable, Sendable {
         return modes
     }
 
+    /// Option counts every card can fill with published wrong answers. Never padded with random words.
+    var audioClozeOptionCounts: [Int] {
+        (2...4).filter { $0 - 1 <= fewestWrongAnswers }
+    }
+
+    /// **Word then Sentence** only when every card has timings for its answer.
+    var audioClozeAudioSequences: [GameConfiguration.AudioClozeAudioSequence] {
+        allCardsHaveWordAudio ? [.wordThenSentence, .sentenceOnly] : [.sentenceOnly]
+    }
+
     var wordRainWordCounts: ClosedRange<Int> {
         2...max(2, min(5, cardCount))
     }
 
     /// Brings the learner's saved options inside what this deck supports.
     func clamp(_ config: inout GameConfiguration) {
+        if isClozeDeck {
+            if !audioClozeOptionCounts.contains(config.audioClozeOptionCount), let largest = audioClozeOptionCounts.last {
+                config.audioClozeOptionCount = largest
+            }
+            if !audioClozeAudioSequences.contains(config.audioClozeAudioSequence) {
+                config.audioClozeAudioSequence = audioClozeAudioSequences[0]
+            }
+            return
+        }
         if !memoryMatchModes.contains(config.memoryMatchMode) {
             config.memoryMatchMode = memoryMatchModes[0]
         }

@@ -36,7 +36,7 @@ struct PublishedStoryFlashcardPreparer {
         var jobs: [Job] = []
         for card in deck.cards {
             guard let source = card.sourceReference else { continue }
-            if let unit = story.unit(source.textUnitID),
+            if card.mediaFile != nil, let unit = story.unit(source.textUnitID),
                let image = story.image(forScene: unit.sceneID),
                let remote = mediaCache.resolver.url(forPackagePath: image.storagePath) {
                 jobs.append(.image(cardID: card.id, remote: remote, filename: card.mediaFile ?? "\(card.id)-image"))
@@ -96,24 +96,35 @@ struct PublishedStoryFlashcardPreparer {
             } catch {
                 return false
             }
-        case .word(_, let asset, let clip, let tokenID, let filename):
-            guard let tokenID, let timing = PublishedStoryFlashcardDeckBuilder.wordTiming(for: tokenID, in: clip) else {
+        case .word(let cardID, let asset, let clip, let tokenID, let filename):
+            guard let range = wordPlaybackRange(cardID: cardID, tokenID: tokenID, clip: clip, deck: deck) else {
                 return false
             }
             do {
                 let file = try await mediaCache.audioURL(for: asset)
-                catalog.register(
-                    folderName: folder,
-                    filename: filename,
-                    url: file,
-                    start: TimeInterval(timing.startMs) / 1000,
-                    end: TimeInterval(timing.endMs) / 1000
-                )
+                catalog.register(folderName: folder, filename: filename, url: file, start: range.start, end: range.end)
                 return true
             } catch {
                 return false
             }
         }
+    }
+
+    /// A Listening Challenge answer can span several tokens; a vocabulary word is one token.
+    private func wordPlaybackRange(
+        cardID: String,
+        tokenID: String?,
+        clip: PublishedStoryV1.SpokenUnit,
+        deck: CardDeck
+    ) -> (start: TimeInterval, end: TimeInterval)? {
+        if let card = deck.cards.first(where: { $0.id == cardID }), let cloze = card.cloze,
+           let unitID = card.sourceReference?.textUnitID {
+            return PublishedStoryClozeDeckBuilder.wordRange(in: clip, unitID: unitID, tokenIDs: cloze.answerTokenIDs)
+        }
+        guard let tokenID, let timing = PublishedStoryFlashcardDeckBuilder.wordTiming(for: tokenID, in: clip) else {
+            return nil
+        }
+        return (TimeInterval(timing.startMs) / 1000, TimeInterval(timing.endMs) / 1000)
     }
 
     private func sentencePlaybackRange(
@@ -123,8 +134,16 @@ struct PublishedStoryFlashcardPreparer {
     ) -> (start: TimeInterval, end: TimeInterval)? {
         guard let card = deck.cards.first(where: { $0.id == cardID }),
               let source = card.sourceReference,
-              let unit = story.unit(source.textUnitID),
-              let occurrence = story.vocabulary.first(where: { $0.id == cardID }).flatMap({
+              let unit = story.unit(source.textUnitID)
+        else { return nil }
+        // A clip can voice several text units, so a Listening Challenge plays only its own unit.
+        if card.cloze != nil {
+            guard clip.textUnitIDs.count > 1 else { return nil }
+            return PublishedStoryFlashcardDeckBuilder.sentenceRange(
+                in: clip, unitID: unit.id, start: 0, end: unit.text.unicodeScalars.count
+            )
+        }
+        guard let occurrence = story.vocabulary.first(where: { $0.id == cardID }).flatMap({
                   PublishedStoryFlashcardDeckBuilder.firstOccurrence(of: $0, in: story)
               })
         else { return nil }

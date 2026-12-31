@@ -59,6 +59,8 @@ struct AudioClozeGameView: View {
                     }
                 }
                 .buttonStyle(PlainButtonStyle())
+                .accessibilityLabel("Play sentence")
+                .accessibilityHint("Plays the recording again")
                 
                 // Cloze Sentence
                 if let challenge = challenge {
@@ -71,6 +73,7 @@ struct AudioClozeGameView: View {
                             .background(Color.gray.opacity(0.1))
                             .cornerRadius(12)
                             .padding(.horizontal)
+                            .accessibilityLabel("Sentence with a blank: \(challenge.sentenceWithBlank.replacingOccurrences(of: "_______", with: "blank"))")
                     } else {
                         Text("Fill in the missing word")
                             .font(.subheadline)
@@ -106,6 +109,8 @@ struct AudioClozeGameView: View {
                                 )
                         }
                         .disabled(hasAnswered)
+                        .accessibilityLabel(option)
+                        .accessibilityValue(optionAccessibilityValue(for: option))
                     }
                 }
                 .padding()
@@ -145,6 +150,7 @@ struct AudioClozeGameView: View {
             }
         }
         .onAppear(perform: loadChallenge)
+        .onDisappear { audioManager.stopAudio() }
         .onChange(of: currentCardIndex) { _, _ in
             loadChallenge()
         }
@@ -183,6 +189,11 @@ struct AudioClozeGameView: View {
         .padding(.horizontal)
     }
     
+    private func optionAccessibilityValue(for option: String) -> String {
+        guard selectedOption == option else { return "" }
+        return option == challenge?.missingWord ? "Correct" : "Incorrect"
+    }
+
     // MARK: - Logic
     
     func loadChallenge() {

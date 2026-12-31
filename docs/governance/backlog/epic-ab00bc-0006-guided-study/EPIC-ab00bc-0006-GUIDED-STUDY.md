@@ -45,7 +45,7 @@ Story 1.1 removed the legacy guided story path. The planned Stories restore scen
 | Story | Title | Status | Specification |
 |---|---|---|---|
 | [`Story ab00bc-6.1`](./stories/STORY-ab00bc-0006.0001-STORY-SCENE-STUDY.md) | Story Scene Study | ✅ Completed | [`STORY-ab00bc-0006.0001`](./stories/STORY-ab00bc-0006.0001-STORY-SCENE-STUDY.md) |
-| [`Story ab00bc-6.2`](./stories/STORY-ab00bc-0006.0002-STORY-SCENE-LOOKUP-SHADOW.md) | Story Scene Look Up & Shadow | 🟧 In Review | [`STORY-ab00bc-0006.0002`](./stories/STORY-ab00bc-0006.0002-STORY-SCENE-LOOKUP-SHADOW.md) |
+| [`Story ab00bc-6.2`](./stories/STORY-ab00bc-0006.0002-STORY-SCENE-LOOKUP-SHADOW.md) | Story Scene Look Up & Shadow | 🟪 Close-out | [`STORY-ab00bc-0006.0002`](./stories/STORY-ab00bc-0006.0002-STORY-SCENE-LOOKUP-SHADOW.md) |
 
 **Later work, not yet scaffolded**
 - **Grammar review**: group published grammar occurrences for review.

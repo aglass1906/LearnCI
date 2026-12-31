@@ -3,7 +3,7 @@ id: "STORY-ab00bc-0006.0002"
 epic_id: "EPIC-ab00bc-0006"
 title: "Story Scene Look Up & Shadow"
 type: "story-spec"
-status: "in_review"
+status: "closing"
 surfaces:
   - ios
 parent_epic: "docs/governance/backlog/epic-ab00bc-0006-guided-study/EPIC-ab00bc-0006-GUIDED-STUDY.md"
@@ -20,7 +20,7 @@ review_url: ""
 # Story ab00bc-6.2 — Story Scene Look Up & Shadow
 
 > **Parent Epic:** [Epic ab00bc-6 — Guided Study](../EPIC-ab00bc-0006-GUIDED-STUDY.md)  
-> **Status:** 🟧 In Review<br>
+> **Status:** 🟪 Close-out<br>
 > **Living Tracker:** [`docs/governance/STATUS.md`](../../../STATUS.md)
 
 ---
@@ -104,9 +104,9 @@ As a LearnCI learner on iOS, I want to look up words from a scene and shadow its
    - **Expected Outcome**: Both overviews show **Study** again and **Learn → Studying** lists neither story.
 
 ### Operator Sign-Off
-- [ ] **Human Verification Verified By**: `[Operator Name / Handle]`
-- [ ] **Verification Date**: `YYYY-MM-DD`
-- [ ] **Outcome**: Pass / Needs Revision
+- [x] **Human Verification Verified By**: `Alan Glass`
+- [x] **Verification Date**: `2026-12-31`
+- [x] **Outcome**: Pass
 
 ---
 
@@ -119,4 +119,5 @@ As a LearnCI learner on iOS, I want to look up words from a scene and shadow its
 - **Test plan vs actual**: Prerequisites now name the simulator, account, stack, the two stories, scene 3 as the scene with published words, and that **libro** is already saved. The audio-less story is **A Quiet Morning (no audio)**, a copy of the weekend story with its audio and podcast episodes removed, seeded on the local test stack. The existing audio-less **Le Marché** (Dialog Story, 6 published vocabulary entries) would also qualify, but it was not walked through, so this plan uses the seeded Story Book that shares scene 3 with the audio story. Step 1 starts from the Dashboard **Stories** card, uses **Scene picker** to reach scene 3 (the prologue has no published words), and names the **Leave Read?** and **Leave Listen?** dialogs. Step 2 uses **baile**, adds **Mark for study** and **Done**, and names **Done Reviewing**. Step 3 adds the **Leave Look Up?** dialog, **Stop**, **Recording…**, and the microphone **Allow** prompt. Step 4 adds the **Leave Shadow?** dialog text and the all-done rail. Step 5 now removes the first story first and picks scene 3 in the second. Step 6 (clean up) is new. Operator-verification pass: the handoff left **what a fun weekend** in Study Mode at scene 4 (a Remove tap had not landed); it was removed and the Dashboard now shows no **Studying** card, so the prerequisite "neither is in Study Mode" holds. The earlier note that **Le Marché** had no usable vocabulary was unchecked and wrong, and is corrected above. No step actions or expected outcomes changed.
 - **Known gaps / deferred**: Recordings are not kept after leaving Shadow, and there is no pronunciation scoring. A Shadow card plays every shadowable unit of its paragraph in sequence; a long paragraph plays as one card. Simulator audio output and microphone capture depend on the Mac and were not verified by ear.
 
-- **Reviewed revision**: [Recorded by operator verification]
+
+- **Reviewed revision**: `7bf67ab93e601edae8b71a6d2061b5e68f00ed2d`

@@ -19,6 +19,7 @@
   - `PublishedStorySummaryDTO`: Library columns pulled from `stories` into the `PublishedStorySummary` SwiftData model.
   - `PublishedStoryRevisionDTO`: The `updated_at` of one row, used to decide whether a cached package is current.
   - `PublishedStoryPackageDTO`: One row's `published_package_json`, fetched only when a story is opened.
+  - `ReviewScheduleDTO`: One spaced review schedule per user, language and normalized lemma, synced with `review_schedules`. `SyncManager` pulls and merges before it pushes: the later `last_reviewed_at` wins, a tie goes to the server, and pushes upsert on `user_id,language_code,lemma_key`. The table and its owner-only policies are a migration in `LearnCI_Backend`. `StudiedStoryDeck` is device-only and never synced. See [Flashcards & Review architecture](../../docs/governance/architecture/02-FLASHCARDS-REVIEW.md).
   - `SavedStudyWordDTO`: Saved words and sentences. Items saved from a published story carry `source_reference` (a nullable `jsonb` object matching `LearningCardSourceReference`); it is omitted when nil so legacy rows need no value. The column, its object check and the owner-only policy are a migration in `LearnCI_Backend`, never in this repository.
 
 > [!IMPORTANT]

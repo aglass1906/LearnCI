@@ -54,6 +54,14 @@ class GameSessionViewModel {
     // MARK: - External References
     var deck: CardDeck?
 
+    // MARK: - Spaced Review
+    /// Due dates of the learner's schedules, set before the session starts so due cards come first.
+    var reviewDueDates: [ReviewKey: Date] = [:]
+    var reviewClock: () -> Date = { Date() }
+    /// Called with the first grade given to a scheduled card in this session.
+    var onReviewGrade: ((LearningCard, CardDeck?, SmartSessionManager.Grade) -> Void)?
+    private var gradedReviewKeys: Set<ReviewKey> = []
+
     // MARK: - Callbacks
     var onSessionFinished: (() -> Void)?
     var onSessionStarting: (() -> Void)?
@@ -95,6 +103,7 @@ class GameSessionViewModel {
         currentCardIndex = 0
         isFlipped = false
         sessionStartTime = Date()
+        gradedReviewKeys = []
 
         audioManager.configureAudioSession()
 
@@ -252,6 +261,7 @@ class GameSessionViewModel {
     }
 
     func handleGrade(_ grade: SmartSessionManager.Grade) {
+        recordReviewGrade(grade)
         if sessionConfig.order == .smart {
             smartSessionManager.handleGrade(grade)
             sessionCards = smartSessionManager.activeQueue
@@ -287,6 +297,18 @@ class GameSessionViewModel {
                 self?.playCurrentCardAudio(force: true)
             }
         }
+    }
+
+    /// Only a learner's own grade in a flashcard session moves the schedule, and only the first grade a card
+    /// gets in the session: grading it again after "Again" does not change when it is next due.
+    private func recordReviewGrade(_ grade: SmartSessionManager.Grade) {
+        guard followsReviewSchedule(sessionConfig.gameType), let card = sessionCards.first, let key = card.reviewKey,
+              gradedReviewKeys.insert(key).inserted else { return }
+        onReviewGrade?(card, deck, grade)
+    }
+
+    private func followsReviewSchedule(_ gameType: GameConfiguration.GameType) -> Bool {
+        gameType == .flashcards || gameType == .story
     }
 
     // MARK: - Audio
@@ -428,18 +450,26 @@ class GameSessionViewModel {
             filtered = StoryGameProfile.onePerImage(filtered)
         }
 
+        // Scheduled cards (story decks and saved words) are taken due first, then new, then the rest. Within
+        // the session the smart queue still reorders them by grade.
+        let followsSchedule = followsReviewSchedule(config.gameType) && filtered.contains { $0.reviewKey != nil }
+        if followsSchedule {
+            filtered = ReviewOrdering.prioritize(filtered, dueDates: reviewDueDates, now: reviewClock())
+        }
+        let keepsOrder = config.order == .sequential || followsSchedule
+
         let limit = sessionCardGoal
         var workingSet: [LearningCard]
 
         if filtered.count > limit {
-            if config.order == .sequential {
+            if keepsOrder {
                 workingSet = Array(filtered.prefix(limit))
             } else {
                 workingSet = Array(filtered.shuffled().prefix(limit))
             }
         } else {
             workingSet = filtered
-            if config.order != .sequential {
+            if !keepsOrder {
                 workingSet.shuffle()
             }
         }

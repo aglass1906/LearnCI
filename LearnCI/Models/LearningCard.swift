@@ -134,6 +134,9 @@ struct LearningCard: Identifiable, Codable, Hashable {
     
     var isMastered: Bool?
     var sourceReference: LearningCardSourceReference?
+    /// Set on story deck cards and saved study word cards, which follow the spaced review schedule. It is
+    /// built in memory with the deck and is never part of a deck file.
+    var reviewKey: ReviewKey?
     /// Story cards only: used to pick look-alike wrong answers.
     var partOfSpeech: String?
     var cefrLevel: String?
@@ -154,7 +157,7 @@ struct LearningCard: Identifiable, Codable, Hashable {
         case targetWord, nativeTranslation, domain
     }
     
-    init(id: String, wordTarget: String, wordNative: String, sentenceTarget: String, sentenceNative: String, audioWordFile: String? = nil, audioSentenceFile: String? = nil, mediaFile: String? = nil, type: CardType = .standard, order: Int = 0, usage: Set<String>? = nil, tags: [String]? = nil, isMastered: Bool? = nil, sourceReference: LearningCardSourceReference? = nil, partOfSpeech: String? = nil, cefrLevel: String? = nil) {
+    init(id: String, wordTarget: String, wordNative: String, sentenceTarget: String, sentenceNative: String, audioWordFile: String? = nil, audioSentenceFile: String? = nil, mediaFile: String? = nil, type: CardType = .standard, order: Int = 0, usage: Set<String>? = nil, tags: [String]? = nil, isMastered: Bool? = nil, sourceReference: LearningCardSourceReference? = nil, partOfSpeech: String? = nil, cefrLevel: String? = nil, reviewKey: ReviewKey? = nil) {
         self.id = id
         self.wordTarget = wordTarget
         self.wordNative = wordNative
@@ -171,6 +174,7 @@ struct LearningCard: Identifiable, Codable, Hashable {
         self.sourceReference = sourceReference
         self.partOfSpeech = partOfSpeech
         self.cefrLevel = cefrLevel
+        self.reviewKey = reviewKey
     }
     
     init(from decoder: Decoder) throws {

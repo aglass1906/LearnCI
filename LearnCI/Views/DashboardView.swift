@@ -155,6 +155,8 @@ struct DashboardView: View {
 
             studyingSection
 
+            ReviewDueDashboardCard()
+
             continueInputSection
 
             LearningStatsCard(stats: learningStats, appliesHorizontalPadding: false)

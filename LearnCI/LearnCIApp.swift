@@ -48,6 +48,8 @@ struct LearnCIApp: App {
             StudyNote.self,
             MarkedStudyWord.self,
             SavedStudyWord.self,
+            ReviewSchedule.self,
+            StudiedStoryDeck.self,
             MediaTranscriptCache.self,
             PublishedStorySummary.self,
             PodcastShow.self,
@@ -98,6 +100,7 @@ private final class AppServices {
     let playbackQueueManager = PlaybackQueueManager.shared
     let mediaDownloadManager = MediaDownloadManager.shared
     let savedStudyWordManager: SavedStudyWordManager
+    let reviewScheduleManager = ReviewScheduleManager()
     let storyLibrary: PublishedStoryLibrary
     let storyPlayer: PublishedStoryPlayer
     let mediaStudyStore = MediaStudyStore()
@@ -135,6 +138,7 @@ private final class AppServices {
             .environment(playbackQueueManager)
             .environment(mediaDownloadManager)
             .environment(savedStudyWordManager)
+            .environment(reviewScheduleManager)
             .environment(storyLibrary)
             .environment(storyPlayer)
             .environment(mediaStudyStore)

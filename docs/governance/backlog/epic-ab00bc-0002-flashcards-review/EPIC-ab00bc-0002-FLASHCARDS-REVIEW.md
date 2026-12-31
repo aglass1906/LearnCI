@@ -47,7 +47,7 @@ The planned Stories build flashcard decks directly from published stories, let l
 |---|---|---|---|
 | [`Story ab00bc-2.1`](./stories/STORY-ab00bc-0002.0001-STORY-FLASHCARD-DECKS.md) | Story Flashcard Decks | ✅ Completed | [`STORY-ab00bc-0002.0001`](./stories/STORY-ab00bc-0002.0001-STORY-FLASHCARD-DECKS.md) |
 | [`Story ab00bc-2.2`](./stories/STORY-ab00bc-0002.0002-SAVE-STORY-WORDS.md) | Save Words & Sentences from Stories | ✅ Completed | [`STORY-ab00bc-0002.0002`](./stories/STORY-ab00bc-0002.0002-SAVE-STORY-WORDS.md) |
-| [`Story ab00bc-2.3`](./stories/STORY-ab00bc-0002.0003-SPACED-REVIEW-SCHEDULE.md) | Spaced Review Schedule | 🟦 Planned | [`STORY-ab00bc-0002.0003`](./stories/STORY-ab00bc-0002.0003-SPACED-REVIEW-SCHEDULE.md) |
+| [`Story ab00bc-2.3`](./stories/STORY-ab00bc-0002.0003-SPACED-REVIEW-SCHEDULE.md) | Spaced Review Schedule | 🟧 In Review | [`STORY-ab00bc-0002.0003`](./stories/STORY-ab00bc-0002.0003-SPACED-REVIEW-SCHEDULE.md) |
 
 **Later work, not yet scaffolded**
 - **Curated Studio decks**: load decks published by LearnCI Studio's Flashcard Deck Forge (Epic f02a88-7). This needs a Backend table or delivery path, because `DataManager` only discovers decks bundled in the app.

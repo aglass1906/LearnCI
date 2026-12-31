@@ -118,6 +118,16 @@ final class SavedStudyWord {
         sourceType == .story && sourceReference != nil && sourceReference?.vocabularyID == nil
     }
 
+    /// What the review schedule keys on: the lemma, or the normalized text when there is none. A saved story
+    /// sentence is keyed by its text unit, like its deduplication key.
+    var reviewKey: ReviewKey? {
+        let lemmaText = lemma?.trimmingCharacters(in: .whitespacesAndNewlines)
+        if let lemmaText, !lemmaText.isEmpty, !isStorySentence {
+            return ReviewKey(languageCode: languageCode, text: lemmaText)
+        }
+        return ReviewKey(languageCode: languageCode, text: normalizedWord)
+    }
+
     var sourceType: SavedStudyWordSourceType {
         get { SavedStudyWordSourceType(rawValue: sourceTypeRaw) ?? .other }
         set { sourceTypeRaw = newValue.rawValue }

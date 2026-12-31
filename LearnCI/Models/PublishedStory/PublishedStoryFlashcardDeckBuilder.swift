@@ -29,6 +29,14 @@ nonisolated enum PublishedStoryFlashcardDeckBuilder {
         }
     }
 
+    /// The story row and scope a deck ID was built from, or nil for any other deck.
+    static func target(ofDeckID id: String) -> (rowID: UUID, scope: Scope)? {
+        let parts = id.split(separator: ":", maxSplits: 2, omittingEmptySubsequences: false).map(String.init)
+        guard parts.count == 3, parts[0] == "story-flashcards",
+              let rowID = UUID(uuidString: parts[1]), !parts[2].isEmpty else { return nil }
+        return (rowID, parts[2] == "whole" ? .wholeStory : .chapter(parts[2]))
+    }
+
     static func canStudy(_ story: PublishedStoryAdapter) -> Bool {
         story.hasLearningCapability("flashcards") && !build(story: story, scope: .wholeStory).cards.isEmpty
     }
@@ -170,6 +178,7 @@ nonisolated enum PublishedStoryFlashcardDeckBuilder {
                 spokenUnitID: clip?.id
             )
         )
+        card.reviewKey = ReviewKey(languageCode: story.targetLanguage, text: entry.lemma)
         card.type = .standard
         card.partOfSpeech = entry.partOfSpeech
         card.cefrLevel = entry.estimatedCefr

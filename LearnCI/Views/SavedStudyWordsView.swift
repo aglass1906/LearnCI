@@ -11,6 +11,11 @@ struct SavedStudyWordsView: View {
     @Environment(PublishedStoryLibrary.self) private var library
     @Query(sort: \SavedStudyWord.createdAt, order: .reverse) private var savedWords: [SavedStudyWord]
     @Query(sort: \MarkedStudyWord.createdAt, order: .reverse) private var legacyMarkedWords: [MarkedStudyWord]
+    @Environment(ReviewScheduleManager.self) private var reviewScheduleManager
+    @Query private var reviewSchedules: [ReviewSchedule]
+    @Query private var studiedDecks: [StudiedStoryDeck]
+    @Query private var storySummaries: [PublishedStorySummary]
+    @Query private var allProfiles: [UserProfile]
 
     @State private var sourceFilter: SavedStudyWordSourceType?
     @State private var searchText = ""
@@ -95,8 +100,22 @@ struct SavedStudyWordsView: View {
         }
     }
 
+    private var reviewDueSummary: ReviewDueSummary {
+        guard let currentUserID else { return ReviewDueSummary(dueCount: 0, nextDueAt: nil) }
+        return reviewScheduleManager.summary(
+            scope: .savedWords,
+            userID: currentUserID,
+            languageCode: allProfiles.first { $0.userID == currentUserID }?.currentLanguage.code,
+            schedules: reviewSchedules,
+            savedWords: savedWords,
+            studiedDecks: studiedDecks,
+            availableStoryIDs: Set(storySummaries.map { $0.id.uuidString.lowercased() })
+        )
+    }
+
     private var reviewSection: some View {
         Section {
+            reviewDueLink
             Button {
                 startReview(with: filteredWords)
             } label: {
@@ -105,6 +124,25 @@ struct SavedStudyWordsView: View {
             }
             .disabled(filteredWords.isEmpty)
         }
+    }
+
+    private var reviewDueLink: some View {
+        let summary = reviewDueSummary
+        let status = summary.dueCount > 0 ? "\(summary.dueCount) due" : "None due"
+        return NavigationLink {
+            ReviewDueView(scope: .savedWords)
+        } label: {
+            HStack {
+                Label("Review Due", systemImage: "clock.arrow.circlepath")
+                    .font(.headline)
+                Spacer()
+                Text(status)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("Review Due, \(status)")
     }
 
     private var filtersSection: some View {
@@ -174,58 +212,19 @@ struct SavedStudyWordsView: View {
         }
     }
 
-    /// Story items play the clip and show the image resolved from the current package. A sentence card has
-    /// the sentence on the front and its translation on the back.
     private func openReview(_ words: [SavedStudyWord], files: [UUID: PublishedStorySavedItems.Files]) {
-        let hasStoryItems = words.contains { $0.sourceType == .story && $0.sourceReference != nil }
-        let cards = words.map { word -> LearningCard in
-            let isStoryItem = word.sourceType == .story && word.sourceReference != nil
-            let prepared = files[word.id]
-            return LearningCard(
-                id: word.id.uuidString,
-                wordTarget: word.word,
-                wordNative: word.translation ?? "",
-                sentenceTarget: word.isStorySentence ? "" : (word.sentenceTarget ?? ""),
-                sentenceNative: word.isStorySentence ? "" : (word.sentenceNative ?? ""),
-                audioWordFile: isStoryItem ? (word.isStorySentence ? prepared?.sentenceAudio : prepared?.wordAudio) : word.audioWordFile,
-                audioSentenceFile: isStoryItem ? (word.isStorySentence ? nil : prepared?.sentenceAudio) : word.audioSentenceFile,
-                mediaFile: prepared?.image,
-                type: .standard,
-                order: 0,
-                usage: nil,
-                tags: [word.sourceType.label, word.partOfSpeech, word.level].compactMap { $0 },
-                isMastered: nil,
-                // The save control reads the reference, so a saved story item shows as saved here.
-                sourceReference: isStoryItem ? word.sourceReference : nil
-            )
-        }
+        let cards = words.map { ReviewDeckBuilder.card(for: $0, files: files[$0.id]) }
         guard !cards.isEmpty else { return }
 
         let language = Language(rawValue: words.first?.languageCode ?? "") ?? .spanish
-        let deck = CardDeck(
-            id: "saved_study_words_\(UUID().uuidString)",
-            language: language,
-            level: .beginner,
+        let deck = ReviewDeckBuilder.deck(
             title: "Saved Study Words",
-            description: "\(cards.count) saved words",
             cards: cards,
-            supportedModes: [.flashcards],
-            baseFolderName: hasStoryItems ? PublishedStorySavedItems.folderName : nil
+            language: language,
+            hasStoryMedia: words.contains { $0.sourceType == .story && $0.sourceReference != nil }
         )
         dataManager.registerVirtualDeck(deck)
-        reviewDeck = DeckMetadata(
-            id: deck.id,
-            title: deck.title,
-            description: deck.description,
-            language: deck.language,
-            level: deck.level,
-            proficiencyLevel: nil,
-            folderName: "Virtual",
-            filename: "\(deck.id).json",
-            supportedModes: [.flashcards],
-            gameConfiguration: nil,
-            coverImage: nil
-        )
+        reviewDeck = ReviewDeckBuilder.metadata(for: deck)
     }
 
     private func deleteSavedWords(at offsets: IndexSet) {

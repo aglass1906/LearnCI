@@ -3,7 +3,7 @@ id: "STORY-ab00bc-0002.0003"
 epic_id: "EPIC-ab00bc-0002"
 title: "Spaced Review Schedule"
 type: "story-spec"
-status: "planned"
+status: "in_review"
 surfaces:
   - ios
 parent_epic: "docs/governance/backlog/epic-ab00bc-0002-flashcards-review/EPIC-ab00bc-0002-FLASHCARDS-REVIEW.md"
@@ -12,12 +12,15 @@ release: "R1"
 depends_on:
   - STORY-ab00bc-2.1
   - STORY-ab00bc-2.2
+branch: "claude/story-ab00bc-2-3-spaced-review-schedule"
+target_branch: "main"
+review_url: ""
 ---
 
 # Story ab00bc-2.3 — Spaced Review Schedule
 
 > **Parent Epic:** [Epic ab00bc-2 — Flashcards & Review](../EPIC-ab00bc-0002-FLASHCARDS-REVIEW.md)  
-> **Status:** 🟦 Planned  
+> **Status:** 🟧 In Review<br>
 > **Living Tracker:** [`docs/governance/STATUS.md`](../../../STATUS.md)
 
 ---
@@ -78,22 +81,23 @@ As a LearnCI learner on iOS, I want flashcards I have studied to come back when 
 > *Required for any functional, visual, or interactive change. Write an operator walkthrough of shipped behavior. `./govern.py set-story-status --story X.Y --status in_review` requires concrete Action and Expected Outcome steps. Operator verification enters Close-out; completion is separately gated by `./govern.py complete-story` after integration and successful final checks.*
 
 ### Prerequisites
-- A signed-in test account on a local test Backend with one story with vocabulary and several saved study words that are already due. Before review, the implementing agent fills in the exact titles.
-- A Debug build in the simulator connected to that Backend.
+- The implementing agent leaves a disposable local Supabase stack running (API `http://127.0.0.1:61521`) with a learner account `learner23@example.test`; its password is in `/tmp/learnci-ios-2-3/creds` (outside the repo). Start it with `supabase start --workdir /tmp/learnci-ios-2-3/stack -x studio,imgproxy,edge-runtime,vector,logflare,mailpit,supavisor` and stop it with `supabase stop --workdir /tmp/learnci-ios-2-3/stack`. The stack includes the `review_schedules` table from `LearnCI_Backend/supabase/migrations/20261231150000_create_review_schedules.sql`.
+- The account is a Spanish learner. It has one story, **REVIEW A: El Libro del Fin de Semana**, and six saved study words: **mesa**, **casa**, **perro**, **gato**, **ventana** and **pájaro**. The first five are due, oldest first in that order (mesa has waited three days, ventana one hour). **pájaro** is not due for about three days.
+- A Debug build in the simulator bundled with that Backend, already installed on the iPhone 17 simulator: `xcodebuild build -project LearnCI.xcodeproj -scheme LearnCI -destination 'platform=iOS Simulator,name=iPhone 17' -derivedDataPath /tmp/learnci-ios-2-3/dd BACKEND_ENVIRONMENTS_FILE=/tmp/learnci-ios-2-3/BackendEnvironments.json`, then install and launch `/tmp/learnci-ios-2-3/dd/Build/Products/Debug-iphonesimulator/LearnCI.app`. Sign in with the learner account (**Use Password Instead**); the app starts on onboarding, so complete it with any name, keep **Spanish**, and tap **Continue** and **Build My Plan** with the defaults. Wait a few seconds on the Dashboard for the first sync.
 
 ### Step-by-Step Verification Flow
 1. **See due cards**:
    - **Action**: Open **Dashboard**.
-   - **Expected Outcome**: The **Due for Review** card shows the number of due cards.
+   - **Expected Outcome**: The **Due for Review** card shows **5 cards due** and "Oldest first". (The sixth saved word, pájaro, is not counted.)
 2. **Review them**:
-   - **Action**: Tap the card and start the session, then grade every card **Easy**.
-   - **Expected Outcome**: The due cards appear and the session ends with **Session Complete!**.
+   - **Action**: Tap the **Due for Review** card. The **Review Due** screen shows **5 cards due**; tap **Start Review**, then **Next**, **Use Defaults** and **Start**. The cards appear one at a time. Tap **Easy, Done** on each of the five.
+   - **Expected Outcome**: The cards come in the order mesa, casa, perro, gato, ventana (the oldest due first), and the session ends with **Session Complete!** showing 5 cards learned.
 3. **Confirm the schedule**:
-   - **Action**: Return to **Dashboard**, then close and reopen the app.
-   - **Expected Outcome**: No cards are due and the next review time is shown.
+   - **Action**: Tap **Return to Deck**, then tap **Back**. Then close the app completely and reopen it.
+   - **Expected Outcome**: **Return to Deck** shows **Nothing due** and **Next review in 2 days** (or 3, depending on the time of day: it is pájaro's due time). Back on **Dashboard**, before and after reopening, the **Due for Review** card shows **Nothing due** and the same next review time.
 4. **Check Saved Study Words**:
-   - **Action**: Tap **Learn**, then **Saved Study Words**.
-   - **Expected Outcome**: **Review Due** shows that nothing is due.
+   - **Action**: Tap **Learn**, scroll to **Saved Study Words** and tap it.
+   - **Expected Outcome**: The **Review Due** row at the top reads **None due**. Tapping it opens **Review Due** with **Nothing due** and the next review time.
 
 ### Operator Sign-Off
 - [ ] **Human Verification Verified By**: `[Operator Name / Handle]`
@@ -105,9 +109,9 @@ As a LearnCI learner on iOS, I want flashcards I have studied to come back when 
 ## 6. Delivery & Evidence
 > *Written before setting `status: in_review`. Commits reference this Story with a `Story: X.Y` trailer; the commit list is derived from `git log`, never pasted here. Integrated completion evidence is recorded separately after operator verification.*
 
-- **What shipped**: [Behavior, contracts, and files delivered, in a few lines]
-- **Gates passed**: [Acceptance gates from Section 4 and how each was satisfied]
-- **Test evidence**: [Commands run and their results]
-- **Test plan vs actual**: [Each Section 5 step that changed during implementation and why, or "No changes"]
-- **Known gaps / deferred**: [Anything intentionally left out, or "None"]
+- **What shipped**: Spaced review for story deck cards and saved study words. `ReviewScheduler` is one pure SM-2 style type with an injectable clock (Again 10 minutes and reset; Hard x1.2, at least half a day; Good 1 day, 3 days, then x ease; Easy at least 4 days or x ease x1.3). `ReviewSchedule` (SwiftData) holds one record per user, language and normalized lemma, so the same lemma from two stories shares one; `ReviewScheduleDTO` and two `SyncManager` steps (pull and merge, then push) sync it with `review_schedules`. `GameSessionViewModel` reports the first grade each scheduled card gets in a Flashcards or Story Mode session, and orders such sessions due first, then new, then the rest; `SmartSessionManager` still orders within the session. The Dashboard shows **Due for Review** and Saved Study Words shows **Review Due**; both open `ReviewDueView`, which builds due cards with `ReviewDeckBuilder` (saved words first, then story decks the learner studied, remembered as `StudiedStoryDeck` and rebuilt from the current package) and shows when the next card is due. Counts and sessions cover the learner's current language. Main files: `ReviewScheduler.swift`, `ReviewSchedule.swift`, `ReviewScheduleManager.swift`, `ReviewDeckBuilder.swift`, `ReviewDueView.swift`, `GameSessionViewModel.swift`, `GameView.swift`, `SyncManager.swift`, `SavedStudyWordsView.swift`, `DashboardView.swift`. Backend migration `20261231150000_create_review_schedules.sql` in `LearnCI_Backend`. Architecture `02-FLASHCARDS-REVIEW.md` and `data-sync.md` updated. Compatibility: follows `pre-release`; new data only, existing saved words start unscheduled.
+- **Gates passed**: Tasks 2.3.1-2.3.9 done. `./scripts/sync-contracts.sh` ok. `xcodebuild test -only-testing:LearnCITests` passed. `./govern.py lint-docs` zero drift. Self-audit: diff touched only intended files (the unrelated Epic 3 documents and Xcode user data in the working tree were left out of the commit); no debug output added. Edge cases: no due cards (screen says Nothing due and when the next is; unit test for the summary), offline grading (`record` only writes locally; a failed push leaves the record unsynced for the next sync), a deleted saved word and an unpublished story (not counted, schedule kept; tests), two devices grading one word (the later review wins; merge tests), leaving a session early (grades are saved on tap; walked in the simulator: after three of five Easy grades and the X, the screen showed 2 cards due).
+- **Test evidence**: `xcodebuild test -only-testing:LearnCITests` → 155 tests, 0 failures (23 new in `ReviewScheduleTests`: each grade, repeated grades in a session, shared lemmas, ordering, unavailable stories, sync merge, payload). Simulator walkthrough on iPhone 17 against the local stack: Dashboard card showed 5 due; cards came mesa, casa, perro, gato, ventana; **Session Complete!**; after the relaunch the card read Nothing due, Next review in 2 days; the stack's `review_schedules` rows read back through the REST API showed the five reviewed words at review count 3, interval 4 days, ease 2.65 and pájaro unchanged. Story decks: studied **The Hidden Clue** (2 cards), graded both Easy, forced their due dates on the stack, relaunched, and the Dashboard showed 2 cards due; the review card for "baile" showed its image, word and sentence audio and sentence rebuilt from the package.
+- **Test plan vs actual**: Prerequisites now name the stack, account, story, the six saved words and which are due, and the sign-in and onboarding steps. Step 2: the Dashboard card opens a **Review Due** screen first, so the steps now include **Start Review**, **Next**, **Use Defaults**, **Start**, and name the **Easy, Done** button and the expected card order. Step 3: **Return to Deck** lands on the **Review Due** screen (Nothing due plus the next review time), so the steps go through it before the Dashboard, and the next review time reads "in 2 days" or "in 3 days" by time of day. Step 4: the path now goes through **Learn** and a scroll, and the expected outcome names the **None due** label and the screen it opens.
+- **Known gaps / deferred**: The `review_schedules` migration is not applied to production and is uncommitted in `LearnCI_Backend`. Story-deck cards coming due was verified in the simulator by forcing due dates on the local stack, not in the operator walkthrough, which cannot wait for real due dates. Counts and sessions use the learner's current language only, so due cards in another language are not offered until the learner switches. A review session takes at most the card goal chosen in Session Options (it starts at the due count, capped at the default goal); cards beyond it stay due. If two devices push the same word within one sync, the later push wins without comparing review times again. Bundled decks and game results do not affect the schedule, as specified.
 - **Reviewed revision**: [Recorded by operator verification]

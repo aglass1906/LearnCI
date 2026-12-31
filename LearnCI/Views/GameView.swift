@@ -11,6 +11,7 @@ struct GameView: View {
 
     @Environment(AudioManager.self) private var audioManager
     @Environment(PublishedStoryPlayer.self) private var storyPlayer
+    @Environment(ReviewScheduleManager.self) private var reviewScheduleManager
     private static let defaultGameTypes = GameConfiguration.GameType.allCases.filter { $0 != .story }
 
     private let availableGameTypes: [GameConfiguration.GameType]
@@ -397,6 +398,11 @@ struct GameView: View {
     func handleAppear() {
         if viewModel == nil {
             viewModel = GameSessionViewModel(audioManager: audioManager)
+            viewModel?.reviewClock = reviewScheduleManager.scheduler.now
+            viewModel?.onReviewGrade = { [self] card, deck, grade in
+                guard let userID = authManager.currentUser else { return }
+                reviewScheduleManager.record(grade: grade, card: card, deck: deck, userID: userID, in: modelContext)
+            }
             viewModel?.onSessionFinished = { [self] in
                 saveActivity()
                 withAnimation {
@@ -759,6 +765,9 @@ struct GameView: View {
 
         clampSessionCardGoal(to: loadedDeck.cards.count)
         didSaveActivityForCurrentSession = false
+        viewModel?.reviewDueDates = authManager.currentUser.map {
+            reviewScheduleManager.dueDates(userID: $0, in: modelContext)
+        } ?? [:]
         viewModel?.startSession(
             deck: loadedDeck,
             selectedPreset: (locksDeck && selectedGameType == .story) ? .story : selectedPreset,

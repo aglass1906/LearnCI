@@ -165,6 +165,14 @@ struct CoachingCheckInDTO: Codable {
                 try await pullSavedStudyWords(context: modelContext, userID: userID)
             }
 
+            // Review schedules: merge the server's first so the later review wins, then push what is left.
+            try await runSyncStep("Review schedules pull", allowMissingTable: true) {
+                try await pullReviewSchedules(context: modelContext, userID: userID)
+            }
+            try await runSyncStep("Review schedules push", allowMissingTable: true) {
+                try await pushReviewSchedules(context: modelContext, userID: userID)
+            }
+
             // 5. Final Pull (Update Profile Totals after Push triggers)
             try await pullProfile(context: modelContext, userID: userID)
             
@@ -634,6 +642,66 @@ struct CoachingCheckInDTO: Codable {
             }
         }
 
+        try context.save()
+    }
+
+    @MainActor
+    private func pullReviewSchedules(context: ModelContext, userID: String) async throws {
+        guard let uid = UUID(uuidString: userID) else { return }
+        let remote: [ReviewScheduleDTO] = try await authManager.supabase.from("review_schedules")
+            .select()
+            .eq("user_id", value: uid)
+            .execute()
+            .value
+
+        let local = try context.fetch(FetchDescriptor<ReviewSchedule>(predicate: #Predicate { $0.userID == userID }))
+        var byKey: [ReviewKey: ReviewSchedule] = [:]
+        for schedule in local {
+            if let current = byKey[schedule.key], current.lastReviewedAt >= schedule.lastReviewedAt { continue }
+            byKey[schedule.key] = schedule
+        }
+
+        for dto in remote {
+            let existing = byKey[dto.key]
+            switch ReviewScheduleMerge.resolve(local: existing?.state, localIsSynced: existing?.isSynced ?? false, remote: dto.state) {
+            case .insert:
+                let schedule = ReviewSchedule(id: dto.id, userID: userID, key: dto.key, state: dto.state)
+                schedule.updatedAt = dto.updated_at
+                schedule.isSynced = true
+                context.insert(schedule)
+                byKey[dto.key] = schedule
+            case .useRemote:
+                guard let existing else { continue }
+                existing.id = dto.id
+                existing.state = dto.state
+                existing.updatedAt = dto.updated_at
+                existing.isSynced = true
+            case .keepLocal:
+                // The later review is this device's: it stays unsynced and is pushed under the server's row.
+                existing?.id = dto.id
+            }
+        }
+        try context.save()
+    }
+
+    @MainActor
+    private func pushReviewSchedules(context: ModelContext, userID: String) async throws {
+        let descriptor = FetchDescriptor<ReviewSchedule>(
+            predicate: #Predicate { $0.userID == userID && $0.isSynced == false }
+        )
+        let unSynced = try context.fetch(descriptor)
+        guard !unSynced.isEmpty, UUID(uuidString: userID) != nil else { return }
+
+        let sent = unSynced.map { (schedule: $0, updatedAt: $0.updatedAt) }
+        let dtos = unSynced.map(ReviewScheduleDTO.init(schedule:))
+        try await authManager.supabase.from("review_schedules")
+            .upsert(dtos, onConflict: "user_id,language_code,lemma_key")
+            .execute()
+
+        // A grade given while the request was in flight stays unsynced for the next sync.
+        for item in sent where item.schedule.updatedAt == item.updatedAt {
+            item.schedule.isSynced = true
+        }
         try context.save()
     }
 

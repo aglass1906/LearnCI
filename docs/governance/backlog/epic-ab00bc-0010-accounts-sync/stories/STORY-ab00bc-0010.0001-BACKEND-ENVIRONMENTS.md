@@ -95,7 +95,7 @@ As a LearnCI developer testing the iOS app, I want to choose the DEV, TEST, or P
 > *Required for any functional, visual, or interactive change. Write an operator walkthrough of shipped behavior. `./govern.py set-story-status --story X.Y --status in_review` requires concrete Action and Expected Outcome steps. Operator verification enters Close-out; completion is separately gated by `./govern.py complete-story` after integration and successful final checks.*
 
 ### Prerequisites
-- The **LearnCI Story 10.1** simulator is running in Device Hub (select it in the sidebar if another device is shown). It has a Debug build open on the Dashboard, using DEV and signed in as **Dana**. The implementing agent leaves the simulator and both local Backends running.
+- Device Hub is open with the **LearnCI Story 10.1** simulator selected. LearnCI is on the Dashboard, using DEV and signed in as **Dana**, with a **DEV** badge under her name. Leave Device Hub in its current **Physical Size** view.
 - DEV (`127.0.0.1:58321`) holds one story, **DEV Story: El Libro Secreto**. TEST (`127.0.0.1:58421`) holds one story, **TEST Story: La Pista Oculta**, and is already signed in as **Tess**.
 
 ### Step-by-Step Verification Flow
@@ -103,13 +103,13 @@ As a LearnCI developer testing the iOS app, I want to choose the DEV, TEST, or P
    - **Action**: Tap **Input**, then **Stories**.
    - **Expected Outcome**: A **DEV** badge sits under **Dana** in the header, and the library lists only **DEV Story: El Libro Secreto**.
 2. **Switch to TEST**:
-   - **Action**: Tap **Dana** in the header, tap **Environment** under **Development**, choose **TEST**, and tap **Switch to TEST**.
-   - **Expected Outcome**: Before the switch, Profile shows **DEV** and the host `127.0.0.1:58321`, and the menu lists DEV, TEST, and PROD with their hosts. After confirming, a **Reopen LearnCI** screen says LearnCI will use TEST (`127.0.0.1:58421`) the next time it opens.
+   - **Action**: Tap the back arrow to return to Input, tap **Dana** in the header, tap **Environment** under **Development**, choose **TEST**, and tap **Switch to TEST**.
+   - **Expected Outcome**: Before the switch, Profile shows **DEV**. The **Host** row shortens `127.0.0.1:58321` to `127.0.0...21`. Opening **Environment** lists DEV, TEST, and PROD with their full hosts: `127.0.0.1:58321`, `127.0.0.1:58421`, and `vuygqrbludhuywupcbma.supabase.co`. After confirming, a **Reopen LearnCI** screen says LearnCI will use TEST (`127.0.0.1:58421`) the next time it opens.
 3. **Check TEST**:
    - **Action**: Choose **Controls > App Switcher** in the Device Hub menu bar, swipe the LearnCI card up to close it, tap the **LearnCI** icon on the Home Screen, and tap **Input**, then **Stories**.
-   - **Expected Outcome**: The header shows **Tess** with a **TEST** badge, and the library lists only **TEST Story: La Pista Oculta**.
+   - **Expected Outcome**: The header shows **Tess** with a **TEST** badge and does not ask you to sign in. The library lists only **TEST Story: La Pista Oculta**.
 4. **Return to DEV**:
-   - **Action**: Tap **Tess** in the header, tap **Environment**, choose **DEV**, tap **Switch to DEV**, close and reopen the app as in step 3, and tap **Input**, then **Stories**.
+   - **Action**: Tap the back arrow to return to Input, tap **Tess** in the header, tap **Environment**, choose **DEV**, tap **Switch to DEV**, close and reopen the app as in step 3, and tap **Input**, then **Stories**.
    - **Expected Outcome**: The header shows **Dana** with the **DEV** badge without asking you to sign in, and the library lists only **DEV Story: El Libro Secreto**.
 
 ### Operator Sign-Off
@@ -134,7 +134,7 @@ As a LearnCI developer testing the iOS app, I want to choose the DEV, TEST, or P
   - `xcodebuild build -project LearnCI.xcodeproj -scheme LearnCI -configuration Release -destination 'platform=iOS Simulator,name=iPhone 17' CODE_SIGNING_ALLOWED=NO`: succeeded. With `Config/BackendEnvironments.json` present, the Debug app contained it and the Release app did not. The Release binary has no selection, picker, or badge code.
   - Simulator walkthrough against two local Supabase stacks (`/tmp/learnci-ios-10-1`, ports 58321 and 58421) that share the same user and story IDs: switching from the sign-in screen and Profile, cancelling, audio stopping on a switch, TEST starting signed out, each library showing only its own story, and DEV restoring its session and data. Each environment wrote to its own store and cache directories.
   - Edge cases in the simulator: malformed file, missing file with a saved choice, removed saved environment, incomplete entry disabled in the menu, `-backendEnvironment` applying to one launch, unreachable Backend (cached TEST library still shown), and accessibility text sizes.
-- **Test plan vs actual**: Prerequisites name the simulator in Device Hub, the accounts, hosts, and exact titles, as planned. Step 1 says the badge sits under the name, where it moved so the header fits. Step 2 names the account and the **Switch to TEST** button and adds the host and menu contents. Step 3 names the Device Hub **Controls > App Switcher** command and the TEST account. Step 4 spells out the return path and the navigation back to the library.
+- **Test plan vs actual**: Prerequisites name the simulator in Device Hub, the accounts, hosts, and exact titles. They now say Device Hub is already open on that simulator and ask the operator to leave it in Physical Size, because that is the view prepared for this walkthrough. Step 1 says the badge sits under the name, where it moved so the header fits. Step 2 adds the back arrow from the story library, names the account and the **Switch to TEST** button, and says the Profile host is shortened to `127.0.0...21` in this view while the Environment menu shows the full hosts. Step 3 names the Device Hub **Controls > App Switcher** command, the TEST account, and that TEST opens already signed in. Step 4 adds the same back arrow before returning to DEV.
 - **Known gaps / deferred**:
   - The local stacks and simulator were left running. The verification build bundles `/tmp/learnci-ios-10-1/BackendEnvironments.json`; no `Config/BackendEnvironments.json` existed and none was left behind, so a normal rebuild has only PROD. Reinstall with `/tmp/learnci-ios-10-1/launch.sh` and remove the stacks with `/tmp/learnci-ios-10-1/stop.sh`.
   - CarPlay reads the active environment's store and queue; this was checked in code only.

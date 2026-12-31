@@ -9,6 +9,7 @@ struct PlayerTransportControls: View {
     var canGoNext: Bool = true
     var canPlayPause: Bool = true
     var skipInterval: Int = 15
+    var itemNoun = "chapter"
 
     let onPrevious: () -> Void
     let onSkipBackward: () -> Void
@@ -18,11 +19,11 @@ struct PlayerTransportControls: View {
 
     var body: some View {
         HStack(spacing: 0) {
-            sideButton("backward.end.fill", label: "Previous chapter", enabled: canGoPrevious, action: onPrevious)
+            sideButton("backward.end.fill", label: "Previous \(itemNoun)", enabled: canGoPrevious, action: onPrevious)
             sideButton("gobackward.\(skipInterval)", label: "Back \(skipInterval) seconds", enabled: true, large: true, action: onSkipBackward)
             playButton
             sideButton("goforward.\(skipInterval)", label: "Forward \(skipInterval) seconds", enabled: true, large: true, action: onSkipForward)
-            sideButton("forward.end.fill", label: "Next chapter", enabled: canGoNext, action: onNext)
+            sideButton("forward.end.fill", label: "Next \(itemNoun)", enabled: canGoNext, action: onNext)
         }
         .sensoryFeedback(.impact(weight: .light), trigger: isPlaying)
     }

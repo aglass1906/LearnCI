@@ -184,7 +184,7 @@ struct PublishedStoryMiniBar: View {
                 .buttonStyle(PlayerPressStyle())
                 .accessibilityLabel(player.isPlaying ? "Pause" : "Play")
 
-                controlButton("forward.end.fill", label: "Next section") { player.next() }
+                controlButton("forward.end.fill", label: player.mode == .episodes ? "Next episode" : "Next section") { player.next() }
                     .disabled(!player.hasNext)
                     .opacity(player.hasNext ? 1 : 0.35)
 
@@ -215,7 +215,11 @@ struct StoryMiniPlayerSheet: View {
         NavigationStack {
             Group {
                 if let story = story ?? player.story {
-                    PublishedStoryReaderView(story: story, mode: .listen(autoplay: false), isSheet: true)
+                    if player.mode == .episodes {
+                        PublishedStoryEpisodePlayerView(story: story, isSheet: true)
+                    } else {
+                        PublishedStoryReaderView(story: story, mode: .listen(autoplay: false), isSheet: true)
+                    }
                 } else {
                     ContentUnavailableView("Story not found", systemImage: "headphones")
                 }

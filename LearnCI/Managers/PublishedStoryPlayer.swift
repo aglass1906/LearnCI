@@ -10,12 +10,20 @@ import UIKit
 final class PublishedStoryPlayer: NSObject, ExternalAudioController {
     typealias Plan = PublishedStoryPlaybackPlan
 
+    /// What the sections are: the story's reading sections or its podcast episodes.
+    enum Mode: Equatable {
+        case story, episodes
+    }
+
     private(set) var story: PublishedStoryAdapter?
     private(set) var isPlaying = false
     private(set) var isLoading = false
     private(set) var sectionIndex = 0
     private(set) var highlight: Plan.Highlight?
     private(set) var errorMessage: String?
+    private(set) var mode: Mode = .story
+    /// Playback speed. Applies to every item and survives track changes.
+    private(set) var rate: Float = 1.0
     /// True while a single text unit is playing outside continuous playback.
     private(set) var isPlayingSingleUnit = false
     /// Seconds elapsed in the current section.
@@ -44,22 +52,33 @@ final class PublishedStoryPlayer: NSObject, ExternalAudioController {
         super.init()
     }
 
-    var sections: [Plan.Section] { story?.playback.sections ?? [] }
+    var sections: [Plan.Section] {
+        guard let story else { return [] }
+        return mode == .episodes ? story.episodes.sections : story.playback.sections
+    }
     var currentSection: Plan.Section? { sections.indices.contains(sectionIndex) ? sections[sectionIndex] : nil }
     var sectionDuration: Double { Double(currentSection?.durationMs ?? 0) / 1000 }
     var hasPrevious: Bool { sectionIndex > 0 }
     var hasNext: Bool { sectionIndex + 1 < sections.count }
     var isActive: Bool { hasStarted || isPlayingSingleUnit }
 
-    func isCurrent(_ story: PublishedStoryAdapter) -> Bool {
-        self.story?.rowID == story.rowID && self.story?.package.contentHash == story.package.contentHash
+    func isCurrent(_ story: PublishedStoryAdapter, mode: Mode = .story) -> Bool {
+        self.story?.rowID == story.rowID && self.story?.package.contentHash == story.package.contentHash && self.mode == mode
     }
 
-    /// Makes `story` current. Keeps playback when the same story is already loaded.
-    func attach(_ story: PublishedStoryAdapter) {
-        guard !isCurrent(story) else { return }
+    /// Makes `story` current in `mode`. Keeps playback when the same story and mode are already loaded;
+    /// otherwise whatever was playing stops first, so reading sections and episodes never overlap.
+    func attach(_ story: PublishedStoryAdapter, mode: Mode = .story) {
+        guard !isCurrent(story, mode: mode) else { return }
         stop()
         self.story = story
+        self.mode = mode
+    }
+
+    func setRate(_ value: Float) {
+        rate = value
+        player?.rate = value
+        updateNowPlaying()
     }
 
     // MARK: Controls
@@ -110,6 +129,7 @@ final class PublishedStoryPlayer: NSObject, ExternalAudioController {
         isPlayingSingleUnit = false
         isInBackground = false
         hasStarted = false
+        mode = .story
     }
 
     @discardableResult
@@ -126,7 +146,7 @@ final class PublishedStoryPlayer: NSObject, ExternalAudioController {
         return true
     }
 
-    func jump(toSection index: Int) {
+    func jump(toSection index: Int, at seconds: Double = 0) {
         guard sections.indices.contains(index) else { return }
         audioManager.claimExternalControl(self)
         loadArtworkIfNeeded()
@@ -136,6 +156,7 @@ final class PublishedStoryPlayer: NSObject, ExternalAudioController {
         hasStarted = true
         isPlaying = true
         start(section: index, item: 0, at: 0)
+        if seconds > 0 { seek(to: seconds) }
     }
 
     func skip(by seconds: Double) {
@@ -210,6 +231,8 @@ final class PublishedStoryPlayer: NSObject, ExternalAudioController {
                 guard !Task.isCancelled else { return }
                 let player = try AVAudioPlayer(contentsOf: url)
                 player.delegate = self
+                player.enableRate = true
+                player.rate = rate
                 player.prepareToPlay()
                 if time > 0 { player.currentTime = min(time, player.duration) }
                 self.player = player
@@ -396,7 +419,7 @@ final class PublishedStoryPlayer: NSObject, ExternalAudioController {
             MPMediaItemPropertyArtist: story.metadata.title,
             MPNowPlayingInfoPropertyElapsedPlaybackTime: sectionElapsed,
             MPMediaItemPropertyPlaybackDuration: isPlayingSingleUnit ? (player?.duration ?? 0) : sectionDuration,
-            MPNowPlayingInfoPropertyPlaybackRate: isPlaying && !isLoading ? 1.0 : 0.0,
+            MPNowPlayingInfoPropertyPlaybackRate: isPlaying && !isLoading ? Double(rate) : 0.0,
             MPNowPlayingInfoPropertyMediaType: MPNowPlayingInfoMediaType.audio.rawValue
         ]
         if let artwork { info[MPMediaItemPropertyArtwork] = artwork }

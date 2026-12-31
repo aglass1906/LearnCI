@@ -41,6 +41,8 @@ final class PlaybackState {
     var chapters: [PlaybackChapter] = []
     var canGoPrevious = true
     var canGoNext = true
+    /// What a navigable part is called in labels: "Chapter" or "Episode".
+    var itemNoun = "Chapter"
 
     init() {}
 
@@ -69,6 +71,6 @@ final class PlaybackState {
     /// "Chapter 3 of 12 · The Warren", nil when there is at most one chapter.
     var chapterLabel: String? {
         guard chapters.count > 1, let i = currentChapterIndex else { return nil }
-        return "Chapter \(i + 1) of \(chapters.count) · \(chapters[i].title)"
+        return "\(itemNoun) \(i + 1) of \(chapters.count) · \(chapters[i].title)"
     }
 }

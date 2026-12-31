@@ -2,9 +2,9 @@
 id: "EPIC-ab00bc-0004"
 title: "Podcasts"
 type: "epic-plan"
-status: "planned"
+status: "in_progress"
 created: "2026-12-30"
-updated: "2026-12-30"
+updated: "2026-12-31"
 surfaces:
   - ios
 stories_total: 2
@@ -16,7 +16,7 @@ horizon: "now"
 # Epic ab00bc-4 — Podcasts
 
 > **Category:** Master Backlog & Epic Execution Plan  
-> **Status:** 🟦 Planned  
+> **Status:** 🟨 In Progress  
 > **Master Epic Backlog:** [`docs/governance/backlog/BACKLOG.md`](../BACKLOG.md)  
 > **Living Execution Tracker:** [`docs/governance/STATUS.md`](../../STATUS.md)  
 > **Stories Directory:** [`./stories/`](./stories/)
@@ -45,7 +45,7 @@ Every published story also carries an in-app `podcast` playlist. The planned Sto
 
 | Story | Title | Status | Specification |
 |---|---|---|---|
-| [`Story ab00bc-4.1`](./stories/STORY-ab00bc-0004.0001-STORY-PODCAST-EPISODES.md) | Story Podcast Episodes | 🟦 Planned | [`STORY-ab00bc-0004.0001`](./stories/STORY-ab00bc-0004.0001-STORY-PODCAST-EPISODES.md) |
+| [`Story ab00bc-4.1`](./stories/STORY-ab00bc-0004.0001-STORY-PODCAST-EPISODES.md) | Story Podcast Episodes | 🟧 In Review | [`STORY-ab00bc-0004.0001`](./stories/STORY-ab00bc-0004.0001-STORY-PODCAST-EPISODES.md) |
 | [`Story ab00bc-4.2`](./stories/STORY-ab00bc-0004.0002-STORY-AUDIO-IN-PODCASTS.md) | Story Audio in the Podcasts Library | 🟦 Planned | [`STORY-ab00bc-0004.0002`](./stories/STORY-ab00bc-0004.0002-STORY-AUDIO-IN-PODCASTS.md) |
 
 **Later work, not yet scaffolded**

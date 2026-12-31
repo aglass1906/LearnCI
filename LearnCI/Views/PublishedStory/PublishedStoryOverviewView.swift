@@ -19,6 +19,7 @@ struct PublishedStoryOverviewView: View {
     @State private var attempt = 0
     @State private var readerMode: PublishedStoryReaderView.Mode?
     @State private var showFlashcards = false
+    @State private var showEpisodes = false
 
     init(storyID: UUID, summary: PublishedStorySummary?, userID: String?) {
         self.storyID = storyID
@@ -41,6 +42,9 @@ struct PublishedStoryOverviewView: View {
         .navigationBarTitleDisplayMode(.inline)
         .navigationDestination(item: $readerMode) { mode in
             if let story { PublishedStoryReaderView(story: story, mode: mode) }
+        }
+        .navigationDestination(isPresented: $showEpisodes) {
+            if let story { PublishedStoryEpisodeListView(story: story) }
         }
         .navigationDestination(isPresented: $showFlashcards) {
             if let story { PublishedStoryFlashcardFlowView(story: story) }
@@ -123,6 +127,18 @@ struct PublishedStoryOverviewView: View {
                 readerMode = .listen(autoplay: true)
             } label: {
                 Label("Listen", systemImage: "headphones")
+                    .font(.headline)
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.bordered)
+            .controlSize(.large)
+        }
+
+        if story.hasPlayableEpisodes {
+            Button {
+                showEpisodes = true
+            } label: {
+                Label("Episodes", systemImage: "waveform")
                     .font(.headline)
                     .frame(maxWidth: .infinity)
             }

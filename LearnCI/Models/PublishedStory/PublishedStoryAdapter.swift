@@ -67,6 +67,7 @@ nonisolated final class PublishedStoryAdapter: Sendable {
     let pages: [Page]
     let cover: Image?
     let playback: PublishedStoryPlaybackPlan
+    let episodes: PublishedStoryEpisodePlan
 
     private let chaptersByID: [String: V1.Chapter]
     private let scenesByID: [String: V1.Scene]
@@ -81,6 +82,8 @@ nonisolated final class PublishedStoryAdapter: Sendable {
     var targetLanguage: String { package.metadata.targetLanguage }
     var nativeLanguage: String { package.metadata.nativeLanguage }
     var hasAudio: Bool { !playback.sections.isEmpty }
+    /// True when the package declares the `podcast` capability and has at least one episode with audio.
+    var hasPlayableEpisodes: Bool { hasLearningCapability("podcast") && episodes.isPlayable }
     var hasTranslations: Bool { pages.contains { $0.units.contains { $0.translation != nil } } }
     var vocabulary: [V1.VocabularyEntry] {
         package.learningManifest.vocabulary.filter { $0.languageCode == targetLanguage }
@@ -235,6 +238,7 @@ nonisolated final class PublishedStoryAdapter: Sendable {
         }
         clipsByUnit = clips
         playback = PublishedStoryPlaybackPlan(manifest: package.audioManifest, language: target, pages: pages, chapters: chaptersByID)
+        episodes = PublishedStoryEpisodePlan(package: package, pages: pages)
     }
 
     // MARK: Lookup

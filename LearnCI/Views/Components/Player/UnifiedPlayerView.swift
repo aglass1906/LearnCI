@@ -62,6 +62,7 @@ struct UnifiedPlayerView<Artwork: View>: View {
                     isBuffering: state.isBuffering,
                     canGoPrevious: state.canGoPrevious,
                     canGoNext: state.canGoNext,
+                    itemNoun: state.itemNoun.lowercased(),
                     onPrevious: actions.onPreviousChapter,
                     onSkipBackward: { actions.onSkip(-15) },
                     onPlayPause: actions.onPlayPause,
@@ -75,6 +76,7 @@ struct UnifiedPlayerView<Artwork: View>: View {
                     onSleepTimer: actions.onSleepTimer,
                     onCarPlay: actions.onCarPlay,
                     onChapters: state.chapters.count > 1 ? { showsChapters = true } : nil,
+                    chaptersLabel: "\(state.itemNoun)s",
                     onTranscript: actions.onTranscript,
                     onMore: actions.onMore
                 )
@@ -91,6 +93,7 @@ struct UnifiedPlayerView<Artwork: View>: View {
                 currentIndex: state.currentChapterIndex,
                 currentProgress: state.currentChapterProgress,
                 isPlaying: state.isPlaying,
+                title: "\(state.itemNoun)s",
                 onSelect: actions.onSelectChapter
             )
         }

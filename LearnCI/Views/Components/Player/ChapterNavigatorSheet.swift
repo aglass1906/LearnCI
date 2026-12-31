@@ -6,6 +6,7 @@ struct ChapterNavigatorSheet: View {
     let currentIndex: Int?
     var currentProgress: Double = 0
     var isPlaying: Bool = false
+    var title = "Chapters"
     let onSelect: (PlaybackChapter) -> Void
 
     @Environment(\.dismiss) private var dismiss
@@ -32,7 +33,7 @@ struct ChapterNavigatorSheet: View {
                 }
             }
             .background(PlayerBackground())
-            .navigationTitle("Chapters")
+            .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {

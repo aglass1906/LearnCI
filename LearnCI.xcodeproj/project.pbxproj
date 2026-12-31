@@ -20,6 +20,7 @@
 		7047D48E83BBD22821D810AB /* UITestSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDBC1EC24D096F4737B6AB98 /* UITestSupport.swift */; };
 		7CDE67DB75296AC4B5CDE861 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9C6C022EE62F2844374F2883 /* Foundation.framework */; };
 		AGT000000000000000000001 /* PublishedStoryContractTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AGT000000000000000000002 /* PublishedStoryContractTests.swift */; };
+		AGT0000000000000000000E1 /* PublishedStoryEpisodeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AGT0000000000000000000EF /* PublishedStoryEpisodeTests.swift */; };
 		AGT00000000000000000000E /* PublishedStoryPlaybackTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AGT00000000000000000000F /* PublishedStoryPlaybackTests.swift */; };
 		AGT000000000000000000010 /* UserProfileOnboardingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AGT000000000000000000011 /* UserProfileOnboardingTests.swift */; };
 		AGT000000000000000000012 /* LanguageParsingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AGT000000000000000000013 /* LanguageParsingTests.swift */; };
@@ -57,6 +58,7 @@
 		9C6C022EE62F2844374F2883 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		AGT000000000000000000002 /* PublishedStoryContractTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PublishedStoryContractTests.swift; sourceTree = "<group>"; };
 		AGT000000000000000000003 /* LearnCITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LearnCITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		AGT0000000000000000000EF /* PublishedStoryEpisodeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PublishedStoryEpisodeTests.swift; sourceTree = "<group>"; };
 		AGT00000000000000000000F /* PublishedStoryPlaybackTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PublishedStoryPlaybackTests.swift; sourceTree = "<group>"; };
 		AGT000000000000000000011 /* UserProfileOnboardingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserProfileOnboardingTests.swift; sourceTree = "<group>"; };
 		AGT000000000000000000013 /* LanguageParsingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageParsingTests.swift; sourceTree = "<group>"; };
@@ -226,6 +228,7 @@
 		AGT000000000000000000004 /* LearnCITests */ = {
 			isa = PBXGroup;
 			children = (
+				AGT0000000000000000000EF /* PublishedStoryEpisodeTests.swift */,
 				AGT00000000000000000000F /* PublishedStoryPlaybackTests.swift */,
 				AGT000000000000000000013 /* LanguageParsingTests.swift */,
 				AGT000000000000000000021 /* PublishedStoryLibraryTests.swift */,
@@ -428,6 +431,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AGT0000000000000000000E1 /* PublishedStoryEpisodeTests.swift in Sources */,
 				AGT00000000000000000000E /* PublishedStoryPlaybackTests.swift in Sources */,
 				AGT000000000000000000012 /* LanguageParsingTests.swift in Sources */,
 				AGT000000000000000000020 /* PublishedStoryLibraryTests.swift in Sources */,

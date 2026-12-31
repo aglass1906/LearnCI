@@ -69,7 +69,7 @@ Failures are logged as the row ID and error kind only. The app never reads legac
 
 ## Reading and listening
 
-Opening a story shows an overview with **Read**, **Listen**, and, when the story has usable flashcards, **Flashcards**. Audio Stories with audio go straight to the listening layout. Every book type uses `PublishedStoryReaderView`, which hides the tab bar. Story flashcards are described in [02-FLASHCARDS-REVIEW.md](./02-FLASHCARDS-REVIEW.md).
+Opening a story shows an overview with **Read**, **Listen**, and, when the story has usable flashcards, **Flashcards**. Audio Stories with audio go straight to the listening layout. Every book type uses `PublishedStoryReaderView`, which hides the tab bar. Story flashcards are described in [02-FLASHCARDS-REVIEW.md](./02-FLASHCARDS-REVIEW.md). Stories with playable podcast episodes also show **Episodes**; see [04-PODCASTS.md](./04-PODCASTS.md).
 
 Continuous playback follows reading order. Each chapter intro and each run of a chapter's pages is one section.
 

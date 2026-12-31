@@ -10,6 +10,9 @@
   - Next: **Story ab00bc-1.2** — Chapter Comprehension Quizzes
 - 🟨 **Epic ab00bc-0002** — Flashcards & Review (2/3 Stories complete)
   - Next: **Story ab00bc-2.3** — Spaced Review Schedule
+- 🟨 **Epic ab00bc-0004** — Podcasts (0/2 Stories complete)
+  - 🟧 **Story ab00bc-4.1** (awaiting verification): Story Podcast Episodes
+  - Next: **Story ab00bc-4.2** — Story Audio in the Podcasts Library
 
 ## Rollup
 
@@ -18,7 +21,7 @@
 | ab00bc-0001 | Published Story V1 on iOS | 🟨 In progress |
 | ab00bc-0002 | Flashcards & Review | 🟨 In progress |
 | ab00bc-0003 | Vocabulary Games | ⬜ Planned |
-| ab00bc-0004 | Podcasts | ⬜ Planned |
+| ab00bc-0004 | Podcasts | 🟨 In progress |
 | ab00bc-0005 | YouTube & Video | ⬜ Planned |
 | ab00bc-0006 | Guided Study | ⬜ Planned |
 | ab00bc-0007 | Resource Library & Favorites | ⬜ Planned |
@@ -49,7 +52,7 @@
 - [ ] [**Story ab00bc-3.2**](./backlog/epic-ab00bc-0003-vocabulary-games/stories/STORY-ab00bc-0003.0002-STORY-LISTENING-CHALLENGE.md): Story Listening Challenge
 - [ ] [**Story ab00bc-3.3**](./backlog/epic-ab00bc-0003-vocabulary-games/stories/STORY-ab00bc-0003.0003-ORDERING-GAMES.md): Word Order & Scene Ordering Games
 
-## Epic ab00bc-0004 — Podcasts ⬜
+## Epic ab00bc-0004 — Podcasts 🟨
 
 > Canonical Plan: [`EPIC-ab00bc-0004-PODCASTS.md`](./backlog/epic-ab00bc-0004-podcasts/EPIC-ab00bc-0004-PODCASTS.md).
 

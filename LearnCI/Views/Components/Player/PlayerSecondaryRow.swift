@@ -12,6 +12,7 @@ struct PlayerSecondaryRow: View {
     var showsAirPlay: Bool = true
     var onCarPlay: (() -> Void)? = nil
     var onChapters: (() -> Void)? = nil
+    var chaptersLabel = "Chapters"
     var onTranscript: (() -> Void)? = nil
     var onMore: (() -> Void)? = nil
 
@@ -44,7 +45,7 @@ struct PlayerSecondaryRow: View {
                 iconButton("car.fill", label: "CarPlay", action: onCarPlay)
             }
             if let onChapters {
-                iconButton("list.bullet", label: "Chapters", action: onChapters)
+                iconButton("list.bullet", label: chaptersLabel, action: onChapters)
             }
             if let onTranscript {
                 iconButton("text.quote", label: "Transcript", action: onTranscript)

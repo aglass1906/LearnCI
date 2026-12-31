@@ -14,6 +14,7 @@ struct DashboardView: View {
     @Query(sort: \MediaPlaybackState.updatedAt, order: .reverse) private var mediaPlaybackStates: [MediaPlaybackState]
 
     @Environment(MediaStudyStore.self) private var mediaStudyStore
+    @Environment(StoryStudyStore.self) private var storyStudyStore
     
     var activities: [UserActivity] {
         allActivities.filter { $0.userID == authManager.currentUser }
@@ -321,15 +322,16 @@ struct DashboardView: View {
             in: modelContext,
             limit: 50
         )
-        if !mediaStates.isEmpty {
-            studyModeSummaryCard(mediaStates: mediaStates)
+        let storyStates = storyStudyStore.activeStates(for: authManager.currentUser, in: modelContext)
+        if !mediaStates.isEmpty || !storyStates.isEmpty {
+            studyModeSummaryCard(mediaStates: mediaStates, storyCount: storyStates.count)
         }
     }
 
-    private func studyModeSummaryCard(mediaStates: [MediaStudyState]) -> some View {
+    private func studyModeSummaryCard(mediaStates: [MediaStudyState], storyCount: Int) -> some View {
         let videoCount = mediaStates.filter { $0.resourceType == .youtube }.count
         let podcastCount = mediaStates.filter { $0.resourceType == .podcast }.count
-        let totalCount = videoCount + podcastCount
+        let totalCount = videoCount + podcastCount + storyCount
         return LayoutCardView(
             title: "Studying",
             subTitle: "\(totalCount) \(totalCount == 1 ? "item" : "items") in Study Mode",
@@ -339,6 +341,12 @@ struct DashboardView: View {
             appliesHorizontalPadding: false
         ) {
             HStack(spacing: 8) {
+                if storyCount > 0 {
+                    studyModeTypeChip(
+                        title: "\(storyCount) \(storyCount == 1 ? "story" : "stories")",
+                        systemImage: "book.fill"
+                    )
+                }
                 if videoCount > 0 {
                     studyModeTypeChip(
                         title: "\(videoCount) \(videoCount == 1 ? "video" : "videos")",
@@ -796,4 +804,5 @@ private struct DashboardCardGrid<Content: View>: View {
         .environment(YouTubeManager())
         .environment(AuthManager())
         .environment(MediaStudyStore())
+        .environment(StoryStudyStore())
 }

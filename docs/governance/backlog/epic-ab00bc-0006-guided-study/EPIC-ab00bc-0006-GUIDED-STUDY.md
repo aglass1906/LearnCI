@@ -2,7 +2,7 @@
 id: "EPIC-ab00bc-0006"
 title: "Guided Study"
 type: "epic-plan"
-status: "planned"
+status: "in_progress"
 created: "2026-12-30"
 updated: "2026-12-31"
 surfaces:
@@ -16,7 +16,7 @@ horizon: "now"
 # Epic ab00bc-6 — Guided Study
 
 > **Category:** Master Backlog & Epic Execution Plan  
-> **Status:** 🟦 Planned  
+> **Status:** 🟨 In Progress  
 > **Master Epic Backlog:** [`docs/governance/backlog/BACKLOG.md`](../BACKLOG.md)  
 > **Living Execution Tracker:** [`docs/governance/STATUS.md`](../../STATUS.md)  
 > **Stories Directory:** [`./stories/`](./stories/)
@@ -44,7 +44,7 @@ Story 1.1 removed the legacy guided story path. The planned Stories restore scen
 
 | Story | Title | Status | Specification |
 |---|---|---|---|
-| [`Story ab00bc-6.1`](./stories/STORY-ab00bc-0006.0001-STORY-SCENE-STUDY.md) | Story Scene Study | 🟦 Planned | [`STORY-ab00bc-0006.0001`](./stories/STORY-ab00bc-0006.0001-STORY-SCENE-STUDY.md) |
+| [`Story ab00bc-6.1`](./stories/STORY-ab00bc-0006.0001-STORY-SCENE-STUDY.md) | Story Scene Study | 🟧 In Review | [`STORY-ab00bc-0006.0001`](./stories/STORY-ab00bc-0006.0001-STORY-SCENE-STUDY.md) |
 | [`Story ab00bc-6.2`](./stories/STORY-ab00bc-0006.0002-STORY-SCENE-LOOKUP-SHADOW.md) | Story Scene Look Up & Shadow | 🟦 Planned | [`STORY-ab00bc-0006.0002`](./stories/STORY-ab00bc-0006.0002-STORY-SCENE-LOOKUP-SHADOW.md) |
 
 **Later work, not yet scaffolded**

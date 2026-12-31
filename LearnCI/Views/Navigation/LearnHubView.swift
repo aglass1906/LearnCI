@@ -10,14 +10,17 @@ struct LearnHubView: View {
 
     @Query(sort: \MediaStudyState.updatedAt, order: .reverse) private var allMediaStudyStates: [MediaStudyState]
 
-    private var mediaStudyStates: [MediaStudyState] {
-        allMediaStudyStates.filter { $0.isActive && $0.userID == authManager.currentUser }
+    @Query(sort: \StoryStudyState.updatedAt, order: .reverse) private var allStoryStudyStates: [StoryStudyState]
+
+    private var studyingCount: Int {
+        allMediaStudyStates.filter { $0.isActive && $0.userID == authManager.currentUser }.count
+            + allStoryStudyStates.filter { $0.isActive && $0.userID == authManager.currentUser }.count
     }
 
     private var studyingSubtitle: String {
-        let count = mediaStudyStates.count
+        let count = studyingCount
         return count == 0
-            ? "Videos and podcasts you're studying"
+            ? "Stories, videos, and podcasts you're studying"
             : "\(count) in progress — resume where you left off"
     }
 
@@ -87,13 +90,43 @@ struct LearnHubView: View {
 
 }
 
+/// One row of the Studying list: a media item or a published story.
+enum StudyingEntry: Identifiable {
+    case media(MediaStudyState)
+    case story(StoryStudyState)
+
+    var id: UUID {
+        switch self {
+        case .media(let state): return state.id
+        case .story(let state): return state.id
+        }
+    }
+
+    var updatedAt: Date {
+        switch self {
+        case .media(let state): return state.updatedAt
+        case .story(let state): return state.updatedAt
+        }
+    }
+
+    /// Active items for the learner, most recently studied first.
+    static func merge(media: [MediaStudyState], stories: [StoryStudyState], userID: String?) -> [StudyingEntry] {
+        let entries = media.filter { $0.isActive && $0.userID == userID }.map(StudyingEntry.media)
+            + stories.filter { $0.isActive && $0.userID == userID }.map(StudyingEntry.story)
+        return entries.sorted { $0.updatedAt > $1.updatedAt }
+    }
+}
+
 /// Dedicated screen listing every input item currently in Study Mode —
-/// YouTube videos and podcast episodes — merged and sorted by
+/// stories, YouTube videos, and podcast episodes — merged and sorted by
 /// most recently studied.
 struct StudyingView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(AuthManager.self) private var authManager
     @Environment(MediaStudyStore.self) private var mediaStudyStore
+    @Environment(StoryStudyStore.self) private var storyStudyStore
+    @Environment(PublishedStoryLibrary.self) private var library
+    @Query(sort: \StoryStudyState.updatedAt, order: .reverse) private var allStoryStudyStates: [StoryStudyState]
 
     @Query private var episodes: [PodcastEpisode]
     @Query private var allProfiles: [UserProfile]
@@ -101,8 +134,8 @@ struct StudyingView: View {
 
     @State private var selectedVideo: YouTubeVideo?
 
-    private var items: [MediaStudyState] {
-        allMediaStudyStates.filter { $0.isActive && $0.userID == authManager.currentUser }
+    private var items: [StudyingEntry] {
+        StudyingEntry.merge(media: allMediaStudyStates, stories: allStoryStudyStates, userID: authManager.currentUser)
     }
 
     var body: some View {
@@ -111,12 +144,12 @@ struct StudyingView: View {
                 ContentUnavailableView {
                     Label("Nothing in Study Mode", systemImage: "book.pages")
                 } description: {
-                    Text("Open a video or podcast and tap \u{201C}Study This\u{201D} to begin a guided study session.")
+                    Text("Open a story and tap \u{201C}Study\u{201D}, or open a video or podcast and tap \u{201C}Study This\u{201D}, to begin a guided study session.")
                 }
             } else {
                 List {
                     ForEach(items) { item in
-                        mediaRowView(for: item)
+                        entryRow(item)
                             .listRowSeparator(.hidden)
                             .listRowInsets(EdgeInsets(top: 5, leading: 16, bottom: 5, trailing: 16))
                             .listRowBackground(Color.clear)
@@ -153,6 +186,22 @@ struct StudyingView: View {
     }
 
     @ViewBuilder
+    private func entryRow(_ entry: StudyingEntry) -> some View {
+        switch entry {
+        case .media(let state):
+            mediaRowView(for: state)
+        case .story(let state):
+            NavigationLink {
+                StoryStudyLauncherView(storyID: state.storyRowID)
+            } label: {
+                StoryStudyingRow(state: state, coverURL: library.mediaCache.resolver.url(forPackagePath: state.coverPath)
+                                 ?? library.mediaCache.resolver.url(forObjectKey: state.coverPath))
+            }
+            .buttonStyle(.plain)
+        }
+    }
+
+    @ViewBuilder
     private func mediaRowView(for state: MediaStudyState) -> some View {
         switch state.resourceType {
         case .youtube:
@@ -178,8 +227,11 @@ struct StudyingView: View {
         }
     }
 
-    private func remove(_ state: MediaStudyState) {
-        mediaStudyStore.unstudy(state, in: modelContext)
+    private func remove(_ entry: StudyingEntry) {
+        switch entry {
+        case .media(let state): mediaStudyStore.unstudy(state, in: modelContext)
+        case .story(let state): storyStudyStore.remove(state, in: modelContext)
+        }
     }
 
     private func episode(withID resourceId: String) -> PodcastEpisode? {
@@ -323,6 +375,55 @@ private struct MediaStudyingRow: View {
     }
 }
 
+/// Row for a published story in Study Mode, in the same style as the media rows.
+private struct StoryStudyingRow: View {
+    let state: StoryStudyState
+    let coverURL: URL?
+
+    private var lastTouchedText: String {
+        let formatter = RelativeDateTimeFormatter()
+        formatter.unitsStyle = .short
+        return formatter.localizedString(for: state.updatedAt, relativeTo: Date())
+    }
+
+    private var progressFraction: Double {
+        guard state.sceneCount > 0 else { return 0 }
+        return Double(max(0, (state.currentSceneNumber ?? 1) - 1)) / Double(state.sceneCount)
+    }
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 14) {
+            PublishedStoryImage(url: coverURL, placeholderIcon: "book.closed")
+                .frame(width: 52, height: 68)
+                .clipShape(RoundedRectangle(cornerRadius: 10))
+                .overlay(alignment: .bottomTrailing) { StudyMediaTypeBadge(systemImage: "book.fill") }
+
+            VStack(alignment: .leading, spacing: 6) {
+                Text(state.title)
+                    .font(.headline)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text("Story · \(state.progressText)")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                ProgressView(value: progressFraction)
+                    .tint(.accentColor)
+                Text("Last studied \(lastTouchedText)")
+                    .font(.caption2)
+                    .foregroundStyle(.tertiary)
+            }
+            .layoutPriority(1)
+            Spacer()
+            Image(systemName: "arrow.right.circle.fill")
+                .font(.title2)
+                .foregroundStyle(Color.accentColor)
+                .padding(.top, 2)
+        }
+        .padding(12)
+        .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 14))
+        .accessibilityElement(children: .combine)
+    }
+}
+
 /// Tiny corner badge identifying the media type of a Studying row.
 private struct StudyMediaTypeBadge: View {
     let systemImage: String
@@ -343,6 +444,8 @@ private struct StudyMediaTypeBadge: View {
         .modelContainer(
             for: [
                 MediaStudyState.self,
+                StoryStudyState.self,
+                StoryStudySceneProgress.self,
                 PodcastShow.self,
                 PodcastEpisode.self,
                 UserProfile.self
@@ -351,4 +454,5 @@ private struct StudyMediaTypeBadge: View {
         )
         .environment(AuthManager())
         .environment(MediaStudyStore())
+        .environment(StoryStudyStore())
 }

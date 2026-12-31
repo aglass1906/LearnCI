@@ -13,6 +13,8 @@ struct PublishedStoryOverviewView: View {
     @Environment(AuthManager.self) private var authManager
     @Environment(PublishedStoryLibrary.self) private var library
     @Environment(PublishedStoryPlayer.self) private var player
+    @Environment(StoryStudyStore.self) private var studyStore
+    @Query private var studyStates: [StoryStudyState]
 
     @State private var story: PublishedStoryAdapter?
     @State private var failure: PublishedStoryError?
@@ -20,6 +22,8 @@ struct PublishedStoryOverviewView: View {
     @State private var readerMode: PublishedStoryReaderView.Mode?
     @State private var showFlashcards = false
     @State private var showEpisodes = false
+    @State private var showStudy = false
+    @State private var confirmRemoveStudy = false
 
     init(storyID: UUID, summary: PublishedStorySummary?, userID: String?) {
         self.storyID = storyID
@@ -45,6 +49,9 @@ struct PublishedStoryOverviewView: View {
         }
         .navigationDestination(isPresented: $showEpisodes) {
             if let story { PublishedStoryEpisodeListView(story: story) }
+        }
+        .navigationDestination(isPresented: $showStudy) {
+            StoryStudyLauncherView(storyID: storyID)
         }
         .navigationDestination(isPresented: $showFlashcards) {
             if let story { PublishedStoryFlashcardFlowView(story: story) }
@@ -92,6 +99,8 @@ struct PublishedStoryOverviewView: View {
                 PublishedStoryBadges(language: metadata.targetLanguage, level: metadata.level ?? fallbackLevel,
                                      type: metadata.storyType, isPrivate: isPrivate)
 
+                studyProgress
+
                 ViewThatFits(in: .horizontal) {
                     HStack(spacing: 12) { actions(story) }
                     VStack(spacing: 12) { actions(story) }
@@ -121,6 +130,18 @@ struct PublishedStoryOverviewView: View {
         }
         .buttonStyle(.borderedProminent)
         .controlSize(.large)
+
+        if !StoryStudyChunk.chunks(for: story).isEmpty {
+            Button {
+                showStudy = true
+            } label: {
+                Label(activeStudy == nil ? "Study" : "Resume", systemImage: "graduationcap")
+                    .font(.headline)
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.bordered)
+            .controlSize(.large)
+        }
 
         if story.hasAudio {
             Button {
@@ -157,6 +178,31 @@ struct PublishedStoryOverviewView: View {
             .buttonStyle(.bordered)
             .controlSize(.large)
             .accessibilityLabel("Flashcards")
+        }
+    }
+
+    private var activeStudy: StoryStudyState? {
+        studyStates.first { $0.storyRowID == storyID && $0.isActive && $0.userID == authManager.currentUser }
+    }
+
+    @ViewBuilder
+    private var studyProgress: some View {
+        if let state = activeStudy {
+            HStack {
+                Label(state.progressText, systemImage: "graduationcap")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                Spacer()
+                Button("Remove", role: .destructive) { confirmRemoveStudy = true }
+                    .font(.subheadline)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .confirmationDialog("Remove from Studying?", isPresented: $confirmRemoveStudy, titleVisibility: .visible) {
+                Button("Remove", role: .destructive) { studyStore.remove(state, in: modelContext) }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("Your scene progress is cleared. Saved words stay.")
+            }
         }
     }
 

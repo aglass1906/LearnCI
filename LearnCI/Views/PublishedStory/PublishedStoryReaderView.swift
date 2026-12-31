@@ -279,7 +279,7 @@ struct PublishedStoryReaderView: View {
     }
 }
 
-private struct PublishedStoryParagraphView: View {
+struct PublishedStoryParagraphView: View {
     let paragraph: PublishedStoryAdapter.Paragraph
     let resolver: PublishedStoryMediaResolver
     let showTranslation: Bool

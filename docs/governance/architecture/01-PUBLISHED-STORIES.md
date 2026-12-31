@@ -18,7 +18,7 @@ The iOS app is a read-only consumer of stories that LearnCI Studio publishes in 
 | `PublishedStorySummary` and DTOs | `LearnCI/Models/PublishedStory/PublishedStorySummary.swift` | SwiftData library cache and network DTOs |
 | `PublishedStoryLibrary` | `LearnCI/Managers/PublishedStoryLibrary.swift` | Library sync and opening stories |
 | `PublishedStoryPackageCache`, `PublishedStoryMediaCache` | `LearnCI/Managers/PublishedStoryCaches.swift` | On-disk package and media caches |
-| `PublishedStoryPlayer` | `LearnCI/Managers/PublishedStoryPlayer.swift` | Playback, audio focus, and Now Playing |
+| `PublishedStoryPlayer` | `LearnCI/Managers/PublishedStoryPlayer.swift` | Playback, audio focus, and Now Playing; `Mode.study` plays one scene's audio in a loop |
 | Views | `LearnCI/Views/PublishedStory/` | Library, overview, shared reader, and player bar |
 
 `PublishedStoryLibrary` and `PublishedStoryPlayer` are `@Observable` and injected from `LearnCIApp.swift`.
@@ -69,7 +69,7 @@ Failures are logged as the row ID and error kind only. The app never reads legac
 
 ## Reading and listening
 
-Opening a story shows an overview with **Read**, **Listen**, and, when the story has usable flashcards, **Flashcards**. Audio Stories with audio go straight to the listening layout. Every book type uses `PublishedStoryReaderView`, which hides the tab bar. Story flashcards are described in [02-FLASHCARDS-REVIEW.md](./02-FLASHCARDS-REVIEW.md). Stories with playable podcast episodes also show **Episodes**; see [04-PODCASTS.md](./04-PODCASTS.md).
+Opening a story shows an overview with **Read**, **Listen**, and, when the story has usable flashcards, **Flashcards**. Audio Stories with audio go straight to the listening layout. Every book type uses `PublishedStoryReaderView`, which hides the tab bar. Story flashcards are described in [02-FLASHCARDS-REVIEW.md](./02-FLASHCARDS-REVIEW.md). Stories with playable podcast episodes also show **Episodes**; see [04-PODCASTS.md](./04-PODCASTS.md). Stories with at least one study scene also show **Study** (**Resume** once started); see [03-GUIDED-STUDY.md](./03-GUIDED-STUDY.md).
 
 Continuous playback follows reading order. Each chapter intro and each run of a chapter's pages is one section.
 
@@ -77,6 +77,8 @@ Continuous playback follows reading order. Each chapter intro and each run of a 
 2. The rest of a chapter uses the chapter track, else each scene's track, else ordered clips.
 3. Sound cues play only alongside individual clips.
 4. The active unit and word come from track `offsets` plus the clip's `word_timings`.
+
+`PublishedStoryPlaybackPlan.sceneItems` also gives the audio of each prologue, scene, or epilogue by scene ID (scene track, else ordered clips). Guided study plays these and nothing else from the plan.
 
 Tapping a line, or its speaker button, plays that unit's clip and then returns to the paused continuous position. Controls are hidden when a package has no audio. A missing clip is skipped; three consecutive failures stop playback with a message.
 
@@ -88,4 +90,4 @@ Tapping a line, or its speaker button, plays that unit's clip and then returns t
 
 ## Not yet supported
 
-Saved progress, dedicated book-type readers, quizzes, saving words from stories, CarPlay, full-story downloads, and games. Story flashcard decks are available from the overview; see [02-FLASHCARDS-REVIEW.md](./02-FLASHCARDS-REVIEW.md).
+Saved reading position, dedicated book-type readers, quizzes, saving words from stories, CarPlay, full-story downloads, and games. Story flashcard decks are available from the overview; see [02-FLASHCARDS-REVIEW.md](./02-FLASHCARDS-REVIEW.md).

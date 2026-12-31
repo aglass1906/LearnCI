@@ -13,6 +13,8 @@ final class PublishedStoryPlayer: NSObject, ExternalAudioController {
     /// What the sections are: the story's reading sections or its podcast episodes.
     enum Mode: Equatable {
         case story, episodes
+        /// One scene's audio, looped `loopTarget` times, for guided study.
+        case study(sceneID: String)
     }
 
     private(set) var story: PublishedStoryAdapter?
@@ -30,6 +32,9 @@ final class PublishedStoryPlayer: NSObject, ExternalAudioController {
     private(set) var sectionElapsed: Double = 0
     /// True after the reader was left with audio still playing.
     var isInBackground = false
+    /// Study mode: passes through the scene audio finished so far, and passes to play.
+    private(set) var completedLoops = 0
+    private(set) var loopTarget = 1
 
     @ObservationIgnored private let audioManager: AudioManager
     @ObservationIgnored private let mediaCache: PublishedStoryMediaCache
@@ -45,6 +50,7 @@ final class PublishedStoryPlayer: NSObject, ExternalAudioController {
     @ObservationIgnored private var resumePoint: (section: Int, item: Int, time: Double)?
     @ObservationIgnored private var consecutiveFailures = 0
     @ObservationIgnored private var hasStarted = false
+    @ObservationIgnored private var studySections: [Plan.Section] = []
 
     init(audioManager: AudioManager, mediaCache: PublishedStoryMediaCache) {
         self.audioManager = audioManager
@@ -54,7 +60,11 @@ final class PublishedStoryPlayer: NSObject, ExternalAudioController {
 
     var sections: [Plan.Section] {
         guard let story else { return [] }
-        return mode == .episodes ? story.episodes.sections : story.playback.sections
+        switch mode {
+        case .story: return story.playback.sections
+        case .episodes: return story.episodes.sections
+        case .study: return studySections
+        }
     }
     var currentSection: Plan.Section? { sections.indices.contains(sectionIndex) ? sections[sectionIndex] : nil }
     var sectionDuration: Double { Double(currentSection?.durationMs ?? 0) / 1000 }
@@ -73,6 +83,18 @@ final class PublishedStoryPlayer: NSObject, ExternalAudioController {
         stop()
         self.story = story
         self.mode = mode
+    }
+
+    /// Makes one scene's audio current for study and loops it `loops` times. Whatever was playing stops first.
+    func attachStudy(_ story: PublishedStoryAdapter, sceneID: String, loops: Int) {
+        stop()
+        self.story = story
+        mode = .study(sceneID: sceneID)
+        loopTarget = max(1, loops)
+        let items = story.playback.sceneItems[sceneID] ?? []
+        let chapterID = story.pages.first { $0.sceneID == sceneID }?.chapterID ?? ""
+        studySections = items.isEmpty ? [] : [Plan.Section(id: sceneID, chapterID: chapterID,
+                                                          title: story.scene(sceneID)?.title ?? story.metadata.title, items: items)]
     }
 
     func setRate(_ value: Float) {
@@ -130,6 +152,9 @@ final class PublishedStoryPlayer: NSObject, ExternalAudioController {
         isInBackground = false
         hasStarted = false
         mode = .story
+        studySections = []
+        completedLoops = 0
+        loopTarget = 1
     }
 
     @discardableResult
@@ -303,6 +328,11 @@ final class PublishedStoryPlayer: NSObject, ExternalAudioController {
         }
         if let item = currentItem { playCues(item.cuesAfter) }
         if !advance() {
+            completedLoops += 1
+            if case .study = mode, completedLoops < loopTarget {
+                start(section: 0, item: 0, at: 0)
+                return
+            }
             teardown(keepEffects: true)
             audioManager.releaseExternalControl(self)
             sectionIndex = 0

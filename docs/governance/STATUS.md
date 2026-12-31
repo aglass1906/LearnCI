@@ -12,6 +12,9 @@
   - Next: **Story ab00bc-2.3** — Spaced Review Schedule
 - 🟨 **Epic ab00bc-0004** — Podcasts (1/2 Stories complete)
   - Next: **Story ab00bc-4.2** — Story Audio in the Podcasts Library
+- 🟨 **Epic ab00bc-0006** — Guided Study (0/2 Stories complete)
+  - 🟧 **Story ab00bc-6.1** (awaiting verification): Story Scene Study
+  - Next: **Story ab00bc-6.2** — Story Scene Look Up & Shadow
 
 ## Rollup
 
@@ -22,7 +25,7 @@
 | ab00bc-0003 | Vocabulary Games | ⬜ Planned |
 | ab00bc-0004 | Podcasts | 🟨 In progress |
 | ab00bc-0005 | YouTube & Video | ⬜ Planned |
-| ab00bc-0006 | Guided Study | ⬜ Planned |
+| ab00bc-0006 | Guided Study | 🟨 In progress |
 | ab00bc-0007 | Resource Library & Favorites | ⬜ Planned |
 | ab00bc-0008 | Progress & Coaching | ⬜ Planned |
 | ab00bc-0009 | Shared Playback & CarPlay | ⬜ Planned |
@@ -64,7 +67,7 @@
 
 - No Stories yet.
 
-## Epic ab00bc-0006 — Guided Study ⬜
+## Epic ab00bc-0006 — Guided Study 🟨
 
 > Canonical Plan: [`EPIC-ab00bc-0006-GUIDED-STUDY.md`](./backlog/epic-ab00bc-0006-guided-study/EPIC-ab00bc-0006-GUIDED-STUDY.md).
 

@@ -53,6 +53,8 @@ struct LearnCIApp: App {
             PodcastShow.self,
             PodcastEpisode.self,
             MediaStudyState.self,
+            StoryStudyState.self,
+            StoryStudySceneProgress.self,
             MediaPlaybackState.self
         ])
         let modelConfiguration = BackendStorage.current.modelConfiguration(schema: schema, inMemory: UITestMode.isActive)
@@ -99,6 +101,7 @@ private final class AppServices {
     let storyLibrary: PublishedStoryLibrary
     let storyPlayer: PublishedStoryPlayer
     let mediaStudyStore = MediaStudyStore()
+    let storyStudyStore = StoryStudyStore()
     let mediaPlaybackStore = MediaPlaybackStore()
 
     init() {
@@ -135,6 +138,7 @@ private final class AppServices {
             .environment(storyLibrary)
             .environment(storyPlayer)
             .environment(mediaStudyStore)
+            .environment(storyStudyStore)
             .environment(mediaPlaybackStore)
             .onOpenURL { [authManager] url in
                 print("DEBUG: LearnCIApp received URL: \(url.absoluteString)")

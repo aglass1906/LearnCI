@@ -60,6 +60,8 @@ nonisolated struct PublishedStoryPlaybackPlan: Equatable, Sendable {
     }
 
     let sections: [Section]
+    /// Audio for one prologue, scene, or epilogue by scene ID: its scene track, or else its ordered unit clips.
+    let sceneItems: [String: [Item]]
 
     init(manifest: V1.AudioManifest, language: String, pages: [PublishedStoryAdapter.Page], chapters: [String: V1.Chapter]) {
         let assets = Dictionary(manifest.assets.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
@@ -145,6 +147,13 @@ nonisolated struct PublishedStoryPlaybackPlan: Equatable, Sendable {
             }
         }
         self.sections = sections
+
+        var byScene: [String: [Item]] = [:]
+        for page in pages where page.kind == .prologue || page.kind == .scene || page.kind == .epilogue {
+            let items = pageItems(page)
+            if !items.isEmpty { byScene[page.sceneID] = items }
+        }
+        sceneItems = byScene
     }
 
     static func clipItem(_ clip: V1.SpokenUnit, assets: [String: V1.AudioAsset]) -> Item? {

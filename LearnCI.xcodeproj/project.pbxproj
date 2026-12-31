@@ -28,6 +28,7 @@
 		AGT000000000000000000030 /* BackendEnvironmentTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AGT000000000000000000031 /* BackendEnvironmentTests.swift */; };
 		AGT000000000000000000040 /* PublishedStoryFlashcardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AGT000000000000000000041 /* PublishedStoryFlashcardTests.swift */; };
 		AGT000000000000000000050 /* PublishedStorySavedItemTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AGT000000000000000000051 /* PublishedStorySavedItemTests.swift */; };
+		AGT000000000000000000060 /* StoryStudyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AGT000000000000000000061 /* StoryStudyTests.swift */; };
 		E282E34D2CC353C4D5708AEC /* WordOfTheDayUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 876ADBF378956E3CE7C8E23D /* WordOfTheDayUITests.swift */; };
 		E3DEEA4400C39230724566F2 /* OnboardingUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69CCFD21820D53E1DCBAE894 /* OnboardingUITests.swift */; };
 /* End PBXBuildFile section */
@@ -66,6 +67,7 @@
 		AGT000000000000000000031 /* BackendEnvironmentTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackendEnvironmentTests.swift; sourceTree = "<group>"; };
 		AGT000000000000000000041 /* PublishedStoryFlashcardTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PublishedStoryFlashcardTests.swift; sourceTree = "<group>"; };
 		AGT000000000000000000051 /* PublishedStorySavedItemTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PublishedStorySavedItemTests.swift; sourceTree = "<group>"; };
+		AGT000000000000000000061 /* StoryStudyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoryStudyTests.swift; sourceTree = "<group>"; };
 		BDBC1EC24D096F4737B6AB98 /* UITestSupport.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = UITestSupport.swift; sourceTree = "<group>"; };
 		CFG000000000000000000001 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Base.xcconfig; path = Config/Base.xcconfig; sourceTree = "<group>"; };
 		F5D15F08E3B172EF132D6925 /* LearnCIUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LearnCIUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -235,6 +237,7 @@
 				AGT000000000000000000031 /* BackendEnvironmentTests.swift */,
 				AGT000000000000000000041 /* PublishedStoryFlashcardTests.swift */,
 				AGT000000000000000000051 /* PublishedStorySavedItemTests.swift */,
+				AGT000000000000000000061 /* StoryStudyTests.swift */,
 				AGT000000000000000000002 /* PublishedStoryContractTests.swift */,
 				AGT000000000000000000011 /* UserProfileOnboardingTests.swift */,
 			);
@@ -438,6 +441,7 @@
 				AGT000000000000000000030 /* BackendEnvironmentTests.swift in Sources */,
 				AGT000000000000000000040 /* PublishedStoryFlashcardTests.swift in Sources */,
 				AGT000000000000000000050 /* PublishedStorySavedItemTests.swift in Sources */,
+				AGT000000000000000000060 /* StoryStudyTests.swift in Sources */,
 				AGT000000000000000000001 /* PublishedStoryContractTests.swift in Sources */,
 				AGT000000000000000000010 /* UserProfileOnboardingTests.swift in Sources */,
 			);

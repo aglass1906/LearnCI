@@ -126,6 +126,7 @@ final class PublishedStoryLibrary {
             if failure == .unavailable, let context {
                 let descriptor = FetchDescriptor<PublishedStorySummary>(predicate: #Predicate { $0.id == id })
                 for summary in (try? context.fetch(descriptor)) ?? [] { context.delete(summary) }
+                StoryStudyStore().discard(storyRowID: id, in: context)
                 try? context.save()
             }
             throw failure

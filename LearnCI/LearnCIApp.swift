@@ -20,10 +20,9 @@ struct LearnCIApp: App {
     @State private var audioManager = AudioManager.shared
     @State private var playbackQueueManager = PlaybackQueueManager.shared
     @State private var mediaDownloadManager = MediaDownloadManager.shared
-    @State private var ambientSoundManager: AmbientSoundManager
     @State private var savedStudyWordManager: SavedStudyWordManager
-    @State private var nextSessionPlanManager = NextSessionPlanManager()
-    @State private var storyPathProgressStore = StoryPathProgressStore()
+    @State private var storyLibrary: PublishedStoryLibrary
+    @State private var storyPlayer: PublishedStoryPlayer
     @State private var mediaStudyStore = MediaStudyStore()
     @State private var mediaPlaybackStore = MediaPlaybackStore()
 
@@ -31,8 +30,10 @@ struct LearnCIApp: App {
         UITestMode.applyLaunchResets()
         let auth = AuthManager()
         _authManager = State(initialValue: auth)
-        _syncManager = State(initialValue: SyncManager(authManager: auth))
-        _ambientSoundManager = State(initialValue: AmbientSoundManager(authManager: auth))
+        let library = PublishedStoryLibrary(authManager: auth)
+        _storyLibrary = State(initialValue: library)
+        _storyPlayer = State(initialValue: PublishedStoryPlayer(audioManager: .shared, mediaCache: library.mediaCache))
+        _syncManager = State(initialValue: SyncManager(authManager: auth, storyLibrary: library))
         _savedStudyWordManager = State(initialValue: SavedStudyWordManager(authManager: auth))
         CarPlayEnvironment.shared.configure(modelContainer: Self.sharedModelContainer)
         print("Documents Directory: \(URL.documentsDirectory.path)")
@@ -53,12 +54,9 @@ struct LearnCIApp: App {
             MarkedStudyWord.self,
             SavedStudyWord.self,
             MediaTranscriptCache.self,
-            Story.self,
+            PublishedStorySummary.self,
             PodcastShow.self,
             PodcastEpisode.self,
-            NextSessionPlan.self,
-            StoryPathProgress.self,
-            StoryStudyState.self,
             MediaStudyState.self,
             MediaPlaybackState.self
         ])
@@ -84,10 +82,9 @@ struct LearnCIApp: App {
                 .environment(audioManager)
                 .environment(playbackQueueManager)
                 .environment(mediaDownloadManager)
-                .environment(ambientSoundManager)
                 .environment(savedStudyWordManager)
-                .environment(nextSessionPlanManager)
-                .environment(storyPathProgressStore)
+                .environment(storyLibrary)
+                .environment(storyPlayer)
                 .environment(mediaStudyStore)
                 .environment(mediaPlaybackStore)
                 .onOpenURL { url in

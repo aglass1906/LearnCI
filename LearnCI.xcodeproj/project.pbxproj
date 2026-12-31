@@ -19,10 +19,11 @@
 		6B2C5780D4A1E5CCC7838860 /* SignInUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23C13126ABC7CA4FC6D7E1D7 /* SignInUITests.swift */; };
 		7047D48E83BBD22821D810AB /* UITestSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDBC1EC24D096F4737B6AB98 /* UITestSupport.swift */; };
 		7CDE67DB75296AC4B5CDE861 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9C6C022EE62F2844374F2883 /* Foundation.framework */; };
-		AGT000000000000000000001 /* StoryReadingSpineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AGT000000000000000000002 /* StoryReadingSpineTests.swift */; };
-		AGT00000000000000000000E /* DialogStoryBuilderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AGT00000000000000000000F /* DialogStoryBuilderTests.swift */; };
+		AGT000000000000000000001 /* PublishedStoryContractTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AGT000000000000000000002 /* PublishedStoryContractTests.swift */; };
+		AGT00000000000000000000E /* PublishedStoryPlaybackTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AGT00000000000000000000F /* PublishedStoryPlaybackTests.swift */; };
 		AGT000000000000000000010 /* UserProfileOnboardingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AGT000000000000000000011 /* UserProfileOnboardingTests.swift */; };
 		AGT000000000000000000012 /* LanguageParsingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AGT000000000000000000013 /* LanguageParsingTests.swift */; };
+		AGT000000000000000000020 /* PublishedStoryLibraryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AGT000000000000000000021 /* PublishedStoryLibraryTests.swift */; };
 		E282E34D2CC353C4D5708AEC /* WordOfTheDayUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 876ADBF378956E3CE7C8E23D /* WordOfTheDayUITests.swift */; };
 		E3DEEA4400C39230724566F2 /* OnboardingUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69CCFD21820D53E1DCBAE894 /* OnboardingUITests.swift */; };
 /* End PBXBuildFile section */
@@ -51,11 +52,12 @@
 		69CCFD21820D53E1DCBAE894 /* OnboardingUITests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OnboardingUITests.swift; sourceTree = "<group>"; };
 		876ADBF378956E3CE7C8E23D /* WordOfTheDayUITests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WordOfTheDayUITests.swift; sourceTree = "<group>"; };
 		9C6C022EE62F2844374F2883 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
-		AGT000000000000000000002 /* StoryReadingSpineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoryReadingSpineTests.swift; sourceTree = "<group>"; };
+		AGT000000000000000000002 /* PublishedStoryContractTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PublishedStoryContractTests.swift; sourceTree = "<group>"; };
 		AGT000000000000000000003 /* LearnCITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LearnCITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		AGT00000000000000000000F /* DialogStoryBuilderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DialogStoryBuilderTests.swift; sourceTree = "<group>"; };
+		AGT00000000000000000000F /* PublishedStoryPlaybackTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PublishedStoryPlaybackTests.swift; sourceTree = "<group>"; };
 		AGT000000000000000000011 /* UserProfileOnboardingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserProfileOnboardingTests.swift; sourceTree = "<group>"; };
 		AGT000000000000000000013 /* LanguageParsingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageParsingTests.swift; sourceTree = "<group>"; };
+		AGT000000000000000000021 /* PublishedStoryLibraryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PublishedStoryLibraryTests.swift; sourceTree = "<group>"; };
 		BDBC1EC24D096F4737B6AB98 /* UITestSupport.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = UITestSupport.swift; sourceTree = "<group>"; };
 		CFG000000000000000000001 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Base.xcconfig; path = Config/Base.xcconfig; sourceTree = "<group>"; };
 		F5D15F08E3B172EF132D6925 /* LearnCIUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LearnCIUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -218,9 +220,10 @@
 		AGT000000000000000000004 /* LearnCITests */ = {
 			isa = PBXGroup;
 			children = (
-				AGT00000000000000000000F /* DialogStoryBuilderTests.swift */,
+				AGT00000000000000000000F /* PublishedStoryPlaybackTests.swift */,
 				AGT000000000000000000013 /* LanguageParsingTests.swift */,
-				AGT000000000000000000002 /* StoryReadingSpineTests.swift */,
+				AGT000000000000000000021 /* PublishedStoryLibraryTests.swift */,
+				AGT000000000000000000002 /* PublishedStoryContractTests.swift */,
 				AGT000000000000000000011 /* UserProfileOnboardingTests.swift */,
 			);
 			path = LearnCITests;
@@ -391,9 +394,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				AGT00000000000000000000E /* DialogStoryBuilderTests.swift in Sources */,
+				AGT00000000000000000000E /* PublishedStoryPlaybackTests.swift in Sources */,
 				AGT000000000000000000012 /* LanguageParsingTests.swift in Sources */,
-				AGT000000000000000000001 /* StoryReadingSpineTests.swift in Sources */,
+				AGT000000000000000000020 /* PublishedStoryLibraryTests.swift in Sources */,
+				AGT000000000000000000001 /* PublishedStoryContractTests.swift in Sources */,
 				AGT000000000000000000010 /* UserProfileOnboardingTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

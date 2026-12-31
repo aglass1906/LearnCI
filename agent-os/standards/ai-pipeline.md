@@ -4,7 +4,7 @@
 
 ---
 
-## 1. Story Generation Pipeline (`StoryManager` & Python scripts)
+## 1. Story Generation Pipeline (Python scripts)
 
 Story generation follows an explicit multi-stage processing pipeline:
 

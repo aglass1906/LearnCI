@@ -41,17 +41,14 @@ class AuthManager {
     }
     
     // MARK: - Supabase Client
-    private let supabaseUrl = URL(string: "https://vuygqrbludhuywupcbma.supabase.co")!
-    private let supabaseKey = "sb_publishable_xoxgBdG_hlMfn3SxbTJesA_gKfFkq70"
-    
     let supabase: SupabaseClient
     var isPasswordResetRequired = false
     private let emailAuthRedirectURL = URL(string: "learnci://auth/callback")!
 
     init() {
         self.supabase = SupabaseClient(
-            supabaseURL: supabaseUrl,
-            supabaseKey: supabaseKey,
+            supabaseURL: URL(string: AppConfig.supabaseProjectURL)!,
+            supabaseKey: AppConfig.supabasePublicKey,
             options: SupabaseClientOptions(
                 auth: SupabaseClientOptions.AuthOptions(emitLocalSessionAsInitialSession: true)
             )

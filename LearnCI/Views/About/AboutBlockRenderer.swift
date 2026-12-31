@@ -280,7 +280,7 @@ struct AboutBlockRenderer: View {
     @ViewBuilder
     private func destination(for button: ButtonDefinition) -> some View {
         if button.action.route == "/stories" {
-            InputDiscoveryView()
+            PublishedStoryLibraryView()
         } else {
             // Default destination for unrecognized routes
             VStack(spacing: 16) {

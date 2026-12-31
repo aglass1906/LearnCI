@@ -8,21 +8,16 @@ struct LearnHubView: View {
 
     @Environment(AuthManager.self) private var authManager
 
-    @Query(sort: \StoryStudyState.updatedAt, order: .reverse) private var allStudyStates: [StoryStudyState]
     @Query(sort: \MediaStudyState.updatedAt, order: .reverse) private var allMediaStudyStates: [MediaStudyState]
-
-    private var studyStates: [StoryStudyState] {
-        allStudyStates.filter { $0.isActive && $0.userID == authManager.currentUser }
-    }
 
     private var mediaStudyStates: [MediaStudyState] {
         allMediaStudyStates.filter { $0.isActive && $0.userID == authManager.currentUser }
     }
 
     private var studyingSubtitle: String {
-        let count = studyStates.count + mediaStudyStates.count
+        let count = mediaStudyStates.count
         return count == 0
-            ? "Stories, videos, and podcasts you're studying"
+            ? "Videos and podcasts you're studying"
             : "\(count) in progress — resume where you left off"
     }
 
@@ -34,7 +29,7 @@ struct LearnHubView: View {
                         NavigationLink(destination: ContinueListeningView()) {
                             HubPanelHero(
                                 title: "Continue Listening",
-                                subtitle: "Resume stories, podcasts, and videos where you left off",
+                                subtitle: "Resume podcasts and videos where you left off",
                                 icon: "play.circle.fill",
                                 gradient: Gradient(colors: [.indigo, .purple])
                             )
@@ -93,49 +88,21 @@ struct LearnHubView: View {
 }
 
 /// Dedicated screen listing every input item currently in Study Mode —
-/// stories, YouTube videos, and podcast episodes — merged and sorted by
+/// YouTube videos and podcast episodes — merged and sorted by
 /// most recently studied.
 struct StudyingView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(AuthManager.self) private var authManager
-    @Environment(StoryPathProgressStore.self) private var pathProgressStore
     @Environment(MediaStudyStore.self) private var mediaStudyStore
 
-    @Query private var stories: [Story]
     @Query private var episodes: [PodcastEpisode]
     @Query private var allProfiles: [UserProfile]
-    @Query(sort: \StoryStudyState.updatedAt, order: .reverse) private var allStudyStates: [StoryStudyState]
     @Query(sort: \MediaStudyState.updatedAt, order: .reverse) private var allMediaStudyStates: [MediaStudyState]
 
     @State private var selectedVideo: YouTubeVideo?
 
-    private enum StudyingItem: Identifiable {
-        case story(StoryStudyState)
-        case media(MediaStudyState)
-
-        var id: UUID {
-            switch self {
-            case .story(let state): return state.id
-            case .media(let state): return state.id
-            }
-        }
-
-        var updatedAt: Date {
-            switch self {
-            case .story(let state): return state.updatedAt
-            case .media(let state): return state.updatedAt
-            }
-        }
-    }
-
-    private var items: [StudyingItem] {
-        let storyItems = allStudyStates
-            .filter { $0.isActive && $0.userID == authManager.currentUser }
-            .map(StudyingItem.story)
-        let mediaItems = allMediaStudyStates
-            .filter { $0.isActive && $0.userID == authManager.currentUser }
-            .map(StudyingItem.media)
-        return (storyItems + mediaItems).sorted { $0.updatedAt > $1.updatedAt }
+    private var items: [MediaStudyState] {
+        allMediaStudyStates.filter { $0.isActive && $0.userID == authManager.currentUser }
     }
 
     var body: some View {
@@ -144,12 +111,12 @@ struct StudyingView: View {
                 ContentUnavailableView {
                     Label("Nothing in Study Mode", systemImage: "book.pages")
                 } description: {
-                    Text("Open a story, video, or podcast and tap \u{201C}Study This\u{201D} to begin a guided study session.")
+                    Text("Open a video or podcast and tap \u{201C}Study This\u{201D} to begin a guided study session.")
                 }
             } else {
                 List {
                     ForEach(items) { item in
-                        rowView(for: item)
+                        mediaRowView(for: item)
                             .listRowSeparator(.hidden)
                             .listRowInsets(EdgeInsets(top: 5, leading: 16, bottom: 5, trailing: 16))
                             .listRowBackground(Color.clear)
@@ -186,30 +153,6 @@ struct StudyingView: View {
     }
 
     @ViewBuilder
-    private func rowView(for item: StudyingItem) -> some View {
-        switch item {
-        case .story(let state):
-            storyRowView(for: state)
-        case .media(let state):
-            mediaRowView(for: state)
-        }
-    }
-
-    @ViewBuilder
-    private func storyRowView(for state: StoryStudyState) -> some View {
-        if let story = story(withID: state.storyID) {
-            NavigationLink {
-                StoryPathContainerView(story: story)
-            } label: {
-                StudyingRow(state: state, story: story)
-            }
-            .buttonStyle(.plain)
-        } else {
-            StudyingRow(state: state, story: nil).opacity(0.6)
-        }
-    }
-
-    @ViewBuilder
     private func mediaRowView(for state: MediaStudyState) -> some View {
         switch state.resourceType {
         case .youtube:
@@ -235,18 +178,8 @@ struct StudyingView: View {
         }
     }
 
-    private func remove(_ item: StudyingItem) {
-        switch item {
-        case .story(let state):
-            pathProgressStore.unstudy(state, in: modelContext)
-        case .media(let state):
-            mediaStudyStore.unstudy(state, in: modelContext)
-        }
-    }
-
-    private func story(withID storyID: String) -> Story? {
-        guard let uuid = UUID(uuidString: storyID) else { return nil }
-        return stories.first(where: { $0.id == uuid })
+    private func remove(_ state: MediaStudyState) {
+        mediaStudyStore.unstudy(state, in: modelContext)
     }
 
     private func episode(withID resourceId: String) -> PodcastEpisode? {
@@ -281,48 +214,6 @@ struct StudyingView: View {
         )
         modelContext.insert(activity)
         try? modelContext.save()
-    }
-}
-
-private struct StudyingRow: View {
-    let state: StoryStudyState
-    var story: Story?
-
-    private var lastTouchedText: String {
-        let formatter = RelativeDateTimeFormatter()
-        formatter.unitsStyle = .short
-        return formatter.localizedString(for: state.updatedAt, relativeTo: Date())
-    }
-
-    var body: some View {
-        HStack(alignment: .top, spacing: 14) {
-            StoryCoverThumbnail(story: story)
-                .overlay(alignment: .bottomTrailing) {
-                    StudyMediaTypeBadge(systemImage: "book.closed.fill")
-                }
-
-            VStack(alignment: .leading, spacing: 6) {
-                Text(state.storyTitle)
-                    .font(.headline)
-                    .fixedSize(horizontal: false, vertical: true)
-                Text("Scene \(state.currentOrdinal + 1) of \(max(1, state.totalChunks))")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                ProgressView(value: state.progressFraction)
-                    .tint(.accentColor)
-                Text("Last studied \(lastTouchedText)")
-                    .font(.caption2)
-                    .foregroundStyle(.tertiary)
-            }
-            .layoutPriority(1)
-            Spacer()
-            Image(systemName: "arrow.right.circle.fill")
-                .font(.title2)
-                .foregroundStyle(Color.accentColor)
-                .padding(.top, 2)
-        }
-        .padding(12)
-        .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 14))
     }
 }
 
@@ -432,69 +323,6 @@ private struct MediaStudyingRow: View {
     }
 }
 
-/// 52×68 story cover for Studying rows: local cover file first, then the
-/// remote Supabase cover via CachedAsyncImage, falling back to the accent
-/// gradient. Read-only — no download-and-cache side effects.
-private struct StoryCoverThumbnail: View {
-    var story: Story?
-    @State private var localImage: UIImage?
-
-    var body: some View {
-        Group {
-            if let image = localImage {
-                Image(uiImage: image)
-                    .resizable()
-                    .scaledToFill()
-                    .frame(width: 52, height: 68)
-                    .clipShape(RoundedRectangle(cornerRadius: 10))
-            } else if let remoteURL {
-                CachedAsyncImage(url: remoteURL) { image in
-                    image.resizable().scaledToFill()
-                } placeholder: {
-                    fallbackArtwork
-                }
-                .frame(width: 52, height: 68)
-                .clipShape(RoundedRectangle(cornerRadius: 10))
-            } else {
-                fallbackArtwork
-            }
-        }
-        .task(id: story?.id) {
-            loadLocalImage()
-        }
-    }
-
-    private var remoteURL: URL? {
-        if let path = story?.remoteCoverPath, !path.isEmpty {
-            return AppConfig.chapterCoverURL(path)
-        }
-        // coverArt occasionally holds a full URL rather than a local filename.
-        if let coverArt = story?.coverArt, coverArt.hasPrefix("http") {
-            return URL(string: coverArt)
-        }
-        return nil
-    }
-
-    private func loadLocalImage() {
-        guard let coverFilename = story?.coverArt, !coverFilename.isEmpty,
-              !coverFilename.hasPrefix("http") else { return }
-        let documentsDirectory = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
-        let localURL = documentsDirectory.appendingPathComponent(coverFilename)
-        localImage = UIImage(contentsOfFile: localURL.path)
-    }
-
-    private var fallbackArtwork: some View {
-        RoundedRectangle(cornerRadius: 10)
-            .fill(LinearGradient(colors: [.accentColor.opacity(0.75), .accentColor], startPoint: .topLeading, endPoint: .bottomTrailing))
-            .frame(width: 52, height: 68)
-            .overlay(
-                Image(systemName: "book.pages.fill")
-                    .foregroundStyle(.white)
-                    .font(.title2)
-            )
-    }
-}
-
 /// Tiny corner badge identifying the media type of a Studying row.
 private struct StudyMediaTypeBadge: View {
     let systemImage: String
@@ -514,9 +342,6 @@ private struct StudyMediaTypeBadge: View {
     LearnHubView()
         .modelContainer(
             for: [
-                Story.self,
-                StoryPathProgress.self,
-                StoryStudyState.self,
                 MediaStudyState.self,
                 PodcastShow.self,
                 PodcastEpisode.self,
@@ -525,6 +350,5 @@ private struct StudyMediaTypeBadge: View {
             inMemory: true
         )
         .environment(AuthManager())
-        .environment(StoryPathProgressStore())
         .environment(MediaStudyStore())
 }

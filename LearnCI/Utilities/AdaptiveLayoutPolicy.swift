@@ -17,10 +17,6 @@ enum AdaptiveLayoutPolicy {
         horizontalSizeClass == .regular
     }
 
-    static func usesStoryReaderSidePane(horizontalSizeClass: UserInterfaceSizeClass?) -> Bool {
-        horizontalSizeClass == .regular
-    }
-
     static func usesPodcastPlayerSplit(horizontalSizeClass: UserInterfaceSizeClass?) -> Bool {
         horizontalSizeClass == .regular
     }

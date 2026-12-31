@@ -10,12 +10,9 @@ struct DashboardView: View {
     @Query(sort: \UserActivity.date, order: .reverse) private var allActivities: [UserActivity]
     @Query private var allProfiles: [UserProfile]
     @Query(sort: \CoachingCheckIn.date, order: .reverse) private var coachingHistory: [CoachingCheckIn]
-    @Query private var allStories: [Story]
     @Query private var allPodcastEpisodes: [PodcastEpisode]
     @Query(sort: \MediaPlaybackState.updatedAt, order: .reverse) private var mediaPlaybackStates: [MediaPlaybackState]
 
-    @Environment(NextSessionPlanManager.self) private var planManager
-    @Environment(StoryPathProgressStore.self) private var pathProgressStore
     @Environment(MediaStudyStore.self) private var mediaStudyStore
     
     var activities: [UserActivity] {
@@ -41,13 +38,11 @@ struct DashboardView: View {
     }
 
     private enum ContinueLearningItem: Identifiable {
-        case storyAudio(Story, StoryReaderProgress)
         case podcast(PodcastEpisode, Date)
         case youtube(MediaPlaybackState)
 
         var id: String {
             switch self {
-            case .storyAudio(let story, _): return "story:\(story.id)"
             case .podcast(let episode, _): return "podcast:\(episode.id)"
             case .youtube(let state): return "youtube:\(state.resourceId)"
             }
@@ -55,7 +50,6 @@ struct DashboardView: View {
 
         var updatedAt: Date {
             switch self {
-            case .storyAudio(_, let progress): return progress.updatedAt
             case .podcast(_, let date): return date
             case .youtube(let state): return state.updatedAt
             }
@@ -158,7 +152,7 @@ struct DashboardView: View {
         VStack(spacing: 20) {
             greetingSection
 
-            todaysPlanSection
+            studyingSection
 
             continueInputSection
 
@@ -182,13 +176,6 @@ struct DashboardView: View {
 
     private var continueInputItems: [ContinueLearningItem] {
         var candidates: [ContinueLearningItem] = []
-
-        for story in allStories where story.userID.isEmpty || story.userID == authManager.currentUser {
-            if let progress = StoryReaderProgressStore.progress(for: story.id, readerKind: .audioPlayback),
-               SharedListeningEligibility.canResumeStory(progress) {
-                candidates.append(.storyAudio(story, progress))
-            }
-        }
 
         for episode in allPodcastEpisodes {
             guard episode.show?.userID == nil || episode.show?.userID == authManager.currentUser,
@@ -241,20 +228,6 @@ struct DashboardView: View {
     @ViewBuilder
     private func continueLearningLink(for item: ContinueLearningItem) -> some View {
         switch item {
-        case .storyAudio(let story, let progress):
-            NavigationLink {
-                StoryAudioPlaybackView(story: story)
-            } label: {
-                continueLearningRow(
-                    title: story.title,
-                    subtitle: StoryReaderProgressStore.resumeLabel(for: progress, readerKind: .audioPlayback),
-                    icon: "book.fill",
-                    color: .purple,
-                    progress: storyProgressFraction(progress)
-                )
-            }
-            .buttonStyle(.plain)
-
         case .podcast(let episode, _):
             NavigationLink {
                 PodcastPlayerView(episode: episode)
@@ -324,11 +297,6 @@ struct DashboardView: View {
         )
     }
 
-    private func storyProgressFraction(_ progress: StoryReaderProgress) -> Double? {
-        guard let total = progress.total, total > 0 else { return nil }
-        return Double(progress.index + 1) / Double(total)
-    }
-
     private func makeVideo(from state: MediaPlaybackState) -> YouTubeVideo {
         YouTubeVideo(
             id: state.resourceId,
@@ -347,91 +315,21 @@ struct DashboardView: View {
     }
 
     @ViewBuilder
-    private var todaysPlanSection: some View {
-        let plan = planManager.todaysPlan(for: authManager.currentUser, in: modelContext)
-        let studyStates = pathProgressStore.activeStudyStates(
-            for: authManager.currentUser,
-            in: modelContext,
-            limit: 50
-        )
+    private var studyingSection: some View {
         let mediaStates = mediaStudyStore.activeStudyStates(
             for: authManager.currentUser,
             in: modelContext,
             limit: 50
         )
-        if plan != nil || !studyStates.isEmpty || !mediaStates.isEmpty {
-            VStack(alignment: .leading, spacing: 10) {
-                if let plan {
-                    todaysPlanCard(plan: plan)
-                }
-                if !studyStates.isEmpty || !mediaStates.isEmpty {
-                    studyModeSummaryCard(studyStates: studyStates, mediaStates: mediaStates)
-                }
-            }
+        if !mediaStates.isEmpty {
+            studyModeSummaryCard(mediaStates: mediaStates)
         }
     }
 
-    @ViewBuilder
-    private func todaysPlanCard(plan: NextSessionPlan) -> some View {
-        let story = allStories.first { $0.id.uuidString == plan.sourceID }
-        Group {
-            if let story {
-                NavigationLink {
-                    StoryPathContainerView(story: story)
-                } label: {
-                    todaysPlanCardBody(plan: plan)
-                }
-                .buttonStyle(.plain)
-            } else {
-                todaysPlanCardBody(plan: plan)
-            }
-        }
-    }
-
-    @ViewBuilder
-    private func todaysPlanCardBody(plan: NextSessionPlan) -> some View {
-        HStack(alignment: .center, spacing: 14) {
-            ZStack {
-                RoundedRectangle(cornerRadius: 12)
-                    .fill(LinearGradient(colors: [.pink, .orange], startPoint: .topLeading, endPoint: .bottomTrailing))
-                    .frame(width: 48, height: 48)
-                Image(systemName: "sunrise.fill")
-                    .foregroundStyle(.white)
-                    .font(.title3)
-            }
-            VStack(alignment: .leading, spacing: 3) {
-                Text("Today's Plan")
-                    .font(.caption.weight(.bold))
-                    .foregroundStyle(.secondary)
-                Text(plan.sourceTitle)
-                    .font(.headline)
-                    .lineLimit(1)
-                Text(planDetailLine(plan: plan))
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-            Spacer()
-            Image(systemName: "arrow.right.circle.fill")
-                .font(.title2)
-                .foregroundStyle(Color.accentColor)
-        }
-        .padding(14)
-        .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 14))
-    }
-
-    private func planDetailLine(plan: NextSessionPlan) -> String {
-        var parts: [String] = []
-        if let chap = plan.chapterNumber { parts.append("Ch. \(chap)") }
-        parts.append("\(plan.targetMinutes) min")
-        if plan.wordReviewCount > 0 { parts.append("\(plan.wordReviewCount) words") }
-        return parts.joined(separator: " · ")
-    }
-
-    private func studyModeSummaryCard(studyStates: [StoryStudyState], mediaStates: [MediaStudyState]) -> some View {
-        let storyCount = studyStates.count
+    private func studyModeSummaryCard(mediaStates: [MediaStudyState]) -> some View {
         let videoCount = mediaStates.filter { $0.resourceType == .youtube }.count
         let podcastCount = mediaStates.filter { $0.resourceType == .podcast }.count
-        let totalCount = storyCount + videoCount + podcastCount
+        let totalCount = videoCount + podcastCount
         return LayoutCardView(
             title: "Studying",
             subTitle: "\(totalCount) \(totalCount == 1 ? "item" : "items") in Study Mode",
@@ -441,12 +339,6 @@ struct DashboardView: View {
             appliesHorizontalPadding: false
         ) {
             HStack(spacing: 8) {
-                if storyCount > 0 {
-                    studyModeTypeChip(
-                        title: "\(storyCount) \(storyCount == 1 ? "story" : "stories")",
-                        systemImage: "book.closed.fill"
-                    )
-                }
                 if videoCount > 0 {
                     studyModeTypeChip(
                         title: "\(videoCount) \(videoCount == 1 ? "video" : "videos")",
@@ -861,14 +753,14 @@ extension DashboardView {
     
     private var storiesSection: some View {
         LayoutCardView(
-            title: " Story Learning",
-            subTitle: "Generate, Read, & Listen",
+            title: "Stories",
+            subTitle: "Read & Listen",
             accentColor: .purple,
             icon: "book.closed.fill",
-            destination: StoryListView(),
+            destination: PublishedStoryLibraryView(),
             appliesHorizontalPadding: false
         ) {
-             Text("Create custom stories with AI-generated audio.")
+             Text("Browse stories with recorded audio and translations.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }

@@ -1,5 +1,6 @@
 import SwiftUI
 import AVKit
+import SwiftData
 
 struct LearningCardFrontView: View {
     let card: LearningCard

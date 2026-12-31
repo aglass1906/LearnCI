@@ -6,8 +6,4 @@ enum SharedListeningEligibility {
         guard duration > 0 else { return true }
         return position < duration - 30 && position / duration <= 0.95
     }
-
-    static func canResumeStory(_ progress: StoryReaderProgress?) -> Bool {
-        progress?.isResumable == true
-    }
 }

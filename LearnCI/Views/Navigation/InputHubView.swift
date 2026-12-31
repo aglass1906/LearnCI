@@ -39,10 +39,10 @@ struct InputHubView: View {
                 }
                 .buttonStyle(PlainButtonStyle())
                 
-                NavigationLink(destination: StoryListView()) {
+                NavigationLink(destination: PublishedStoryLibraryView()) {
                     HubPanel(
                         title: "Stories",
-                        subtitle: "Interactive reading",
+                        subtitle: "Read and listen",
                         icon: "book.closed.fill",
                         gradient: Gradient(colors: [.blue, .cyan])
                     )

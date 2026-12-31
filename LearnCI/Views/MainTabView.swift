@@ -11,6 +11,7 @@ struct MainTabView: View {
     @Environment(AuthManager.self) private var authManager
     @Environment(DataManager.self) private var dataManager
     @Environment(AudioManager.self) private var audioManager
+    @Environment(PublishedStoryPlayer.self) private var storyPlayer
     @State private var selectedTab: AppTab = .dashboard
     @State private var showProfile = false
     @State private var dashboardResetID = UUID()
@@ -59,9 +60,15 @@ struct MainTabView: View {
                     }
                     .tag(AppTab.history)
             }
-            .tabViewBottomAccessory(isEnabled: podcastMiniPlayer.isShowing(for: audioManager)) {
-                MiniNowPlayingBar { route in
-                    miniPlayerRoute = route
+            .tabViewBottomAccessory(isEnabled: showsStoryMiniPlayer || podcastMiniPlayer.isShowing(for: audioManager)) {
+                if showsStoryMiniPlayer {
+                    PublishedStoryMiniBar { route in
+                        miniPlayerRoute = route
+                    }
+                } else {
+                    MiniNowPlayingBar { route in
+                        miniPlayerRoute = route
+                    }
                 }
             }
         }
@@ -73,14 +80,18 @@ struct MainTabView: View {
             case .podcast:
                 PodcastMiniPlayerSheet(episodeID: route.target.id)
             case .story:
-                StoryMiniPlayerSheet(storyID: route.target.id)
+                StoryMiniPlayerSheet()
             }
         }
     }
 
+    private var showsStoryMiniPlayer: Bool {
+        storyPlayer.isInBackground && storyPlayer.story != nil
+    }
+
     private func selectTab(_ tab: AppTab) {
-        // Let a podcast keep playing (mini player) when switching tabs.
-        if !podcastMiniPlayer.isShowing(for: audioManager) {
+        // Let a podcast or story keep playing (mini player) when switching tabs.
+        if !showsStoryMiniPlayer && !podcastMiniPlayer.isShowing(for: audioManager) {
             audioManager.stopAudio()
         }
         dataManager.isFullScreen = false

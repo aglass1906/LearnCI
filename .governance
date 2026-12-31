@@ -1,0 +1,21 @@
+# Written by `./govern.py update-governance`. Commit this file; do not hand-edit version.
+# Required `engine_dir` and `project_docs_dir` record installed locations.
+# `name` is seeded from the git folder name and may be edited freely.
+# Optional `dashboard_port: 8765` pins the port for `./govern.py dashboard-edit`.
+# Optional `ui_surfaces: web, app` lists the Story surfaces that mean UI work (default: app, web, ui, frontend, mobile, ios, android, desktop).
+# Optional `lifecycle_phase` (pre-release|beta|live|maintenance): set it with `./govern.py set-lifecycle-phase`.
+# Optional `story_branch_prefix` sets the default Story branch-name prefix.
+# Optional `use_feature_branches` (true|false) controls feature-branch instructions in planned-Story prompts (default: true).
+# `commit`, `updated`, `previous_version`, `installed_by` and `script_hash` are tool-written provenance.
+name: LearnCI iOS
+version: 2026-12-05.10
+source: aglass1906/agent-os-governance
+branch: master
+engine_dir: governance
+project_docs_dir: docs/governance
+lifecycle_phase: pre-release
+use_feature_branches: true
+commit: ded292e6dd57ba6709f06efd94b442e2d47b49af
+updated: 2026-12-30T16:35:02Z
+installed_by: bootstrap
+script_hash: 0fe3d5334696

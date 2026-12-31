@@ -2,8 +2,7 @@ import Foundation
 import SwiftData
 
 /// Study Mode tracking for non-story media (YouTube videos, podcast
-/// episodes). Companion to `StoryPathProgressStore`, which owns the
-/// story-shaped state — this store owns `MediaStudyState` rows only.
+/// episodes). Owns `MediaStudyState` rows only.
 @Observable
 @MainActor
 final class MediaStudyStore {
@@ -30,7 +29,7 @@ final class MediaStudyStore {
     }
 
     /// All active media study states for the user, most-recently-touched
-    /// first. Merged with story study states on the Learn tab's Studying list.
+    /// first.
     func activeStudyStates(
         for userID: String?,
         in context: ModelContext,

@@ -50,7 +50,6 @@ final class BackgroundPlaybackSession {
             if parts.count >= 2, let uuid = UUID(uuidString: String(parts[1])) {
                 switch parts[0] {
                 case "podcast": return Target(kind: .podcast, id: uuid)
-                case "story": return Target(kind: .story, id: uuid)
                 default: break
                 }
             }

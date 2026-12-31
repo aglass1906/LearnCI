@@ -2,6 +2,18 @@ import Foundation
 import AVFoundation
 import MediaPlayer
 
+/// A player that owns lock-screen controls and audio focus while it is active.
+protocol ExternalAudioController: AnyObject {
+    var isPlaying: Bool { get }
+    func play()
+    func pause()
+    func stop()
+    func skip(by seconds: Double)
+    func seek(to seconds: Double)
+    @discardableResult func next() -> Bool
+    @discardableResult func previous() -> Bool
+}
+
 @Observable
 class AudioManager: NSObject, AVAudioPlayerDelegate {
     static let shared = AudioManager()
@@ -47,6 +59,37 @@ class AudioManager: NSObject, AVAudioPlayerDelegate {
     var currentStreamURL: URL? { currentStreamRequest?.url }
     var onNextTrackCommand: (() -> Bool)?
     var onPreviousTrackCommand: (() -> Bool)?
+    @ObservationIgnored weak var externalController: ExternalAudioController?
+    @ObservationIgnored private var wasExternalPlayingBeforeInterruption = false
+    @ObservationIgnored private var queueTrackAvailability = (hasPrevious: false, hasNext: false)
+
+    /// Gives `controller` audio focus, stopping any podcast or other audio.
+    func claimExternalControl(_ controller: ExternalAudioController) {
+        if externalController !== controller {
+            stopAudio()
+            BackgroundPlaybackSession.shared.clear()
+            externalController = controller
+        }
+        activatePlaybackSession()
+    }
+
+    func releaseExternalControl(_ controller: ExternalAudioController) {
+        guard externalController === controller else { return }
+        externalController = nil
+        wasExternalPlayingBeforeInterruption = false
+        clearNowPlayingInfo()
+        applyTrackCommandAvailability(hasPrevious: queueTrackAvailability.hasPrevious, hasNext: queueTrackAvailability.hasNext)
+    }
+
+    func setExternalTrackCommandAvailability(hasPrevious: Bool, hasNext: Bool) {
+        applyTrackCommandAvailability(hasPrevious: hasPrevious, hasNext: hasNext)
+    }
+
+    private func stopExternalController() {
+        guard let controller = externalController else { return }
+        controller.stop()
+        releaseExternalControl(controller)
+    }
     
     // Caching resolved URLs to avoid repeated recursive searches
     private var audioURLCache: [String: URL] = [:]
@@ -124,7 +167,9 @@ class AudioManager: NSObject, AVAudioPlayerDelegate {
               let reason = AVAudioSession.RouteChangeReason(rawValue: rawReason),
               reason == .oldDeviceUnavailable else { return }
 
-        if isStreaming {
+        if let externalController {
+            externalController.pause()
+        } else if isStreaming {
             pauseStream()
         } else if player?.isPlaying == true {
             player?.pause()
@@ -147,6 +192,8 @@ class AudioManager: NSObject, AVAudioPlayerDelegate {
         case .began:
             // Phone call, Siri, alarm, etc. — pause but keep the player alive
             wasStreamingBeforeInterruption = isStreaming
+            wasExternalPlayingBeforeInterruption = externalController?.isPlaying == true
+            if wasExternalPlayingBeforeInterruption { externalController?.pause() }
             wasPlayingBeforeInterruption = player?.isPlaying == true
 
             if isStreaming {
@@ -163,6 +210,7 @@ class AudioManager: NSObject, AVAudioPlayerDelegate {
             let options = AVAudioSession.InterruptionOptions(rawValue: optionsValue)
 
             guard options.contains(.shouldResume) else {
+                wasExternalPlayingBeforeInterruption = false
                 wasPlayingBeforeInterruption = false
                 wasStreamingBeforeInterruption = false
                 return
@@ -170,7 +218,9 @@ class AudioManager: NSObject, AVAudioPlayerDelegate {
 
             try? AVAudioSession.sharedInstance().setActive(true)
 
-            if wasStreamingBeforeInterruption, streamPlayer != nil {
+            if wasExternalPlayingBeforeInterruption, let externalController {
+                externalController.play()
+            } else if wasStreamingBeforeInterruption, streamPlayer != nil {
                 streamPlayer?.play()
                 if streamPlaybackRate != 1.0 { streamPlayer?.rate = streamPlaybackRate }
                 isStreaming = true
@@ -183,6 +233,7 @@ class AudioManager: NSObject, AVAudioPlayerDelegate {
 
             wasPlayingBeforeInterruption = false
             wasStreamingBeforeInterruption = false
+            wasExternalPlayingBeforeInterruption = false
 
         @unknown default:
             break
@@ -200,6 +251,10 @@ class AudioManager: NSObject, AVAudioPlayerDelegate {
         commandCenter.playCommand.isEnabled = true
         commandCenter.playCommand.addTarget { [weak self] _ in
             guard let self = self else { return .commandFailed }
+            if let controller = self.externalController {
+                controller.play()
+                return .success
+            }
             if let sp = self.streamPlayer {
                 sp.play()
                 self.isStreaming = true
@@ -220,6 +275,10 @@ class AudioManager: NSObject, AVAudioPlayerDelegate {
         commandCenter.pauseCommand.isEnabled = true
         commandCenter.pauseCommand.addTarget { [weak self] _ in
             guard let self = self else { return .commandFailed }
+            if let controller = self.externalController {
+                controller.pause()
+                return .success
+            }
             if let sp = self.streamPlayer {
                 sp.pause()
                 self.isStreaming = false
@@ -241,6 +300,10 @@ class AudioManager: NSObject, AVAudioPlayerDelegate {
         commandCenter.skipForwardCommand.preferredIntervals = [10]
         commandCenter.skipForwardCommand.addTarget { [weak self] _ in
             guard let self = self else { return .commandFailed }
+            if let controller = self.externalController {
+                controller.skip(by: 10)
+                return .success
+            }
             if self.streamPlayer != nil {
                 let newTime = min(self.streamDuration, self.streamCurrentTime + 10)
                 self.seekStream(to: newTime)
@@ -259,6 +322,10 @@ class AudioManager: NSObject, AVAudioPlayerDelegate {
         commandCenter.skipBackwardCommand.preferredIntervals = [10]
         commandCenter.skipBackwardCommand.addTarget { [weak self] _ in
             guard let self = self else { return .commandFailed }
+            if let controller = self.externalController {
+                controller.skip(by: -10)
+                return .success
+            }
             if self.streamPlayer != nil {
                 let newTime = max(0, self.streamCurrentTime - 10)
                 self.seekStream(to: newTime)
@@ -276,6 +343,10 @@ class AudioManager: NSObject, AVAudioPlayerDelegate {
         commandCenter.changePlaybackPositionCommand.isEnabled = true
         commandCenter.changePlaybackPositionCommand.addTarget { [weak self] event in
             guard let self = self, let event = event as? MPChangePlaybackPositionCommandEvent else { return .commandFailed }
+            if let controller = self.externalController {
+                controller.seek(to: event.positionTime)
+                return .success
+            }
             if self.streamPlayer != nil {
                 self.seekStream(to: event.positionTime)
                 self.updateStreamNowPlayingInfo()
@@ -288,15 +359,23 @@ class AudioManager: NSObject, AVAudioPlayerDelegate {
         }
 
         commandCenter.nextTrackCommand.addTarget { [weak self] _ in
-            self?.onNextTrackCommand?() == true ? .success : .noSuchContent
+            if let controller = self?.externalController { return controller.next() ? .success : .noSuchContent }
+            return self?.onNextTrackCommand?() == true ? .success : .noSuchContent
         }
         commandCenter.previousTrackCommand.addTarget { [weak self] _ in
-            self?.onPreviousTrackCommand?() == true ? .success : .noSuchContent
+            if let controller = self?.externalController { return controller.previous() ? .success : .noSuchContent }
+            return self?.onPreviousTrackCommand?() == true ? .success : .noSuchContent
         }
         setTrackCommandAvailability(hasPrevious: false, hasNext: false)
     }
 
     func setTrackCommandAvailability(hasPrevious: Bool, hasNext: Bool) {
+        queueTrackAvailability = (hasPrevious, hasNext)
+        guard externalController == nil else { return }
+        applyTrackCommandAvailability(hasPrevious: hasPrevious, hasNext: hasNext)
+    }
+
+    private func applyTrackCommandAvailability(hasPrevious: Bool, hasNext: Bool) {
         let commandCenter = MPRemoteCommandCenter.shared()
         commandCenter.previousTrackCommand.isEnabled = hasPrevious
         commandCenter.nextTrackCommand.isEnabled = hasNext
@@ -525,6 +604,7 @@ class AudioManager: NSObject, AVAudioPlayerDelegate {
     }
 
     func play(url: URL) throws {
+        stopExternalController()
         configureAudioSession()
         player = try AVAudioPlayer(contentsOf: url)
         player?.delegate = self
@@ -556,6 +636,7 @@ class AudioManager: NSObject, AVAudioPlayerDelegate {
     }
     
     func speak(text: String, language: Language, gender: String?, rate: Float) {
+        stopExternalController()
         let utterance = AVSpeechUtterance(string: text)
         
         let voiceCode: String
@@ -628,6 +709,7 @@ class AudioManager: NSObject, AVAudioPlayerDelegate {
     // MARK: - Streaming Playback (AVPlayer)
 
     func streamAudio(url: URL, startAt: Double = 0) {
+        stopExternalController()
         activatePlaybackSession()
         currentStreamRequest = (url, startAt)
         streamFinished = false
@@ -991,6 +1073,7 @@ class AudioManager: NSObject, AVAudioPlayerDelegate {
     }
 
     func stopAudio() {
+        stopExternalController()
         sequenceWorkItem?.cancel()
         sequenceWorkItem = nil
         player?.stop()

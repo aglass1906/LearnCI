@@ -16,24 +16,26 @@
 
 - **NEVER** pass SwiftData models directly to Supabase client calls.
 - **Always use explicit DTOs** for network payloads:
-  - `StoryDTO`: Used for pulling story records from Supabase into local SwiftData models.
-  - `PushStoryDTO`: Used for pushing local story edits up to Supabase.
+  - `PublishedStorySummaryDTO`: Library columns pulled from `stories` into the `PublishedStorySummary` SwiftData model.
+  - `PublishedStoryRevisionDTO`: The `updated_at` of one row, used to decide whether a cached package is current.
+  - `PublishedStoryPackageDTO`: One row's `published_package_json`, fetched only when a story is opened.
 
 > [!IMPORTANT]
-> `PushStoryDTO` MUST intentionally omit `remote_video_path` to ensure the server remains the sole authority for video paths generated via server/python background tasks.
+> The iOS app only reads published stories. It never pushes story rows, reads legacy story columns, or queries `story_pipeline`. See [Published Stories architecture](../../docs/governance/architecture/01-PUBLISHED-STORIES.md).
 
 ---
 
 ## 3. Supabase Storage Path Conventions
 
-All media uploaded or fetched from Supabase Storage must adhere strictly to these URI formats:
+Published story media lives in one public bucket, `audio-stories` by default (`AppConfig.storyMediaBucket`). LearnCI Studio writes it:
 
 ```text
-audio-stories/{userID}/{storyID}/audio.m4a           # Full story audio
-audio-stories/{userID}/{storyID}/chapter_{n}.m4a      # Chapter-specific audio
-story-covers/{userID}/{storyID}/cover.jpg            # Cover art image
-story-videos/{userID}/{storyID}/video.mp4            # Cinematic video
+audio-stories/{userID}/{storyID}/audio/{sha256}.mp3    # Package path for audio
+audio-stories/{userID}/{storyID}/images/{sha256}.jpg   # Package path for images
+{userID}/{storyID}/images/{sha256}.jpg                 # stories.remote_cover_path (no bucket prefix)
 ```
+
+Resolve every path through `PublishedStoryMediaResolver`.
 
 ---
 
@@ -43,3 +45,4 @@ story-videos/{userID}/{storyID}/video.mp4            # Cinematic video
 - **API URL**: `https://vuygqrbludhuywupcbma.supabase.co`
 - **Database Migrations**: Located in `supabase/migrations/`
 - Direct SQL execution and schema migrations during automated agent tasks must use Supabase MCP tools (`mcp__supabase__execute_sql` / `mcp__supabase__apply_migration`).
+- **Debug override**: Debug builds accept `-supabaseURL <url> -supabaseKey <key>` and optional `-supabaseMediaBucket <bucket>` launch arguments. Release builds always use production.

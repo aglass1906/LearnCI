@@ -45,7 +45,7 @@ Schema([
     DailyFeedback.self,
     CoachingCheckIn.self,
     Favorite.self,
-    Story.self,
+    PublishedStorySummary.self,
     PodcastShow.self,
     PodcastEpisode.self
 ])

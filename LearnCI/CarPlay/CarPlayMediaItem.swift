@@ -2,7 +2,6 @@ import Foundation
 
 struct CarPlayMediaItem: Identifiable, Hashable, Codable, Sendable {
     enum Kind: String, Codable, Sendable {
-        case story
         case podcast
     }
 

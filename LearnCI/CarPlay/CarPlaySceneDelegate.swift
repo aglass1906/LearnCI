@@ -22,7 +22,6 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
 
         let tabs = CPTabBarTemplate(templates: [
             makeTemplate(title: "Listen Now", systemImage: "play.circle.fill", items: catalog.listenNow()),
-            makeTemplate(title: "Stories", systemImage: "book.fill", items: catalog.stories()),
             makeTemplate(title: "Podcasts", systemImage: "mic.fill", items: catalog.podcasts())
         ])
         interfaceController.setRootTemplate(tabs, animated: false, completion: nil)

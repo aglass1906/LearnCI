@@ -9,7 +9,7 @@ struct WordTiming: Codable, Equatable {
 }
 
 extension WordTiming {
-    /// Counts spoken words using the same word-boundary rules as `TimedTextView`.
+    /// Counts spoken words using letter-run word boundaries.
     static func spokenWordCount(in text: String) -> Int {
         let nsText = text as NSString
         let regex = try? NSRegularExpression(pattern: "\\p{L}+", options: [])

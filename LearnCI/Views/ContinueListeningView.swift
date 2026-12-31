@@ -3,19 +3,16 @@ import SwiftUI
 
 struct ContinueListeningView: View {
     @Environment(AuthManager.self) private var authManager
-    @Query private var stories: [Story]
     @Query private var episodes: [PodcastEpisode]
     @Query(sort: \MediaPlaybackState.updatedAt, order: .reverse) private var mediaPlaybackStates: [MediaPlaybackState]
     @State private var selectedVideo: YouTubeVideo?
 
     private enum Item: Identifiable {
-        case story(Story, StoryReaderProgress)
         case podcast(PodcastEpisode)
         case youtube(MediaPlaybackState)
 
         var id: String {
             switch self {
-            case .story(let story, _): return "story:\(story.id)"
             case .podcast(let episode): return "podcast:\(episode.id)"
             case .youtube(let state): return "youtube:\(state.resourceId)"
             }
@@ -23,7 +20,6 @@ struct ContinueListeningView: View {
 
         var updatedAt: Date {
             switch self {
-            case .story(_, let progress): return progress.updatedAt
             case .podcast(let episode): return episode.publishedDate
             case .youtube(let state): return state.updatedAt
             }
@@ -31,15 +27,6 @@ struct ContinueListeningView: View {
     }
 
     private var items: [Item] {
-        let storyItems = stories.compactMap { story -> Item? in
-            guard story.userID.isEmpty || story.userID == authManager.currentUser else { return nil }
-            guard let progress = StoryReaderProgressStore.progress(
-                for: story.id,
-                readerKind: .audioPlayback
-            ), SharedListeningEligibility.canResumeStory(progress) else { return nil }
-            return .story(story, progress)
-        }
-
         let podcastItems = episodes.compactMap { episode -> Item? in
             guard SharedListeningEligibility.canResumePodcast(
                 position: episode.playbackPosition,
@@ -57,7 +44,7 @@ struct ContinueListeningView: View {
             return .youtube(state)
         }
 
-        return Array((storyItems + podcastItems + youtubeItems).sorted { $0.updatedAt > $1.updatedAt }.prefix(8))
+        return Array((podcastItems + youtubeItems).sorted { $0.updatedAt > $1.updatedAt }.prefix(8))
     }
 
     var body: some View {
@@ -66,7 +53,7 @@ struct ContinueListeningView: View {
                 ContentUnavailableView {
                     Label("Nothing to Resume", systemImage: "play.circle")
                 } description: {
-                    Text("Stories, podcasts, and videos appear here after you begin playing them.")
+                    Text("Podcasts and videos appear here after you begin playing them.")
                 }
             } else {
                 List(items) { item in
@@ -89,19 +76,6 @@ struct ContinueListeningView: View {
     @ViewBuilder
     private func row(for item: Item) -> some View {
         switch item {
-        case .story(let story, let progress):
-            NavigationLink(destination: StoryAudioPlaybackView(story: story)) {
-                listeningRow(
-                    title: story.title,
-                    subtitle: StoryReaderProgressStore.resumeLabel(
-                        for: progress,
-                        readerKind: .audioPlayback
-                    ),
-                    icon: "book.fill",
-                    progress: storyProgressFraction(progress)
-                )
-            }
-
         case .podcast(let episode):
             NavigationLink(destination: PodcastPlayerView(episode: episode)) {
                 listeningRow(
@@ -153,11 +127,6 @@ struct ContinueListeningView: View {
             }
         }
         .padding(.vertical, 4)
-    }
-
-    private func storyProgressFraction(_ progress: StoryReaderProgress) -> Double? {
-        guard let total = progress.total, total > 0 else { return nil }
-        return Double(progress.index + 1) / Double(total)
     }
 
     private func makeVideo(from state: MediaPlaybackState) -> YouTubeVideo {

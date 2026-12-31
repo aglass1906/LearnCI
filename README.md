@@ -51,3 +51,13 @@ xcodebuild test -project LearnCI.xcodeproj -scheme LearnCI -destination 'platfor
 For architecture guidelines, code styles, and agent protocols, refer to:
 - [**`AGENTS.md`**](AGENTS.md) — Operational instructions for AI coding assistants.
 - [**`agent-os/standards/`**](agent-os/standards/) — Deep-dive engineering standards covering SwiftUI state, SwiftData sync, and the game lifecycle.
+
+---
+
+## 🚦 Roadmap & Living Status
+
+- 📊 **Interactive Roadmap Dashboard**: [`docs/governance/dashboard/status-dashboard.html`](docs/governance/dashboard/status-dashboard.html) *(Open locally in your browser)*
+- 📋 **Living Progress Tracker**: [`docs/governance/STATUS.md`](docs/governance/STATUS.md)
+- 🤖 **AI Coding Assistant Guidelines**: [`AGENTS.md`](AGENTS.md)
+- 📝 **Governance Engine Templates**: [`governance/templates/`](governance/templates/)
+

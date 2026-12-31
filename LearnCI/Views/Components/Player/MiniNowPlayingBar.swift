@@ -148,32 +148,85 @@ struct PodcastMiniPlayerSheet: View {
     }
 }
 
-/// Sheet used to reopen a story's listen player from the mini bar.
-struct StoryMiniPlayerSheet: View {
-    let storyID: UUID
-
-    @Environment(\.modelContext) private var modelContext
-    @Environment(\.dismiss) private var dismiss
+/// App-level now-playing bar for a published story that kept playing after its reader was left.
+struct PublishedStoryMiniBar: View {
+    @Environment(PublishedStoryPlayer.self) private var player
+    let onOpen: (MiniPlayerRoute) -> Void
 
     var body: some View {
-        NavigationStack {
-            if let story = fetchStory() {
-                StoryAudioPlaybackView(story: story)
-                    .toolbar {
-                        ToolbarItem(placement: .topBarLeading) {
-                            Button("Done") { dismiss() }
-                        }
+        if let story = player.story {
+            HStack(spacing: 8) {
+                Button {
+                    onOpen(MiniPlayerRoute(target: .init(kind: .story, id: story.rowID)))
+                } label: {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(story.metadata.title)
+                            .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                            .lineLimit(1)
+                        Text(player.currentSection?.title ?? "")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
                     }
-            } else {
-                ContentUnavailableView("Story not found", systemImage: "headphones")
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Now playing \(story.metadata.title). Open")
+
+                Button(action: player.togglePlay) {
+                    Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
+                        .font(.system(size: 16, weight: .bold))
+                        .foregroundStyle(.white)
+                        .frame(width: 40, height: 40)
+                        .background(PlayerTheme.accent, in: Circle())
+                }
+                .buttonStyle(PlayerPressStyle())
+                .accessibilityLabel(player.isPlaying ? "Pause" : "Play")
+
+                controlButton("forward.end.fill", label: "Next section") { player.next() }
+                    .disabled(!player.hasNext)
+                    .opacity(player.hasNext ? 1 : 0.35)
+
+                controlButton("xmark", label: "Stop and close") { player.stop() }
             }
+            .padding(.horizontal, 12)
         }
     }
 
-    private func fetchStory() -> Story? {
-        let id = storyID
-        let descriptor = FetchDescriptor<Story>(predicate: #Predicate { $0.id == id })
-        return try? modelContext.fetch(descriptor).first
+    private func controlButton(_ symbol: String, label: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: symbol)
+                .font(.system(size: 18, weight: .semibold))
+                .frame(width: PlayerTheme.minTapTarget, height: PlayerTheme.minTapTarget)
+        }
+        .buttonStyle(PlayerPressStyle())
+        .accessibilityLabel(label)
+    }
+}
+
+/// Sheet used to reopen a story's reader from the mini bar.
+struct StoryMiniPlayerSheet: View {
+    @Environment(PublishedStoryPlayer.self) private var player
+    @Environment(\.dismiss) private var dismiss
+    @State private var story: PublishedStoryAdapter?
+
+    var body: some View {
+        NavigationStack {
+            Group {
+                if let story = story ?? player.story {
+                    PublishedStoryReaderView(story: story, mode: .listen(autoplay: false), isSheet: true)
+                } else {
+                    ContentUnavailableView("Story not found", systemImage: "headphones")
+                }
+            }
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button("Done") { dismiss() }
+                }
+            }
+        }
+        .onAppear { story = player.story }
     }
 }
 

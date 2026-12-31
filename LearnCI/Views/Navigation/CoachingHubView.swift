@@ -81,7 +81,7 @@ struct CoachingHubView: View {
         .navigationTitle("Coaching")
         .task {
             // Throttled: this view is recreated whenever the header's minutes pill is tapped,
-            // and a full sync also re-pulls stories and their audio.
+            // and a full sync also re-pulls the story library.
             await syncManager.syncIfNeeded(modelContext: modelContext)
         }
     }

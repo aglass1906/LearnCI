@@ -8,6 +8,8 @@ struct ProfileView: View {
     @Environment(\.dismiss) var dismiss
     @Environment(SyncManager.self) private var syncManager
     @Environment(AuthManager.self) private var authManager
+    @Environment(PublishedStoryLibrary.self) private var storyLibrary
+    @Environment(PublishedStoryPlayer.self) private var storyPlayer
     @Query private var allProfiles: [UserProfile]
     @State private var showDeleteConfirmation = false
     @State private var showClearFavoritesConfirmation = false
@@ -88,7 +90,7 @@ struct ProfileView: View {
                     clearDownloadedStoryMedia()
                 }
             } message: {
-                Text("This keeps your stories but removes downloaded audio, covers, and remote video caches. Story readers will download fresh media next time.")
+                Text("This keeps your stories but removes downloaded audio and images. Story readers will download fresh media next time.")
             }
             .alert("Refresh Stories From Database?", isPresented: $showClearStoriesConfirmation) {
                 Button("Cancel", role: .cancel) { }
@@ -186,48 +188,18 @@ struct ProfileView: View {
     }
 
     private func clearLocalStoriesAndRefresh() {
-        guard let userID = authManager.currentUser else { return }
-
         isRefreshingStories = true
-        do {
-            let descriptor = FetchDescriptor<Story>(
-                predicate: #Predicate { $0.userID == userID }
-            )
-            let localStories = try modelContext.fetch(descriptor)
-            for story in localStories {
-                StoryReaderDataAdapter.deleteCachedStoryMedia(storyID: story.id)
-                modelContext.delete(story)
-            }
-            try modelContext.save()
-        } catch {
-            isRefreshingStories = false
-            print("Failed to clear local stories: \(error)")
-            return
-        }
-
+        storyPlayer.stop()
+        storyLibrary.clearCache(context: modelContext)
         Task {
-            await syncManager.syncNow(modelContext: modelContext)
-            await MainActor.run {
-                isRefreshingStories = false
-            }
+            await syncManager.syncPublishedStories(modelContext: modelContext)
+            isRefreshingStories = false
         }
     }
 
     private func clearDownloadedStoryMedia() {
-        guard let userID = authManager.currentUser else { return }
-
-        do {
-            let descriptor = FetchDescriptor<Story>(
-                predicate: #Predicate { $0.userID == userID }
-            )
-            let localStories = try modelContext.fetch(descriptor)
-            let deletedCount = localStories.reduce(0) { count, story in
-                count + StoryReaderDataAdapter.deleteCachedStoryMedia(storyID: story.id)
-            }
-            print("[Profile] Cleared \(deletedCount) downloaded story media files.")
-        } catch {
-            print("Failed to clear downloaded story media: \(error)")
-        }
+        storyPlayer.stop()
+        storyLibrary.mediaCache.clear()
     }
 }
 

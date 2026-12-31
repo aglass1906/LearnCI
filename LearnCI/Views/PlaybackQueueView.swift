@@ -23,7 +23,7 @@ struct PlaybackQueueView: View {
                 ContentUnavailableView {
                     Label("Queue Is Empty", systemImage: "text.line.first.and.arrowtriangle.forward")
                 } description: {
-                    Text("Start a story, podcast, or video to build your media queue.")
+                    Text("Start a podcast or video to build your media queue.")
                 }
             } else {
                 List {
@@ -102,7 +102,7 @@ struct PlaybackQueueView: View {
 
     private func audioRow(for item: CarPlayMediaItem) -> some View {
         HStack(spacing: 12) {
-            Image(systemName: item.kind == .story ? "book.fill" : "mic.fill")
+            Image(systemName: "mic.fill")
                 .frame(width: 28)
                 .foregroundStyle(item.id == queue.currentItem?.id ? .blue : .secondary)
 

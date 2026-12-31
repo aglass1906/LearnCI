@@ -2,7 +2,7 @@ import Foundation
 import SwiftData
 
 /// Study Mode umbrella row for non-story media (YouTube videos, podcast
-/// episodes). Mirrors `StoryStudyState`: one active row per
+/// episodes): one active row per
 /// (user, resource type, resource id). The row stays active until the user
 /// un-studies the item. Local-only for now — `isSynced` is kept for future
 /// parity with the synced models but there is no SyncManager wiring.

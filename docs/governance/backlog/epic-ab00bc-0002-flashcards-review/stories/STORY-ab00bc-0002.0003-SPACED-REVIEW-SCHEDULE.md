@@ -3,7 +3,7 @@ id: "STORY-ab00bc-0002.0003"
 epic_id: "EPIC-ab00bc-0002"
 title: "Spaced Review Schedule"
 type: "story-spec"
-status: "closing"
+status: "completed"
 surfaces:
   - ios
 parent_epic: "docs/governance/backlog/epic-ab00bc-0002-flashcards-review/EPIC-ab00bc-0002-FLASHCARDS-REVIEW.md"
@@ -20,7 +20,7 @@ review_url: ""
 # Story ab00bc-2.3 — Spaced Review Schedule
 
 > **Parent Epic:** [Epic ab00bc-2 — Flashcards & Review](../EPIC-ab00bc-0002-FLASHCARDS-REVIEW.md)  
-> **Status:** 🟪 Close-out<br>
+> **Status:** ✅ Completed  
 > **Living Tracker:** [`docs/governance/STATUS.md`](../../../STATUS.md)
 
 ---
@@ -116,3 +116,38 @@ As a LearnCI learner on iOS, I want flashcards I have studied to come back when 
 - **Known gaps / deferred**: The `review_schedules` migration is not applied to production and is uncommitted in `LearnCI_Backend`. Story-deck cards coming due was verified in the simulator by forcing due dates on the local stack, not in the operator walkthrough, which cannot wait for real due dates. Counts and sessions use the learner's current language only, so due cards in another language are not offered until the learner switches. A review session takes at most the card goal chosen in Session Options (it starts at the due count, capped at the default goal); cards beyond it stay due. If two devices push the same word within one sync, the later push wins without comparing review times again. Bundled decks and game results do not affect the schedule, as specified.
 
 - **Reviewed revision**: `7dae62c4e2ec41d6ad3cf3471412aa90bc495123`
+
+### Integration Evidence
+- Reviewed revision: `7dae62c4e2ec41d6ad3cf3471412aa90bc495123`
+- Integration mode: `ancestry`
+- Integration commit: `dbbb386eebf6134cafd07156de0e286ea0ef85f6` on `main` (target resolved from Story override)
+- Integration evidence: Reviewed revision is an ancestor of the integration commit.
+- Final checks: `bash -c "xcodebuild test -project LearnCI.xcodeproj -scheme LearnCI -destination 'platform=iOS Simulator,name=iPhone 17' -only-testing:LearnCITests && ./govern.py lint-docs"` — passed: efaulting to .unauthenticated due to nil session
+DEBUG: Defaulting to .unauthenticated due to nil session
+DEBUG: Defaulting to .unauthenticated due to nil session
+DEBUG: Defaulting to .unauthenticated due to nil session
+DEBUG: Defaulting to .unauthenticated due to nil session
+
+Test session results, code coverage, and logs:
+	/Users/alanglass/Library/Developer/Xcode/DerivedData/LearnCI-hcfjrkndmvjsgxedooodealhhoay/Logs/Test/Test-LearnCI-2026.12.31_17-47-25--0500.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
+Zero drift detected: STATUS.md, BACKLOG.md, and README views match Story specs.
+================================================================================
+Agent OS Universal Documentation Reconciler & Linter
+Scope Filters:
+  • Target:        all
+  • Status Filter: ['in_progress', 'planned']
+  • Epic Filter:   ALL
+Matched:
+  • Epics:         8
+  • Stories:       10
+Mode:              LINT / CHECK ONLY
+================================================================================
+
+================================================================================
+Summary: Checked 18 files. Found 0 with template drift.
+SUCCESS: All checked files conform to canonical templates.
+- Merge authorization: Alan Glass

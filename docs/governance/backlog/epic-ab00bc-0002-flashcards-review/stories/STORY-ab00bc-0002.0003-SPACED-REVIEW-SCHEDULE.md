@@ -3,7 +3,7 @@ id: "STORY-ab00bc-0002.0003"
 epic_id: "EPIC-ab00bc-0002"
 title: "Spaced Review Schedule"
 type: "story-spec"
-status: "in_review"
+status: "closing"
 surfaces:
   - ios
 parent_epic: "docs/governance/backlog/epic-ab00bc-0002-flashcards-review/EPIC-ab00bc-0002-FLASHCARDS-REVIEW.md"
@@ -20,7 +20,7 @@ review_url: ""
 # Story ab00bc-2.3 — Spaced Review Schedule
 
 > **Parent Epic:** [Epic ab00bc-2 — Flashcards & Review](../EPIC-ab00bc-0002-FLASHCARDS-REVIEW.md)  
-> **Status:** 🟧 In Review<br>
+> **Status:** 🟪 Close-out<br>
 > **Living Tracker:** [`docs/governance/STATUS.md`](../../../STATUS.md)
 
 ---
@@ -100,9 +100,9 @@ As a LearnCI learner on iOS, I want flashcards I have studied to come back when 
    - **Expected Outcome**: The **Review Due** row at the top reads **None due**. Tapping it opens **Review Due** with **Nothing due** and the next review time.
 
 ### Operator Sign-Off
-- [ ] **Human Verification Verified By**: `[Operator Name / Handle]`
-- [ ] **Verification Date**: `YYYY-MM-DD`
-- [ ] **Outcome**: Pass / Needs Revision
+- [x] **Human Verification Verified By**: `Alan Glass`
+- [x] **Verification Date**: `2026-12-31`
+- [x] **Outcome**: Pass
 
 ---
 
@@ -114,4 +114,5 @@ As a LearnCI learner on iOS, I want flashcards I have studied to come back when 
 - **Test evidence**: `xcodebuild test -only-testing:LearnCITests` → 155 tests, 0 failures (23 new in `ReviewScheduleTests`: each grade, repeated grades in a session, shared lemmas, ordering, unavailable stories, sync merge, payload). Simulator walkthrough on iPhone 17 against the local stack: Dashboard card showed 5 due; cards came mesa, casa, perro, gato, ventana; **Session Complete!**; after the relaunch the card read Nothing due, Next review in 2 days; the stack's `review_schedules` rows read back through the REST API showed the five reviewed words at review count 3, interval 4 days, ease 2.65 and pájaro unchanged. Story decks: studied **The Hidden Clue** (2 cards), graded both Easy, forced their due dates on the stack, relaunched, and the Dashboard showed 2 cards due; the review card for "baile" showed its image, word and sentence audio and sentence rebuilt from the package.
 - **Test plan vs actual**: Prerequisites now name the stack, account, story, the six saved words and which are due, and the sign-in and onboarding steps. Step 2: the Dashboard card opens a **Review Due** screen first, so the steps now include **Start Review**, **Next**, **Use Defaults**, **Start**, and name the **Easy, Done** button and the expected card order. Step 3: **Return to Deck** lands on the **Review Due** screen (Nothing due plus the next review time), so the steps go through it before the Dashboard, and the next review time reads "in 2 days" or "in 3 days" by time of day. Step 4: the path now goes through **Learn** and a scroll, and the expected outcome names the **None due** label and the screen it opens.
 - **Known gaps / deferred**: The `review_schedules` migration is not applied to production and is uncommitted in `LearnCI_Backend`. Story-deck cards coming due was verified in the simulator by forcing due dates on the local stack, not in the operator walkthrough, which cannot wait for real due dates. Counts and sessions use the learner's current language only, so due cards in another language are not offered until the learner switches. A review session takes at most the card goal chosen in Session Options (it starts at the due count, capped at the default goal); cards beyond it stay due. If two devices push the same word within one sync, the later push wins without comparing review times again. Bundled decks and game results do not affect the schedule, as specified.
-- **Reviewed revision**: [Recorded by operator verification]
+
+- **Reviewed revision**: `7dae62c4e2ec41d6ad3cf3471412aa90bc495123`

@@ -3,7 +3,7 @@ id: "STORY-ab00bc-0006.0001"
 epic_id: "EPIC-ab00bc-0006"
 title: "Story Scene Study"
 type: "story-spec"
-status: "in_review"
+status: "closing"
 surfaces:
   - ios
 parent_epic: "docs/governance/backlog/epic-ab00bc-0006-guided-study/EPIC-ab00bc-0006-GUIDED-STUDY.md"
@@ -19,7 +19,7 @@ review_url: ""
 # Story ab00bc-6.1 — Story Scene Study
 
 > **Parent Epic:** [Epic ab00bc-6 — Guided Study](../EPIC-ab00bc-0006-GUIDED-STUDY.md)  
-> **Status:** 🟧 In Review<br>
+> **Status:** 🟪 Close-out<br>
 > **Living Tracker:** [`docs/governance/STATUS.md`](../../../STATUS.md)
 
 ---
@@ -105,9 +105,9 @@ As a LearnCI learner on iOS, I want to study a published story scene by scene, r
    - **Expected Outcome**: The overview shows **Study** again, and **Learn → Studying** no longer lists the stories.
 
 ### Operator Sign-Off
-- [ ] **Human Verification Verified By**: `[Operator Name / Handle]`
-- [ ] **Verification Date**: `YYYY-MM-DD`
-- [ ] **Outcome**: Pass / Needs Revision
+- [x] **Human Verification Verified By**: `Alan Glass`
+- [x] **Verification Date**: `2026-12-31`
+- [x] **Outcome**: Pass
 
 ---
 
@@ -119,4 +119,5 @@ As a LearnCI learner on iOS, I want to study a published story scene by scene, r
 - **Test evidence**: `xcodebuild test -project LearnCI.xcodeproj -scheme LearnCI -destination 'platform=iOS Simulator,name=iPhone 17' -only-testing:LearnCITests`: TEST SUCCEEDED, 106 tests (14 new in `StoryStudyTests`: chunk selection, Listen skipped without audio, activity logging, resume, wrap-up, remove, three revision cases, unpublished discard, Studying list ordering with unchanged media rows). Simulator walkthrough on **LearnCI Story 1.1** against the existing local Supabase stack (port 57321): Study, Read with audio highlighting, Listen with **Play 1 of 4** and **Show Text**, **Next Scene**, **Save & Exit**, **Resume**, Dashboard and **Learn → Studying** rows, the audio-less **Le Marché**, and **Remove**. Not exercised by hand: finishing all scenes, a revision changing while studying, and an unpublished story (covered by unit tests only), and the four-loop repeat to completion.
 - **Test plan vs actual**: Prerequisites name the simulator, account, stack, and exact titles. Step 1 starts from the Dashboard **Stories** card (the path walked) and names **Episodes** on the overview. Step 2 adds **Play Audio** and the **Leave Read?** dialog. Step 3 adds **Play 1 of 4** and the **Leave Listen?** dialog. Step 4 now includes **Next Scene** first (Save & Exit on scene 2), the overview **Resume**, progress line, and the Dashboard card. Step 5 names **Le Marché**. Step 6 (Remove) is new. Operator-verification pass: step 5 now says Save & Exit returns to the Studying list and gives the route back to the library (Dashboard → Stories), and step 6 spells out removing both stories from their overviews; both were observed in the simulator. No other changes.
 - **Known gaps / deferred**: Look Up and Shadow (Story ab00bc-6.2). The Read audio plays once on request, not automatically. The overview keeps its existing tab bar. The four-pass loop was observed for the first pass only, and the loop counter in `PublishedStoryPlayer` has no automated test.
-- **Reviewed revision**: [Recorded by operator verification]
+
+- **Reviewed revision**: `4741ff58991f4f7b8318d3e5c2102e5f3674beb5`

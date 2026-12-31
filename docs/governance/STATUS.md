@@ -13,7 +13,7 @@
 - 🟨 **Epic ab00bc-0004** — Podcasts (1/2 Stories complete)
   - Next: **Story ab00bc-4.2** — Story Audio in the Podcasts Library
 - 🟨 **Epic ab00bc-0006** — Guided Study (0/2 Stories complete)
-  - 🟧 **Story ab00bc-6.1** (awaiting verification): Story Scene Study
+  - 🟨 **Story ab00bc-6.1** (close-out; integration pending): Story Scene Study
   - Next: **Story ab00bc-6.2** — Story Scene Look Up & Shadow
 
 ## Rollup

@@ -1,3 +1,4 @@
+import SwiftData
 import SwiftUI
 
 /// Shared reader for every book type. Listening mode adds a larger player and follows the audio.
@@ -12,13 +13,27 @@ struct PublishedStoryReaderView: View {
     let story: PublishedStoryAdapter
     let mode: Mode
     let isSheet: Bool
+    /// Opens the reader scrolled to this text unit, for example from a saved study word.
+    let focusUnitID: String?
 
+    @Environment(\.modelContext) private var modelContext
+    @Environment(AuthManager.self) private var authManager
     @Environment(PublishedStoryPlayer.self) private var player
     @Environment(PublishedStoryLibrary.self) private var library
     @Environment(DataManager.self) private var dataManager
+    @Environment(SavedStudyWordManager.self) private var savedStudyWordManager
+    @Query(filter: #Predicate<SavedStudyWord> { $0.sourceTypeRaw == "story" }) private var savedStoryWords: [SavedStudyWord]
     @State private var showTranslations = false
     @State private var didAppear = false
     @State private var scrollTarget: String?
+    @State private var lookup: WordLookup?
+
+    /// A tapped word with a published vocabulary entry.
+    private struct WordLookup: Identifiable {
+        let unitID: String
+        let tokenID: String
+        var id: String { "\(unitID)/\(tokenID)" }
+    }
     private let rows: [Row]
     private let anchorByUnit: [String: String]
 
@@ -32,10 +47,11 @@ struct PublishedStoryReaderView: View {
         let content: Content
     }
 
-    init(story: PublishedStoryAdapter, mode: Mode, isSheet: Bool = false) {
+    init(story: PublishedStoryAdapter, mode: Mode, isSheet: Bool = false, focusUnitID: String? = nil) {
         self.story = story
         self.mode = mode
         self.isSheet = isSheet
+        self.focusUnitID = focusUnitID
         var rows: [Row] = []
         var anchors: [String: String] = [:]
         for (index, page) in story.pages.enumerated() {
@@ -68,10 +84,17 @@ struct PublishedStoryReaderView: View {
                                 showTranslation: showTranslations,
                                 highlight: activeHighlight(in: paragraph),
                                 playableUnits: Set(paragraph.units.map(\.id).filter { story.clip(forUnit: $0) != nil }),
+                                words: Dictionary(uniqueKeysWithValues: paragraph.units.map { ($0.id, story.words(inUnit: $0.id)) }),
+                                savedWordKeys: savedWordKeys,
+                                savedSentenceUnits: savedSentenceUnits,
+                                emphasizedUnitID: focusUnitID,
+                                canSave: authManager.currentUser != nil,
                                 onPlay: { unitID in
                                     player.attach(story)
                                     player.playUnit(unitID)
-                                }
+                                },
+                                onLookup: { unitID, tokenID in lookup = WordLookup(unitID: unitID, tokenID: tokenID) },
+                                onToggleSentence: toggleSentence
                             )
                         }
                     }
@@ -116,7 +139,51 @@ struct PublishedStoryReaderView: View {
                 contentsMenu
             }
         }
+        .sheet(item: $lookup) { target in
+            if let match = story.word(forToken: target.tokenID, inUnit: target.unitID) {
+                WordLookupSheet(
+                    word: match.entry.lemma,
+                    languageLabel: Language.fromStoredValue(story.targetLanguage).displayName,
+                    translation: match.entry.translation,
+                    partOfSpeech: match.entry.partOfSpeech,
+                    isLoading: false,
+                    seekTime: nil,
+                    onSeek: { _ in },
+                    onMarkForStudy: authManager.currentUser == nil ? nil : { toggleWord(match) },
+                    isMarkedForStudy: savedWordKeys.contains(SavedStudyWord.normalize(match.entry.lemma))
+                )
+                .presentationDetents([.medium, .large])
+            }
+        }
         .onDisappear(perform: leave)
+    }
+
+    // MARK: Saving
+
+    private var savedForStory: [SavedStudyWord] {
+        let sourceID = PublishedStoryStudyItems.sourceID(forRow: story.rowID)
+        guard let userID = authManager.currentUser else { return [] }
+        return savedStoryWords.filter { $0.userID == userID && $0.sourceId == sourceID }
+    }
+
+    private var savedWordKeys: Set<String> {
+        Set(savedForStory.filter { !$0.isStorySentence }.map(\.normalizedWord))
+    }
+
+    private var savedSentenceUnits: Set<String> {
+        Set(savedForStory.filter(\.isStorySentence).compactMap { $0.sourceReference?.textUnitID })
+    }
+
+    private func toggleWord(_ match: PublishedStoryAdapter.WordMatch) {
+        guard let userID = authManager.currentUser,
+              let capture = PublishedStoryStudyItems.wordCapture(story: story, match: match, userID: userID) else { return }
+        savedStudyWordManager.toggleSave(capture: capture, in: modelContext, enrich: false)
+    }
+
+    private func toggleSentence(_ unitID: String) {
+        guard let userID = authManager.currentUser, let unit = story.unit(unitID) else { return }
+        let capture = PublishedStoryStudyItems.sentenceCapture(story: story, unit: unit, userID: userID)
+        savedStudyWordManager.toggleSave(capture: capture, in: modelContext, enrich: false)
     }
 
     private var contentsMenu: some View {
@@ -188,6 +255,12 @@ struct PublishedStoryReaderView: View {
         }
         guard !didAppear else { return }
         didAppear = true
+        if let focusUnitID, let anchor = anchor(forUnit: focusUnitID) {
+            Task {
+                try? await Task.sleep(for: .milliseconds(300))
+                proxy.scrollTo(anchor, anchor: .center)
+            }
+        }
         if mode == .listen(autoplay: true) {
             player.attach(story)
             player.isInBackground = false
@@ -212,7 +285,14 @@ private struct PublishedStoryParagraphView: View {
     let showTranslation: Bool
     let highlight: PublishedStoryPlaybackPlan.Highlight?
     let playableUnits: Set<String>
+    let words: [String: [String: PublishedStoryAdapter.WordMatch]]
+    let savedWordKeys: Set<String>
+    let savedSentenceUnits: Set<String>
+    let emphasizedUnitID: String?
+    let canSave: Bool
     let onPlay: (String) -> Void
+    let onLookup: (String, String) -> Void
+    let onToggleSentence: (String) -> Void
 
     @ScaledMetric(relativeTo: .subheadline) private var portraitSize: CGFloat = 28
 
@@ -243,7 +323,12 @@ private struct PublishedStoryParagraphView: View {
                     .lineSpacing(5)
                     .tint(.primary)
                     .environment(\.openURL, OpenURLAction { url in
-                        if let index = Int(url.lastPathComponent), paragraph.units.indices.contains(index) {
+                        let parts = Array(url.pathComponents.dropFirst())
+                        if url.scheme == Self.wordScheme {
+                            if parts.count == 2, let index = Int(parts[0]), paragraph.units.indices.contains(index) {
+                                onLookup(paragraph.units[index].id, parts[1])
+                            }
+                        } else if let index = Int(url.lastPathComponent), paragraph.units.indices.contains(index) {
                             onPlay(paragraph.units[index].id)
                         }
                         return .handled
@@ -253,6 +338,16 @@ private struct PublishedStoryParagraphView: View {
                     .accessibilityActions {
                         ForEach(playable) { unit in
                             Button("Play \(unit.text)") { onPlay(unit.id) }
+                        }
+                        ForEach(lookupWords, id: \.tokenID) { word in
+                            Button("Look up \(word.lemma)") { onLookup(word.unitID, word.tokenID) }
+                        }
+                        if canSave {
+                            ForEach(paragraph.units) { unit in
+                                Button(savedSentenceUnits.contains(unit.id) ? "Remove saved \(unit.text)" : "Save \(unit.text)") {
+                                    onToggleSentence(unit.id)
+                                }
+                            }
                         }
                     }
                 if showTranslation && !translation.isEmpty {
@@ -264,7 +359,51 @@ private struct PublishedStoryParagraphView: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
 
-            playControl
+            VStack(spacing: 0) {
+                playControl
+                saveControl
+            }
+        }
+    }
+
+    private static let wordScheme = "learnci-word"
+
+    private var lookupWords: [(unitID: String, tokenID: String, lemma: String)] {
+        paragraph.units.flatMap { unit in
+            unit.tokens.compactMap { token in
+                words[unit.id]?[token.id].map { (unit.id, token.id, $0.entry.lemma) }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var saveControl: some View {
+        if canSave {
+            let units = paragraph.units
+            if units.count == 1 {
+                let saved = savedSentenceUnits.contains(units[0].id)
+                SaveForStudyControl(isSaved: saved, style: .star) { onToggleSentence(units[0].id) }
+                    .frame(minWidth: 36, minHeight: 36)
+                    .accessibilityLabel(saved ? "Remove saved sentence" : "Save sentence for study")
+            } else {
+                Menu {
+                    ForEach(units) { unit in
+                        let saved = savedSentenceUnits.contains(unit.id)
+                        Button {
+                            onToggleSentence(unit.id)
+                        } label: {
+                            Label(unit.text, systemImage: saved ? "star.fill" : "star")
+                        }
+                    }
+                } label: {
+                    Image(systemName: units.contains { savedSentenceUnits.contains($0.id) } ? "star.fill" : "star")
+                        .font(.title3)
+                        .foregroundStyle(units.contains { savedSentenceUnits.contains($0.id) } ? Color.orange : Color.blue)
+                        .frame(minWidth: 36, minHeight: 36)
+                        .contentShape(Rectangle())
+                }
+                .accessibilityLabel("Save a sentence from this paragraph")
+            }
         }
     }
 
@@ -305,6 +444,17 @@ private struct PublishedStoryParagraphView: View {
             part.foregroundColor = .primary
             if playableUnits.contains(unit.id) {
                 part.link = URL(string: "learnci-unit://play/\(index)")
+            }
+            for token in unit.tokens {
+                guard let match = words[unit.id]?[token.id],
+                      let range = CodePointRange.range(in: unit.text, start: token.characterStart, end: token.characterEnd),
+                      let wordRange = Range(range, in: part) else { continue }
+                part[wordRange].link = URL(string: "\(Self.wordScheme)://lookup/\(index)/\(token.id)")
+                let isSaved = savedWordKeys.contains(SavedStudyWord.normalize(match.entry.lemma))
+                part[wordRange].underlineStyle = Text.LineStyle(pattern: .dot, color: isSaved ? Color.orange : Color.accentColor)
+            }
+            if emphasizedUnitID == unit.id {
+                part.backgroundColor = Color.accentColor.opacity(0.18)
             }
             if let highlight, highlight.textUnitID == unit.id {
                 part.backgroundColor = Color.yellow.opacity(0.28)

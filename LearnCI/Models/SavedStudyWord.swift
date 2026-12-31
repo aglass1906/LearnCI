@@ -53,6 +53,17 @@ struct SavedStudyWordCapture {
     let audioWordFile: String?
     let audioSentenceFile: String?
     let deckFolderName: String?
+    /// Set for words and sentences saved from a published story.
+    var sourceReference: LearningCardSourceReference? = nil
+
+    /// The deduplication key. A saved story sentence is keyed by its text unit so a long sentence never
+    /// becomes an index key, and the same text in two places stays two items.
+    var normalizedKey: String {
+        if let reference = sourceReference, reference.vocabularyID == nil {
+            return "sentence:\(reference.textUnitID)"
+        }
+        return SavedStudyWord.normalize(word)
+    }
 }
 
 @Model
@@ -80,9 +91,32 @@ final class SavedStudyWord {
     var audioWordFile: String?
     var audioSentenceFile: String?
     var deckFolderName: String?
+    /// JSON of the story source reference. SwiftData stores plain text reliably across launches.
+    var sourceReferenceJSON: String?
     var createdAt: Date
     var updatedAt: Date
     var isSynced: Bool
+
+    var sourceReference: LearningCardSourceReference? {
+        get {
+            sourceReferenceJSON.flatMap { $0.data(using: .utf8) }
+                .flatMap { try? JSONDecoder().decode(LearningCardSourceReference.self, from: $0) }
+        }
+        set { sourceReferenceJSON = Self.encode(newValue) }
+    }
+
+    private static func encode(_ reference: LearningCardSourceReference?) -> String? {
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys]
+        return reference
+            .flatMap { try? encoder.encode($0) }
+            .flatMap { String(data: $0, encoding: .utf8) }
+    }
+
+    /// A whole text unit saved from a story, as opposed to one vocabulary word.
+    var isStorySentence: Bool {
+        sourceType == .story && sourceReference != nil && sourceReference?.vocabularyID == nil
+    }
 
     var sourceType: SavedStudyWordSourceType {
         get { SavedStudyWordSourceType(rawValue: sourceTypeRaw) ?? .other }
@@ -93,7 +127,7 @@ final class SavedStudyWord {
         self.id = id
         self.userID = capture.userID
         self.word = capture.word.trimmingCharacters(in: .whitespacesAndNewlines)
-        self.normalizedWord = Self.normalize(capture.word)
+        self.normalizedWord = capture.normalizedKey
         self.lemma = capture.lemma
         self.translation = capture.translation
         self.sentenceTarget = capture.sentenceTarget
@@ -113,6 +147,7 @@ final class SavedStudyWord {
         self.audioWordFile = capture.audioWordFile
         self.audioSentenceFile = capture.audioSentenceFile
         self.deckFolderName = capture.deckFolderName
+        self.sourceReferenceJSON = Self.encode(capture.sourceReference)
         self.createdAt = createdAt
         self.updatedAt = createdAt
         self.isSynced = false
@@ -120,11 +155,9 @@ final class SavedStudyWord {
 
     func merge(capture: SavedStudyWordCapture) {
         word = capture.word.trimmingCharacters(in: .whitespacesAndNewlines)
-        normalizedWord = Self.normalize(capture.word)
+        normalizedWord = capture.normalizedKey
         lemma = capture.lemma ?? lemma
         translation = capture.translation ?? translation
-        sentenceTarget = capture.sentenceTarget ?? sentenceTarget
-        sentenceNative = capture.sentenceNative ?? sentenceNative
         languageCode = capture.languageCode
         level = capture.level ?? level
         partOfSpeech = capture.partOfSpeech ?? partOfSpeech
@@ -132,12 +165,18 @@ final class SavedStudyWord {
         grammarNotes = capture.grammarNotes ?? grammarNotes
         sourceTitle = capture.sourceTitle
         sourceUrl = capture.sourceUrl ?? sourceUrl
-        blockIndex = capture.blockIndex ?? blockIndex
-        mediaStart = capture.mediaStart ?? mediaStart
-        mediaEnd = capture.mediaEnd ?? mediaEnd
-        audioWordFile = capture.audioWordFile ?? audioWordFile
-        audioSentenceFile = capture.audioSentenceFile ?? audioSentenceFile
-        deckFolderName = capture.deckFolderName ?? deckFolderName
+        // Saving the same story word again keeps its earlier context and source.
+        if sourceReference == nil || capture.sourceReference == nil {
+            sentenceTarget = capture.sentenceTarget ?? sentenceTarget
+            sentenceNative = capture.sentenceNative ?? sentenceNative
+            blockIndex = capture.blockIndex ?? blockIndex
+            mediaStart = capture.mediaStart ?? mediaStart
+            mediaEnd = capture.mediaEnd ?? mediaEnd
+            audioWordFile = capture.audioWordFile ?? audioWordFile
+            audioSentenceFile = capture.audioSentenceFile ?? audioSentenceFile
+            deckFolderName = capture.deckFolderName ?? deckFolderName
+            sourceReference = capture.sourceReference ?? sourceReference
+        }
         updatedAt = Date()
         isSynced = false
     }

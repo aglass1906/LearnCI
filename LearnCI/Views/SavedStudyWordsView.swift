@@ -8,12 +8,15 @@ struct SavedStudyWordsView: View {
     @Environment(AudioManager.self) private var audioManager
     @Environment(SavedStudyWordManager.self) private var savedStudyWordManager
     @Environment(SyncManager.self) private var syncManager
+    @Environment(PublishedStoryLibrary.self) private var library
     @Query(sort: \SavedStudyWord.createdAt, order: .reverse) private var savedWords: [SavedStudyWord]
     @Query(sort: \MarkedStudyWord.createdAt, order: .reverse) private var legacyMarkedWords: [MarkedStudyWord]
 
     @State private var sourceFilter: SavedStudyWordSourceType?
     @State private var searchText = ""
     @State private var reviewDeck: DeckMetadata?
+    @State private var isPreparingReview = false
+    @State private var reviewTask: Task<Void, Never>?
 
     private var currentUserID: String? {
         authManager.currentUser
@@ -66,6 +69,23 @@ struct SavedStudyWordsView: View {
             }
         }
         .onAppear(perform: migrateLegacyMarkedWordsIfNeeded)
+        .onDisappear { reviewTask?.cancel() }
+        .overlay {
+            if isPreparingReview {
+                VStack(spacing: 12) {
+                    ProgressView()
+                    Text("Preparing review…").font(.headline)
+                    Button("Cancel") {
+                        reviewTask?.cancel()
+                        isPreparingReview = false
+                    }
+                    .buttonStyle(.bordered)
+                }
+                .padding(24)
+                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+                .accessibilityElement(children: .contain)
+            }
+        }
         .navigationDestination(item: $reviewDeck) { deck in
             GameView(
                 availableGameTypes: [.flashcards],
@@ -132,29 +152,56 @@ struct SavedStudyWordsView: View {
     }
 
     private func startReview(with words: [SavedStudyWord]) {
-        let reviewWords = words.prefix(100)
-        let cards = reviewWords.map { word in
-            LearningCard(
+        let reviewWords = Array(words.prefix(100))
+        guard !reviewWords.isEmpty else { return }
+        let storyWords = reviewWords.filter { $0.sourceType == .story && $0.sourceReference != nil }
+        guard !storyWords.isEmpty else {
+            openReview(reviewWords, files: [:])
+            return
+        }
+
+        isPreparingReview = true
+        let items = PublishedStorySavedItems(library: library, userID: currentUserID, context: modelContext)
+        reviewTask = Task {
+            var files: [UUID: PublishedStorySavedItems.Files] = [:]
+            for (sourceID, group) in Dictionary(grouping: storyWords, by: \.sourceId) {
+                guard case .story(let story) = await items.load(sourceID: sourceID) else { continue }
+                files.merge(await items.prepare(group, in: story)) { _, new in new }
+            }
+            guard !Task.isCancelled else { return }
+            isPreparingReview = false
+            openReview(reviewWords, files: files)
+        }
+    }
+
+    /// Story items play the clip and show the image resolved from the current package. A sentence card has
+    /// the sentence on the front and its translation on the back.
+    private func openReview(_ words: [SavedStudyWord], files: [UUID: PublishedStorySavedItems.Files]) {
+        let hasStoryItems = words.contains { $0.sourceType == .story && $0.sourceReference != nil }
+        let cards = words.map { word -> LearningCard in
+            let isStoryItem = word.sourceType == .story && word.sourceReference != nil
+            let prepared = files[word.id]
+            return LearningCard(
                 id: word.id.uuidString,
                 wordTarget: word.word,
                 wordNative: word.translation ?? "",
-                sentenceTarget: word.sentenceTarget ?? "",
-                sentenceNative: word.sentenceNative ?? "",
-                audioWordFile: word.audioWordFile,
-                audioSentenceFile: word.audioSentenceFile,
-                mediaFile: nil,
+                sentenceTarget: word.isStorySentence ? "" : (word.sentenceTarget ?? ""),
+                sentenceNative: word.isStorySentence ? "" : (word.sentenceNative ?? ""),
+                audioWordFile: isStoryItem ? (word.isStorySentence ? prepared?.sentenceAudio : prepared?.wordAudio) : word.audioWordFile,
+                audioSentenceFile: isStoryItem ? (word.isStorySentence ? nil : prepared?.sentenceAudio) : word.audioSentenceFile,
+                mediaFile: prepared?.image,
                 type: .standard,
                 order: 0,
                 usage: nil,
                 tags: [word.sourceType.label, word.partOfSpeech, word.level].compactMap { $0 },
-                isMastered: nil
+                isMastered: nil,
+                // The save control reads the reference, so a saved story item shows as saved here.
+                sourceReference: isStoryItem ? word.sourceReference : nil
             )
         }
         guard !cards.isEmpty else { return }
 
-        let language = Language(rawValue: cards.first.flatMap { card in
-            words.first(where: { $0.id.uuidString == card.id })?.languageCode
-        } ?? "") ?? .spanish
+        let language = Language(rawValue: words.first?.languageCode ?? "") ?? .spanish
         let deck = CardDeck(
             id: "saved_study_words_\(UUID().uuidString)",
             language: language,
@@ -163,7 +210,7 @@ struct SavedStudyWordsView: View {
             description: "\(cards.count) saved words",
             cards: cards,
             supportedModes: [.flashcards],
-            baseFolderName: nil
+            baseFolderName: hasStoryItems ? PublishedStorySavedItems.folderName : nil
         )
         dataManager.registerVirtualDeck(deck)
         reviewDeck = DeckMetadata(
@@ -267,8 +314,12 @@ private struct SavedStudyWordDetailView: View {
     @Environment(AuthManager.self) private var authManager
     @Environment(AudioManager.self) private var audioManager
     @Environment(SavedStudyWordManager.self) private var savedStudyWordManager
+    @Environment(PublishedStoryLibrary.self) private var library
     let word: SavedStudyWord
 
+    @State private var storyLoad: PublishedStorySavedItems.Load?
+    @State private var storyFiles = PublishedStorySavedItems.Files()
+    @State private var readerTarget: StoryReaderTarget?
     @State private var activeClipEnd: Double?
     @State private var youtubeClip: SavedStudyWordYouTubeClip?
     @State private var showDeleteConfirmation = false
@@ -277,19 +328,34 @@ private struct SavedStudyWordDetailView: View {
         Language(rawValue: word.languageCode) ?? .spanish
     }
 
+    /// A word or sentence saved with a story source reference. Older story words have none.
+    private var isStoryItem: Bool {
+        word.sourceType == .story && word.sourceReference != nil
+    }
+
+    private var storyStatus: PublishedStoryStudyItems.SourceStatus? {
+        PublishedStorySavedItems.status(of: word, in: storyLoad)
+    }
+
+    private struct StoryReaderTarget: Identifiable {
+        let story: PublishedStoryAdapter
+        let unitID: String
+        var id: String { unitID }
+    }
+
     var body: some View {
         List {
             Section {
                 VStack(alignment: .leading, spacing: 10) {
                     HStack(alignment: .firstTextBaseline, spacing: 10) {
                         Text(word.word)
-                            .font(.system(size: 30, weight: .bold, design: .serif))
+                            .font(word.isStorySentence ? .title3.weight(.semibold) : .system(size: 30, weight: .bold, design: .serif))
 
                         Button(action: playWordAudio) {
                             Image(systemName: "speaker.wave.2.fill")
                         }
                         .buttonStyle(.borderless)
-                        .accessibilityLabel("Play word audio")
+                        .accessibilityLabel(word.isStorySentence ? "Play sentence audio" : "Play word audio")
                     }
 
                     if let translation = word.translation, !translation.isEmpty {
@@ -329,6 +395,7 @@ private struct SavedStudyWordDetailView: View {
 
             Section("Source") {
                 Label(word.sourceTitle, systemImage: word.sourceType.icon)
+                if isStoryItem { storySourceControls }
                 if word.sourceType != .story, let sourceUrl = word.sourceUrl, let url = URL(string: sourceUrl) {
                     Link("Open Source", destination: url)
                 }
@@ -362,6 +429,16 @@ private struct SavedStudyWordDetailView: View {
         } message: {
             Text("This removes the word from Saved Study Words on this device and from sync.")
         }
+        .sheet(item: $readerTarget) { target in
+            NavigationStack {
+                PublishedStoryReaderView(story: target.story, mode: .read, isSheet: true, focusUnitID: target.unitID)
+                    .toolbar {
+                        ToolbarItem(placement: .topBarLeading) {
+                            Button("Done") { readerTarget = nil }
+                        }
+                    }
+            }
+        }
         .sheet(item: $youtubeClip) { clip in
             SavedStudyWordYouTubeClipPlayer(clip: clip)
                 .presentationDetents([.medium, .large])
@@ -371,12 +448,87 @@ private struct SavedStudyWordDetailView: View {
             audioManager.pauseStream()
             self.activeClipEnd = nil
         }
+        .task(id: word.id) { await loadStorySource() }
         .onDisappear {
             activeClipEnd = nil
+            if isStoryItem { audioManager.stopAudio() }
         }
     }
 
+    // MARK: Story source
+
+    @ViewBuilder
+    private var storySourceControls: some View {
+        switch storyStatus {
+        case .unavailable:
+            Label("Source unavailable", systemImage: "exclamationmark.triangle")
+                .foregroundStyle(.secondary)
+        case .updated(let revision):
+            VStack(alignment: .leading, spacing: 8) {
+                Label("Updated in story", systemImage: "arrow.triangle.2.circlepath")
+                    .foregroundStyle(.orange)
+                Text(revision.target)
+                if let native = revision.native { Text(native).foregroundStyle(.secondary) }
+                Button("Accept New Text") { accept(revision) }
+                    .buttonStyle(.bordered)
+            }
+            openInStoryButton
+        case .current:
+            openInStoryButton
+        case nil:
+            EmptyView()
+        }
+    }
+
+    @ViewBuilder
+    private var openInStoryButton: some View {
+        if case .story(let story) = storyLoad, let reference = word.sourceReference {
+            Button {
+                readerTarget = StoryReaderTarget(story: story, unitID: reference.textUnitID)
+            } label: {
+                Label("Open in Story", systemImage: "book")
+            }
+        }
+    }
+
+    /// Reads the current package. An unchanged or moved unit keeps the item, a changed one waits for the
+    /// learner, and a missing one leaves the snapshot alone.
+    private func loadStorySource() async {
+        guard isStoryItem, let reference = word.sourceReference else { return }
+        let items = PublishedStorySavedItems(library: library, userID: authManager.currentUser, context: modelContext)
+        let load = await items.load(sourceID: word.sourceId)
+        guard !Task.isCancelled else { return }
+        storyLoad = load
+        guard case .story(let story) = load,
+              case .current = PublishedStoryStudyItems.status(of: reference, isSentence: word.isStorySentence, in: story),
+              let unit = PublishedStoryStudyItems.unit(for: reference, in: story) else { return }
+        if word.relocate(to: unit, in: story) { try? modelContext.save() }
+        storyFiles = await items.prepare([word], in: story)[word.id] ?? .init()
+    }
+
+    private func accept(_ revision: PublishedStoryStudyItems.Revision) {
+        word.accept(revision)
+        try? modelContext.save()
+        Task { await loadStorySource() }
+    }
+
+    private func playStoryClip(named file: String?, text: String) -> Bool {
+        guard isStoryItem, storyStatus != .unavailable, let file,
+              audioManager.audioExists(named: file, folderName: PublishedStorySavedItems.folderName) else { return false }
+        audioManager.playAudio(
+            named: file,
+            folderName: PublishedStorySavedItems.folderName,
+            text: text,
+            language: language,
+            useFallback: true
+        )
+        return true
+    }
+
     private func playWordAudio() {
+        if playStoryClip(named: word.isStorySentence ? storyFiles.sentenceAudio : storyFiles.wordAudio, text: word.word) {
+            return
+        }
         if let audioWordFile = word.audioWordFile,
            audioManager.audioExists(named: audioWordFile, folderName: word.deckFolderName) {
             audioManager.playAudio(
@@ -392,6 +544,9 @@ private struct SavedStudyWordDetailView: View {
     }
 
     private func playContextAudio(_ sentence: String) {
+        if playStoryClip(named: storyFiles.sentenceAudio, text: sentence) {
+            return
+        }
         if playSourceClipIfAvailable() {
             return
         }
@@ -419,7 +574,7 @@ private struct SavedStudyWordDetailView: View {
             playStreamClip(url: url, bounds: bounds)
             return true
         case .story:
-            guard let bounds = sourceClipBounds, let url = storySourceURL else { return false }
+            guard word.sourceReference == nil, let bounds = sourceClipBounds, let url = storySourceURL else { return false }
             playStreamClip(url: url, bounds: bounds)
             return true
         case .youtube:

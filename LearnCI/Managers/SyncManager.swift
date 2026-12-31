@@ -587,37 +587,9 @@ struct CoachingCheckInDTO: Codable {
         )
         let unSynced = try context.fetch(descriptor)
         guard !unSynced.isEmpty else { return }
-        guard let uid = UUID(uuidString: userID) else { return }
+        guard UUID(uuidString: userID) != nil else { return }
 
-        let dtos = unSynced.map { word in
-            SavedStudyWordDTO(
-                id: word.id,
-                user_id: uid,
-                word: word.word,
-                normalized_word: word.normalizedWord,
-                lemma: word.lemma,
-                translation: word.translation,
-                sentence_target: word.sentenceTarget,
-                sentence_native: word.sentenceNative,
-                language_code: word.languageCode,
-                level: word.level,
-                part_of_speech: word.partOfSpeech,
-                verb_tense: word.verbTense,
-                grammar_notes: word.grammarNotes,
-                source_type: word.sourceTypeRaw,
-                source_id: word.sourceId,
-                source_title: word.sourceTitle,
-                source_url: word.sourceUrl,
-                block_index: word.blockIndex,
-                media_start: word.mediaStart,
-                media_end: word.mediaEnd,
-                audio_word_file: word.audioWordFile,
-                audio_sentence_file: word.audioSentenceFile,
-                deck_folder_name: word.deckFolderName,
-                created_at: word.createdAt,
-                updated_at: word.updatedAt
-            )
-        }
+        let dtos = unSynced.map(SavedStudyWordDTO.init(word:))
 
         try await authManager.supabase.from("saved_study_words")
             .upsert(dtos, onConflict: "id")
@@ -654,29 +626,7 @@ struct CoachingCheckInDTO: Codable {
             if let existing = localWords.first(where: { $0.id == dto.id }) {
                 apply(dto: dto, to: existing)
             } else {
-                let capture = SavedStudyWordCapture(
-                    userID: userID,
-                    word: dto.word,
-                    translation: dto.translation,
-                    lemma: dto.lemma,
-                    sentenceTarget: dto.sentence_target,
-                    sentenceNative: dto.sentence_native,
-                    languageCode: dto.language_code,
-                    level: dto.level,
-                    partOfSpeech: dto.part_of_speech,
-                    verbTense: dto.verb_tense,
-                    grammarNotes: dto.grammar_notes,
-                    sourceType: SavedStudyWordSourceType(rawValue: dto.source_type) ?? .other,
-                    sourceId: dto.source_id,
-                    sourceTitle: dto.source_title,
-                    sourceUrl: dto.source_url,
-                    blockIndex: dto.block_index,
-                    mediaStart: dto.media_start,
-                    mediaEnd: dto.media_end,
-                    audioWordFile: dto.audio_word_file,
-                    audioSentenceFile: dto.audio_sentence_file,
-                    deckFolderName: dto.deck_folder_name
-                )
+                let capture = dto.capture(userID: userID)
                 let word = SavedStudyWord(id: dto.id, capture: capture, createdAt: dto.created_at)
                 word.updatedAt = dto.updated_at
                 word.isSynced = true
@@ -709,6 +659,7 @@ struct CoachingCheckInDTO: Codable {
         word.audioWordFile = dto.audio_word_file
         word.audioSentenceFile = dto.audio_sentence_file
         word.deckFolderName = dto.deck_folder_name
+        word.sourceReference = dto.source_reference
         word.createdAt = dto.created_at
         word.updatedAt = dto.updated_at
         word.isSynced = true
@@ -1211,8 +1162,69 @@ struct SavedStudyWordDTO: Codable {
     let audio_word_file: String?
     let audio_sentence_file: String?
     let deck_folder_name: String?
+    let source_reference: LearningCardSourceReference?
     let created_at: Date
     let updated_at: Date
+}
+
+extension SavedStudyWordDTO {
+    init(word: SavedStudyWord) {
+        self.init(
+            id: word.id,
+            user_id: UUID(uuidString: word.userID) ?? UUID(),
+            word: word.word,
+            normalized_word: word.normalizedWord,
+            lemma: word.lemma,
+            translation: word.translation,
+            sentence_target: word.sentenceTarget,
+            sentence_native: word.sentenceNative,
+            language_code: word.languageCode,
+            level: word.level,
+            part_of_speech: word.partOfSpeech,
+            verb_tense: word.verbTense,
+            grammar_notes: word.grammarNotes,
+            source_type: word.sourceTypeRaw,
+            source_id: word.sourceId,
+            source_title: word.sourceTitle,
+            source_url: word.sourceUrl,
+            block_index: word.blockIndex,
+            media_start: word.mediaStart,
+            media_end: word.mediaEnd,
+            audio_word_file: word.audioWordFile,
+            audio_sentence_file: word.audioSentenceFile,
+            deck_folder_name: word.deckFolderName,
+            source_reference: word.sourceReference,
+            created_at: word.createdAt,
+            updated_at: word.updatedAt
+        )
+    }
+
+    func capture(userID: String) -> SavedStudyWordCapture {
+        SavedStudyWordCapture(
+            userID: userID,
+            word: word,
+            translation: translation,
+            lemma: lemma,
+            sentenceTarget: sentence_target,
+            sentenceNative: sentence_native,
+            languageCode: language_code,
+            level: level,
+            partOfSpeech: part_of_speech,
+            verbTense: verb_tense,
+            grammarNotes: grammar_notes,
+            sourceType: SavedStudyWordSourceType(rawValue: source_type) ?? .other,
+            sourceId: source_id,
+            sourceTitle: source_title,
+            sourceUrl: source_url,
+            blockIndex: block_index,
+            mediaStart: media_start,
+            mediaEnd: media_end,
+            audioWordFile: audio_word_file,
+            audioSentenceFile: audio_sentence_file,
+            deckFolderName: deck_folder_name,
+            sourceReference: source_reference
+        )
+    }
 }
 
 struct PodcastShowDTO: Codable {

@@ -9,7 +9,8 @@
 - 🟨 **Epic ab00bc-0001** — Published Story V1 on iOS (1/2 Stories complete)
   - Next: **Story ab00bc-1.2** — Chapter Comprehension Quizzes
 - 🟨 **Epic ab00bc-0002** — Flashcards & Review (1/3 Stories complete)
-  - Next: **Story ab00bc-2.2** — Save Words & Sentences from Stories
+  - 🟧 **Story ab00bc-2.2** (awaiting verification): Save Words & Sentences from Stories
+  - Next: **Story ab00bc-2.3** — Spaced Review Schedule
 
 ## Rollup
 

@@ -25,14 +25,12 @@ struct LearningCardFrontView: View {
         VStack(spacing: 15) {
             HStack {
                 Spacer()
-                if !card.isStoryCard {
-                    SaveForStudyControl(
-                        isSaved: isSavedForStudy,
-                        style: .borderedLabel,
-                        action: { toggleCardForStudy() }
-                    )
-                    .disabled(authManager.currentUser == nil)
-                }
+                SaveForStudyControl(
+                    isSaved: isSavedForStudy,
+                    style: .borderedLabel,
+                    action: { toggleCardForStudy() }
+                )
+                .disabled(authManager.currentUser == nil)
             }
 
             // Visual Media (Image or Video)
@@ -222,8 +220,23 @@ struct LearningCardFrontView: View {
         .id(card.id) 
     }
 
+    /// A story card saves exactly what the reader saves for the same word.
+    private func storyCapture(sourceTitle: String) -> SavedStudyWordCapture? {
+        guard card.isStoryCard, let userID = authManager.currentUser else { return nil }
+        return PublishedStoryStudyItems.capture(card: card, deck: deck, sourceTitle: sourceTitle, userID: userID)
+    }
+
+    private var storyTitle: String {
+        guard let id = card.sourceReference.flatMap({ UUID(uuidString: $0.publishedStoryID) }) else { return deck.title }
+        let descriptor = FetchDescriptor<PublishedStorySummary>(predicate: #Predicate { $0.id == id })
+        return (try? modelContext.fetch(descriptor).first?.title) ?? deck.title
+    }
+
     private var isSavedForStudy: Bool {
         guard let userID = authManager.currentUser else { return false }
+        if card.isStoryCard {
+            return storyCapture(sourceTitle: deck.title).map { savedStudyWordManager.isSaved(capture: $0, in: modelContext) } ?? false
+        }
         return savedStudyWordManager.isSaved(
             word: card.wordTarget,
             userID: userID,
@@ -236,6 +249,11 @@ struct LearningCardFrontView: View {
 
     private func toggleCardForStudy() {
         guard let userID = authManager.currentUser else { return }
+        if card.isStoryCard {
+            guard let capture = storyCapture(sourceTitle: storyTitle) else { return }
+            savedStudyWordManager.toggleSave(capture: capture, in: modelContext, enrich: false)
+            return
+        }
         let capture = SavedStudyWordCapture(
             userID: userID,
             word: card.wordTarget,

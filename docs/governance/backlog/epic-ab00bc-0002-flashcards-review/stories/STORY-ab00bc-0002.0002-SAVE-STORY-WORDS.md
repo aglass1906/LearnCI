@@ -3,7 +3,7 @@ id: "STORY-ab00bc-0002.0002"
 epic_id: "EPIC-ab00bc-0002"
 title: "Save Words & Sentences from Stories"
 type: "story-spec"
-status: "planned"
+status: "in_review"
 surfaces:
   - ios
 parent_epic: "docs/governance/backlog/epic-ab00bc-0002-flashcards-review/EPIC-ab00bc-0002-FLASHCARDS-REVIEW.md"
@@ -11,12 +11,15 @@ origin_workspace_id: "ab00bc"
 release: "R1"
 depends_on:
   - STORY-ab00bc-2.1
+branch: "claude/story-ab00bc-2-2-save-words-sentences-from-storie"
+target_branch: "main"
+review_url: ""
 ---
 
 # Story ab00bc-2.2 — Save Words & Sentences from Stories
 
 > **Parent Epic:** [Epic ab00bc-2 — Flashcards & Review](../EPIC-ab00bc-0002-FLASHCARDS-REVIEW.md)  
-> **Status:** 🟦 Planned  
+> **Status:** 🟧 In Review<br>
 > **Living Tracker:** [`docs/governance/STATUS.md`](../../../STATUS.md)
 
 ---
@@ -76,25 +79,29 @@ As a LearnCI learner on iOS, I want to save words and sentences while reading a 
 > *Required for any functional, visual, or interactive change. Write an operator walkthrough of shipped behavior. `./govern.py set-story-status --story X.Y --status in_review` requires concrete Action and Expected Outcome steps. Operator verification enters Close-out; completion is separately gated by `./govern.py complete-story` after integration and successful final checks.*
 
 ### Prerequisites
-- A signed-in test account on a local test Backend with one story with vocabulary and recorded audio, and a second story whose saved word came from a text unit that has since been removed. Before review, the implementing agent fills in the exact titles.
-- A Debug build in the simulator connected to that Backend.
+- The implementing agent leaves a disposable local Supabase stack running (API `http://127.0.0.1:59421`) with a learner account `learner22@example.test`; its password is in `/tmp/learnci-ios-2-2/creds` (outside the repo). Start it with `supabase start --workdir /tmp/learnci-ios-2-2/stack -x studio,imgproxy,edge-runtime,vector,logflare,mailpit,supavisor` and stop it with `supabase stop --workdir /tmp/learnci-ios-2-2/stack`.
+- The stack holds two stories: **SAVE A: El Libro del Fin de Semana** (vocabulary and recorded audio) and **SAVE B: La Pista Perdida**. The account already has one saved word, "pista", from SAVE B, whose text unit no longer exists in that story.
+- A Debug build in the simulator bundled with that Backend: `xcodebuild build -project LearnCI.xcodeproj -scheme LearnCI -destination 'platform=iOS Simulator,name=iPhone 17' -derivedDataPath /tmp/learnci-ios-2-2/dd BACKEND_ENVIRONMENTS_FILE=/tmp/learnci-ios-2-2/BackendEnvironments.json`, then install and launch `/tmp/learnci-ios-2-2/dd/Build/Products/Debug-iphonesimulator/LearnCI.app`. Sign in with the learner account; if onboarding appears, complete it with any name.
 
 ### Step-by-Step Verification Flow
 1. **Save a word**:
-   - **Action**: Tap **Input**, then **Stories**, then the first story, tap **Read**, tap a highlighted word, and save it.
-   - **Expected Outcome**: The lookup sheet shows the translation and the save control changes to saved.
+   - **Action**: Tap **Input**, then **Stories**, then **SAVE A: El Libro del Fin de Semana**, tap **Read**, open **The Hidden Clue** from the contents button, scroll to "Lira sugirió que deben mirar más profundo en el libro…", tap the underlined word "libro", and tap **Mark for study**.
+   - **Expected Outcome**: The lookup sheet shows "libro", noun, "book"; the button changes to **Saved for study** and the word turns orange in the text.
 2. **Save a sentence**:
-   - **Action**: Close the sheet and save a sentence from the reader.
-   - **Expected Outcome**: That sentence is marked as saved.
+   - **Action**: Tap **Done**. In the "Feeling the Pressure" paragraph tap the star, then choose "Nico se sintió presionado…".
+   - **Expected Outcome**: The star fills in orange; the menu marks that sentence as saved.
 3. **Find the saved items**:
-   - **Action**: Go to **Learn**, tap **Saved Study Words**, and tap **Stories**.
-   - **Expected Outcome**: Both items appear.
+   - **Action**: Go to **Learn**, scroll to **Saved Study Words**, tap it, and tap **Stories**.
+   - **Expected Outcome**: The sentence and "libro" appear, with the seeded "pista".
 4. **Return to the story**:
-   - **Action**: Open the saved word, play its audio, and tap **Open in Story**.
-   - **Expected Outcome**: The recorded clip plays and the reader opens at that sentence.
+   - **Action**: Open "libro", tap the speaker beside the sentence to play its audio, scroll to **Source**, and tap **Open in Story**.
+   - **Expected Outcome**: The recorded clip plays and the reader opens on that sentence, highlighted.
 5. **Check a removed source**:
-   - **Action**: Go back and open the word saved from the second story.
-   - **Expected Outcome**: The saved text is still shown, the source is marked unavailable, and **Open in Story** is absent.
+   - **Action**: Close the reader, go back and open "pista".
+   - **Expected Outcome**: The saved text and translation are shown, the source reads "Source unavailable", and **Open in Story** is absent.
+6. **Review**:
+   - **Action**: Go back and tap **Review 3 Words**, tap **Next** twice (or **Use Defaults**), tap **Start**.
+   - **Expected Outcome**: Cards show the word, image and sentence audio for story items; the save star on a saved item shows as saved.
 
 ### Operator Sign-Off
 - [ ] **Human Verification Verified By**: `[Operator Name / Handle]`
@@ -106,9 +113,9 @@ As a LearnCI learner on iOS, I want to save words and sentences while reading a 
 ## 6. Delivery & Evidence
 > *Written before setting `status: in_review`. Commits reference this Story with a `Story: X.Y` trailer; the commit list is derived from `git log`, never pasted here. Integrated completion evidence is recorded separately after operator verification.*
 
-- **What shipped**: [Behavior, contracts, and files delivered, in a few lines]
-- **Gates passed**: [Acceptance gates from Section 4 and how each was satisfied]
-- **Test evidence**: [Commands run and their results]
-- **Test plan vs actual**: [Each Section 5 step that changed during implementation and why, or "No changes"]
-- **Known gaps / deferred**: [Anything intentionally left out, or "None"]
+- **What shipped**: Words and sentences saved from a story reader or a story flashcard carry a source reference (story row, language, chapter, scene, text unit, content hash, token or vocabulary, spoken unit) plus a text snapshot. The reader underlines words with vocabulary and opens `WordLookupSheet`; saved items show in **Saved Study Words**, play their clip and image from the current package, open the story at the sentence, offer to accept updated text, and show "Source unavailable" when the unit is gone. Review decks include story items. `SavedStudyWordDTO.source_reference` syncs the reference; the Backend migration is `20261231120000_add_source_reference_to_saved_study_words.sql` in `LearnCI_Backend`. Main files: `SavedStudyWord.swift`, `PublishedStoryStudyItems.swift`, `PublishedStorySavedItems.swift`, `PublishedStoryAdapter.swift`, `PublishedStoryReaderView.swift`, `SavedStudyWordsView.swift`, `LearningCardFrontView.swift`, `SyncManager.swift`. Architecture `02-FLASHCARDS-REVIEW.md` and `data-sync.md` updated. Compatibility: follows `pre-release`; the one exception is that legacy story-word clips (`sourceUrl`, no reference) keep their old path.
+- **Gates passed**: Section 3 tasks 2.2.1–2.2.9 implemented. Save from reader and card produce the same item (test). Dedupe keeps earlier context (test). Reference never resolves to another unit, story or language (test). No AI enrichment for story saves (test). Sentence keyed by unit, so long text is safe (test). Reference survives a fresh fetch and a sync round trip (tests). Walkthrough steps 1–6 run on the simulator against the local stack.
+- **Test evidence**: `./scripts/sync-contracts.sh` ok; `xcodebuild test -only-testing:LearnCITests` → 84 tests, 0 failures (21 new in `PublishedStorySavedItemTests`); simulator walkthrough on iPhone 17; `./govern.py lint-docs` run after the final edit.
+- **Test plan vs actual**: Step 1 now names the underlined word, the chapter to open and the lookup button label; step 6 (review deck) was added; prerequisites now name the stories, the account and the stack commands.
+- **Known gaps / deferred**: The migration is not applied to production and is uncommitted in `LearnCI_Backend`. "Updated in story" shows only in the detail view, not list rows, and the clip is hidden until updated text is accepted (the accept flow is covered by unit tests, not walked on device). Story-card saves have no part of speech. The legacy story-word clip path remains for items without a reference.
 - **Reviewed revision**: [Recorded by operator verification]

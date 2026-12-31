@@ -23,7 +23,7 @@ final class SavedStudyWordManager {
         let trimmedWord = capture.word.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmedWord.isEmpty else { return nil }
 
-        let normalized = SavedStudyWord.normalize(trimmedWord)
+        let normalized = capture.normalizedKey
         let userID = capture.userID
         let languageCode = capture.languageCode
         let sourceTypeRaw = capture.sourceType.rawValue
@@ -69,27 +69,31 @@ final class SavedStudyWordManager {
         let trimmedWord = capture.word.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmedWord.isEmpty else { return false }
 
-        if isSaved(
-            word: trimmedWord,
+        if let existing = findSaved(
+            normalized: capture.normalizedKey,
             userID: capture.userID,
             languageCode: capture.languageCode,
             sourceType: capture.sourceType,
             sourceId: capture.sourceId,
             in: context
         ) {
-            remove(
-                word: trimmedWord,
-                userID: capture.userID,
-                languageCode: capture.languageCode,
-                sourceType: capture.sourceType,
-                sourceId: capture.sourceId,
-                in: context
-            )
+            delete(existing, in: context)
             return false
         }
 
         save(capture: capture, in: context, enrich: enrich)
         return true
+    }
+
+    func isSaved(capture: SavedStudyWordCapture, in context: ModelContext) -> Bool {
+        findSaved(
+            normalized: capture.normalizedKey,
+            userID: capture.userID,
+            languageCode: capture.languageCode,
+            sourceType: capture.sourceType,
+            sourceId: capture.sourceId,
+            in: context
+        ) != nil
     }
 
     func isSaved(
@@ -101,7 +105,7 @@ final class SavedStudyWordManager {
         in context: ModelContext
     ) -> Bool {
         findSaved(
-            word: word,
+            normalized: SavedStudyWord.normalize(word),
             userID: userID,
             languageCode: languageCode,
             sourceType: sourceType,
@@ -119,7 +123,7 @@ final class SavedStudyWordManager {
         in context: ModelContext
     ) {
         guard let existing = findSaved(
-            word: word,
+            normalized: SavedStudyWord.normalize(word),
             userID: userID,
             languageCode: languageCode,
             sourceType: sourceType,
@@ -138,14 +142,13 @@ final class SavedStudyWordManager {
     }
 
     private func findSaved(
-        word: String,
+        normalized: String,
         userID: String,
         languageCode: String,
         sourceType: SavedStudyWordSourceType,
         sourceId: String,
         in context: ModelContext
     ) -> SavedStudyWord? {
-        let normalized = SavedStudyWord.normalize(word)
         let sourceTypeRaw = sourceType.rawValue
         let descriptor = FetchDescriptor<SavedStudyWord>(
             predicate: #Predicate {
@@ -208,7 +211,7 @@ final class SavedStudyWordManager {
         )
         guard let word = try? context.fetch(descriptor).first else { return }
 
-        let dto = makeDTO(from: word)
+        let dto = SavedStudyWordDTO(word: word)
         do {
             try await authManager.supabase.from("saved_study_words")
                 .upsert(dto, onConflict: "id")
@@ -233,36 +236,6 @@ final class SavedStudyWordManager {
             if isMissingTableError(error) { return }
             Logger.error("Saved study word delete failed for \(wordID): \(error.localizedDescription)", category: .general)
         }
-    }
-
-    private func makeDTO(from word: SavedStudyWord) -> SavedStudyWordDTO {
-        SavedStudyWordDTO(
-            id: word.id,
-            user_id: UUID(uuidString: word.userID) ?? UUID(),
-            word: word.word,
-            normalized_word: word.normalizedWord,
-            lemma: word.lemma,
-            translation: word.translation,
-            sentence_target: word.sentenceTarget,
-            sentence_native: word.sentenceNative,
-            language_code: word.languageCode,
-            level: word.level,
-            part_of_speech: word.partOfSpeech,
-            verb_tense: word.verbTense,
-            grammar_notes: word.grammarNotes,
-            source_type: word.sourceTypeRaw,
-            source_id: word.sourceId,
-            source_title: word.sourceTitle,
-            source_url: word.sourceUrl,
-            block_index: word.blockIndex,
-            media_start: word.mediaStart,
-            media_end: word.mediaEnd,
-            audio_word_file: word.audioWordFile,
-            audio_sentence_file: word.audioSentenceFile,
-            deck_folder_name: word.deckFolderName,
-            created_at: word.createdAt,
-            updated_at: word.updatedAt
-        )
     }
 
     private func isMissingTableError(_ error: Error) -> Bool {

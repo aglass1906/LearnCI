@@ -55,6 +55,12 @@ nonisolated final class PublishedStoryAdapter: Sendable {
         let paragraphs: [Paragraph]
     }
 
+    /// A published vocabulary entry together with the token occurrence that links it to the text.
+    struct WordMatch: Equatable, Sendable {
+        let entry: V1.VocabularyEntry
+        let occurrence: V1.VocabularyOccurrence
+    }
+
     let rowID: UUID
     let package: V1.Package
     let chapters: [V1.Chapter]
@@ -69,6 +75,7 @@ nonisolated final class PublishedStoryAdapter: Sendable {
     private let clipsByUnit: [String: V1.SpokenUnit]
     private let assetsByID: [String: V1.AudioAsset]
     private let panelsByScene: [String: [V1.Panel]]
+    private let vocabularyByToken: [String: [String: WordMatch]]
 
     var metadata: V1.StoryMetadata { package.metadata }
     var targetLanguage: String { package.metadata.targetLanguage }
@@ -145,6 +152,16 @@ nonisolated final class PublishedStoryAdapter: Sendable {
             unitsByScene[unit.sceneID, default: []].append(resolved)
         }
         self.unitsByID = unitsByID
+
+        var words: [String: [String: WordMatch]] = [:]
+        for entry in package.learningManifest.vocabulary where entry.languageCode == target {
+            for occurrence in entry.occurrences where unitsByID[occurrence.textUnitID] != nil {
+                if words[occurrence.textUnitID]?[occurrence.tokenID] == nil {
+                    words[occurrence.textUnitID, default: [:]][occurrence.tokenID] = WordMatch(entry: entry, occurrence: occurrence)
+                }
+            }
+        }
+        vocabularyByToken = words
 
         var panels: [String: [V1.Panel]] = [:]
         for page in package.layout.geometry.pages {
@@ -229,6 +246,10 @@ nonisolated final class PublishedStoryAdapter: Sendable {
     func units(inScene id: String) -> [Unit] { pages.filter { $0.sceneID == id }.flatMap(\.units) }
     func panels(inScene id: String) -> [V1.Panel] { panelsByScene[id] ?? [] }
     func clip(forUnit id: String) -> V1.SpokenUnit? { clipsByUnit[id] }
+
+    /// The tokens of a unit that have a published vocabulary entry. Only these words are tappable.
+    func words(inUnit id: String) -> [String: WordMatch] { vocabularyByToken[id] ?? [:] }
+    func word(forToken tokenID: String, inUnit unitID: String) -> WordMatch? { vocabularyByToken[unitID]?[tokenID] }
     func spokenUnit(_ id: String) -> V1.SpokenUnit? {
         package.audioManifest.spokenUnits.first { $0.id == id && $0.languageCode == targetLanguage }
     }

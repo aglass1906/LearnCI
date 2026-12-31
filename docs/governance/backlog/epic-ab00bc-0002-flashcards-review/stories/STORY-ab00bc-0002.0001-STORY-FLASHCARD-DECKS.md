@@ -3,7 +3,7 @@ id: "STORY-ab00bc-0002.0001"
 epic_id: "EPIC-ab00bc-0002"
 title: "Story Flashcard Decks"
 type: "story-spec"
-status: "in_review"
+status: "completed"
 surfaces:
   - ios
 parent_epic: "docs/governance/backlog/epic-ab00bc-0002-flashcards-review/EPIC-ab00bc-0002-FLASHCARDS-REVIEW.md"
@@ -16,7 +16,7 @@ depends_on:
 # Story ab00bc-2.1 — Story Flashcard Decks
 
 > **Parent Epic:** [Epic ab00bc-2 — Flashcards & Review](../EPIC-ab00bc-0002-FLASHCARDS-REVIEW.md)  
-> **Status:** 🟧 In Review<br>
+> **Status:** ✅ Completed  
 > **Living Tracker:** [`docs/governance/STATUS.md`](../../../STATUS.md)
 
 ---
@@ -77,31 +77,38 @@ As a LearnCI learner on iOS, I want to study flashcards made from a story's voca
 > *Required for any functional, visual, or interactive change. Write an operator walkthrough of shipped behavior. `./govern.py set-story-status --story X.Y --status in_review` requires concrete Action and Expected Outcome steps. Operator verification enters Close-out; completion is separately gated by `./govern.py complete-story` after integration and successful final checks.*
 
 ### Prerequisites
-- The **LearnCI Story 1.1** simulator is open in Device Hub, running a Debug build connected to the local TEST Backend at `127.0.0.1:57321`. The implementing agent leaves both running. If the app is relaunched from the Home Screen icon, it can leave TEST; reopen it through that Debug launch so the header shows **TEST**.
-- If the app is on the sign-in screen, tap **Use Password Instead** and sign in as the test learner. The header then shows **Learner Tester**.
-- The Backend holds **what a fun weekend** (Story Book, Spanish, A2, with vocabulary, images, and recorded audio with word timings) and **A Quiet Day** (Story Book, Spanish, with no vocabulary). The library currently lists **A Quiet Day** above **what a fun weekend**.
+- Use the already-open **LearnCI Story 1.1** simulator. The header should show **Learner Tester** and **TEST**.
+- If the sign-in screen is showing, tap **Use Password Instead** and sign in as the test learner. After sign-in the header shows **Learner Tester**.
+- The library lists **A Quiet Day** above **what a fun weekend**. Other seeded titles such as **Le Marché** and **Broken Package** may also appear.
 
 ### Step-by-Step Verification Flow
 1. **Choose a deck**:
    - **Action**: Tap **Input**, then **Stories**, then **what a fun weekend**, then tap **Flashcards**.
-   - **Expected Outcome**: The overview shows **Read**, **Listen**, and **Flashcards**. The chooser lists **Whole Story** with 3 cards, **Gathering at the Library** with 2 cards, **The Hidden Clue** with 2 cards, and **Unraveling the Mystery** with 3 cards.
+   - **Expected Outcome**: The overview shows **Read**, **Listen**, and **Flashcards**. The chooser lists **Whole Story** with 3 cards, **Gathering at the Library** with 2 cards, **The Hidden Clue** with 2 cards, and **Unraveling the Mystery** with 3 cards. Whole Story has 3 cards because the 7 vocabulary entries merge into the lemmas **libro**, **baile**, and **fin de semana**.
 2. **Start studying**:
-   - **Action**: Tap **Whole Story**, then **Use Game Defaults**, then **Start Study**. If the scene image is blurred, tap **Show Image**.
-   - **Expected Outcome**: Session Options and the summary show 3 cards. The session shows **0 / 3 cards**. The first card shows one of **libro**, **baile**, or **fin de semana**, with a Spanish sentence and a story image. Recorded word and sentence audio plays.
+   - **Action**: Tap **Whole Story**. If a download screen appears, wait for it to finish. On **Session Options**, scroll if needed and tap **Use Game Defaults**. On **Review**, tap **Start** or **Start Study**. If the scene image is blurred, tap **Show Image**. Tap the speaker beside the word, then tap **Play Sentence**.
+   - **Expected Outcome**: Session Options shows **3 cards** and **Max 3 cards available**. Review shows **15 min · 3 cards**. The session shows **1 of 3** and **0 / 3 cards**. The first card shows one of these fronts, with no save control:
+     - **libro** — *Kaito vio el libro antiguo de ritmos entre los estantes polvorientos.*
+     - **baile** — *El libro estaba lleno de viejos ritmos y notas de baile.*
+     - **fin de semana** — *El fin de semana fue verdaderamente divertido para ellos.*
+     A story image appears after **Show Image**. The speaker and **Play Sentence** play recorded Spanish audio.
 3. **Check the translation**:
    - **Action**: Tap the card.
-   - **Expected Outcome**: The back shows the English word and the English sentence meaning of the card from step 2.
+   - **Expected Outcome**: The back shows **Meaning:** and **Sentence Meaning:** for the card from step 2:
+     - **libro** — **book** — *Kaito saw the Antique Book of Rhythms among the dusty shelves.*
+     - **baile** — **dance** — *The book was full of old rhythms and dance notes.*
+     - **fin de semana** — **weekend** — *The weekend was truly fun for them.*
 4. **Finish**:
-   - **Action**: Tap **Easy** on each card.
-   - **Expected Outcome**: **Session Complete!** appears after the three cards.
+   - **Action**: Tap **Easy** on each of the three cards.
+   - **Expected Outcome**: **Session Complete!** appears after the third **Easy**, with **3** cards learned.
 5. **Check a story without vocabulary**:
-   - **Action**: Tap **Return to Deck**, tap the back arrow until the library is showing, then open **A Quiet Day**.
-   - **Expected Outcome**: The overview has **Read** and **Listen**, and no **Flashcards** action.
+   - **Action**: Tap **Return to Deck**. That returns to the **what a fun weekend** overview. Tap the back chevron at the top left, then open **A Quiet Day**.
+   - **Expected Outcome**: The overview has **Read** and **Listen**, and no **Flashcards** action. The cover may still show the weekend artwork.
 
 ### Operator Sign-Off
-- [ ] **Human Verification Verified By**: `[Operator Name / Handle]`
-- [ ] **Verification Date**: `YYYY-MM-DD`
-- [ ] **Outcome**: Pass / Needs Revision
+- [x] **Human Verification Verified By**: `Alan Glass`
+- [x] **Verification Date**: `2026-12-31`
+- [x] **Outcome**: Pass
 
 ---
 
@@ -118,10 +125,36 @@ As a LearnCI learner on iOS, I want to study flashcards made from a story's voca
   - `xcodebuild test -project LearnCI.xcodeproj -scheme LearnCI -destination 'platform=iOS Simulator,name=iPhone 17' -only-testing:LearnCITests`: 63 tests, 0 failures, including the 13 `PublishedStoryFlashcardTests`. No-vocabulary, no-audio, failed media download, and L0 deck building are covered there.
   - Simulator walkthrough on **LearnCI Story 1.1** against the local TEST Backend: overview **Flashcards**, chapter counts, Whole Story session of 3 cards, card image and recorded audio, translation, **Session Complete!**, and **A Quiet Day** with no **Flashcards**.
   - After the card-goal clamp, Session Options, the summary, and the live session all showed 3 cards.
-- **Test plan vs actual**: Step 2 originally required the first card to be **libro**. Smart Queue can start on any of the three lemmas, so the step now accepts **libro**, **baile**, or **fin de semana**, and asks that setup and the session show 3 cards. Step 3 now checks the English meaning of whichever card appeared. Prerequisites name Device Hub, **Learner Tester**, the Home Screen relaunch caveat, and the two seeded titles.
+  - Operator-verification re-walk on **LearnCI Story 1.1**: Input → Stories → **what a fun weekend** → **Flashcards**, Whole Story 3 cards, recorded Spanish audio, **libro** / **book** translation, **Session Complete!** with **3** cards learned, and **A Quiet Day** with **Read** and **Listen** only.
+- **Test plan vs actual**: Prerequisites now ask only that the already-open simulator show **Learner Tester** and **TEST**, and that the operator sign in only if the sign-in screen appears; the Home Screen Debug-launch note was removed because that setup is already done. Step 1 now explains that Whole Story has 3 cards because 7 vocabulary entries merge into 3 lemmas. Step 2 now names the download wait, scrolling to **Use Game Defaults**, the Review **Start** and **Start Study** controls, the speaker and **Play Sentence** buttons, the hidden save control, and the exact Spanish sentence for each lemma. Step 3 now lists the exact **Meaning:** and **Sentence Meaning:** labels plus the English meaning and sentence for each lemma. Step 4 now says **Session Complete!** appears after the third **Easy**, with 3 cards learned. Step 5 now says **Return to Deck** lands on the **what a fun weekend** overview, then the operator taps the top-left back chevron, and **A Quiet Day** may still show the weekend cover.
 - **Known gaps / deferred**:
   - Saved words, long-term scheduling, games, listing story decks in **Input → Flashcards**, and limiting cards to scenes already read are left to later Stories.
   - The review summary still labels the session grading style **Quiz** even though the default Smart Queue uses SRS grading.
   - The local Backend and simulator were left running for verification.
 - **Next story guidance**: Story ab00bc-2.2 should add story-aware saving using `LearningCard.sourceReference`, and can restore the save control on story cards.
-- **Reviewed revision**: [Recorded by operator verification]
+
+- **Reviewed revision**: `42827650284ba117b9cc6b47b17c58dd6169392e`
+
+### Integration Evidence
+- Reviewed revision: `42827650284ba117b9cc6b47b17c58dd6169392e`
+- Integration mode: `ancestry`
+- Integration commit: `42827650284ba117b9cc6b47b17c58dd6169392e` on `main` (target resolved from Project default)
+- Integration evidence: Reviewed revision is an ancestor of the integration commit.
+- Final checks: `xcodebuild test -quiet -project LearnCI.xcodeproj -scheme LearnCI -destination 'platform=iOS Simulator,name=iPhone 17' -only-testing:LearnCITests -resultBundlePath /tmp/learnci-closeout-2-1.xcresult` — passed: nTrack]) {
+115 |         availableTracks = tracks.sorted(by: Self.compareTracks)
+    |                                             `- warning: call to main actor-isolated static method 'compareTracks' in a synchronous nonisolated context [#ActorIsolatedCall]
+116 | 
+117 |         if let selectedTrackID, !availableTracks.contains(where: { $0.id == selectedTrackID }) {
+    :
+267 |     }
+268 | 
+269 |     private static func compareTracks(_ lhs: YouTubeCaptionTrack, _ rhs: YouTubeCaptionTrack) -> Bool {
+    |                         `- note: calls to static method 'compareTracks' from outside of its actor context are implicitly asynchronous
+270 |         if lhs.isDefault != rhs.isDefault {
+271 |             return lhs.isDefault && !rhs.isDefault
+
+[#ActorIsolatedCall]: <https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call>
+[#VariableNeverMutated]: <https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated>
+note: Run script build phase 'Bundle Backend Environments' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'LearnCI' from project 'LearnCI')
+Testing started
+- Merge authorization: Alan Glass

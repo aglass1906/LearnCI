@@ -8,8 +8,7 @@
 
 - 🟨 **Epic ab00bc-0001** — Published Story V1 on iOS (1/2 Stories complete)
   - Next: **Story ab00bc-1.2** — Chapter Comprehension Quizzes
-- 🟨 **Epic ab00bc-0002** — Flashcards & Review (0/3 Stories complete)
-  - 🟧 **Story ab00bc-2.1** (awaiting verification): Story Flashcard Decks
+- 🟨 **Epic ab00bc-0002** — Flashcards & Review (1/3 Stories complete)
   - Next: **Story ab00bc-2.2** — Save Words & Sentences from Stories
 
 ## Rollup
@@ -38,7 +37,7 @@
 
 > Canonical Plan: [`EPIC-ab00bc-0002-FLASHCARDS-REVIEW.md`](./backlog/epic-ab00bc-0002-flashcards-review/EPIC-ab00bc-0002-FLASHCARDS-REVIEW.md).
 
-- [ ] [**Story ab00bc-2.1**](./backlog/epic-ab00bc-0002-flashcards-review/stories/STORY-ab00bc-0002.0001-STORY-FLASHCARD-DECKS.md): Story Flashcard Decks
+- [x] [**Story ab00bc-2.1**](./backlog/epic-ab00bc-0002-flashcards-review/stories/STORY-ab00bc-0002.0001-STORY-FLASHCARD-DECKS.md): Story Flashcard Decks
 - [ ] [**Story ab00bc-2.2**](./backlog/epic-ab00bc-0002-flashcards-review/stories/STORY-ab00bc-0002.0002-SAVE-STORY-WORDS.md): Save Words & Sentences from Stories
 - [ ] [**Story ab00bc-2.3**](./backlog/epic-ab00bc-0002-flashcards-review/stories/STORY-ab00bc-0002.0003-SPACED-REVIEW-SCHEDULE.md): Spaced Review Schedule
 

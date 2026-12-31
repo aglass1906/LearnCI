@@ -3,7 +3,7 @@ id: "STORY-ab00bc-0002.0002"
 epic_id: "EPIC-ab00bc-0002"
 title: "Save Words & Sentences from Stories"
 type: "story-spec"
-status: "in_review"
+status: "closing"
 surfaces:
   - ios
 parent_epic: "docs/governance/backlog/epic-ab00bc-0002-flashcards-review/EPIC-ab00bc-0002-FLASHCARDS-REVIEW.md"
@@ -19,7 +19,7 @@ review_url: ""
 # Story ab00bc-2.2 — Save Words & Sentences from Stories
 
 > **Parent Epic:** [Epic ab00bc-2 — Flashcards & Review](../EPIC-ab00bc-0002-FLASHCARDS-REVIEW.md)  
-> **Status:** 🟧 In Review<br>
+> **Status:** 🟪 Close-out<br>
 > **Living Tracker:** [`docs/governance/STATUS.md`](../../../STATUS.md)
 
 ---
@@ -104,9 +104,9 @@ As a LearnCI learner on iOS, I want to save words and sentences while reading a 
    - **Expected Outcome**: Each card shows the item's text. The "libro" card shows an image (tap **Show Image**) and plays the word and sentence audio. Every card's top-right control reads **Saved** (orange star); the "pista" card has no image or audio. Close the review with the X.
 
 ### Operator Sign-Off
-- [ ] **Human Verification Verified By**: `[Operator Name / Handle]`
-- [ ] **Verification Date**: `YYYY-MM-DD`
-- [ ] **Outcome**: Pass / Needs Revision
+- [x] **Human Verification Verified By**: `Alan Glass`
+- [x] **Verification Date**: `2026-12-31`
+- [x] **Outcome**: Pass
 
 ---
 
@@ -118,4 +118,5 @@ As a LearnCI learner on iOS, I want to save words and sentences while reading a 
 - **Test evidence**: `./scripts/sync-contracts.sh` ok; `xcodebuild test -only-testing:LearnCITests` → 84 tests, 0 failures (21 new in `PublishedStorySavedItemTests`); simulator walkthrough on iPhone 17; `./govern.py lint-docs` run after the final edit.
 - **Test plan vs actual**: Step 1 now names the underlined word, the chapter to open and the lookup button label; step 6 (review deck) was added and then corrected after a device run (the actual button sequence, variable card order, and the saved star, which showed **Save** until a fix in this branch); prerequisites now name the stories, the account and the stack commands.
 - **Known gaps / deferred**: The migration is not applied to production and is uncommitted in `LearnCI_Backend`. "Updated in story" shows only in the detail view, not list rows, and the clip is hidden until updated text is accepted (the accept flow is covered by unit tests, not walked on device). Story-card saves have no part of speech. The legacy story-word clip path remains for items without a reference.
-- **Reviewed revision**: [Recorded by operator verification]
+
+- **Reviewed revision**: `4ac51c172d3a11bada144867d72e4f6a1a7e3f3b`

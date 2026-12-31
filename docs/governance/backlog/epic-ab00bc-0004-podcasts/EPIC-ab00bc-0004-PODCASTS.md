@@ -10,7 +10,7 @@ surfaces:
 stories_total: 2
 stories_done: 0
 origin_workspace_id: "ab00bc"
-horizon: "near"
+horizon: "now"
 ---
 
 # Epic ab00bc-4 — Podcasts

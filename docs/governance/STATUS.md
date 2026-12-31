@@ -66,7 +66,8 @@
 
 > Canonical Plan: [`EPIC-ab00bc-0006-GUIDED-STUDY.md`](./backlog/epic-ab00bc-0006-guided-study/EPIC-ab00bc-0006-GUIDED-STUDY.md).
 
-- No Stories yet.
+- [ ] [**Story ab00bc-6.1**](./backlog/epic-ab00bc-0006-guided-study/stories/STORY-ab00bc-0006.0001-STORY-SCENE-STUDY.md): Story Scene Study
+- [ ] [**Story ab00bc-6.2**](./backlog/epic-ab00bc-0006-guided-study/stories/STORY-ab00bc-0006.0002-STORY-SCENE-LOOKUP-SHADOW.md): Story Scene Look Up & Shadow
 
 ## Epic ab00bc-0007 — Resource Library & Favorites ⬜
 

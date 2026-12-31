@@ -4,13 +4,13 @@ title: "Guided Study"
 type: "epic-plan"
 status: "planned"
 created: "2026-12-30"
-updated: "2026-12-30"
+updated: "2026-12-31"
 surfaces:
   - ios
-stories_total: 0
+stories_total: 2
 stories_done: 0
 origin_workspace_id: "ab00bc"
-horizon: "far"
+horizon: "now"
 ---
 
 # Epic ab00bc-6 — Guided Study
@@ -24,9 +24,9 @@ horizon: "far"
 ---
 
 ## 1. Executive Summary & Goal
-Covers focused, block-by-block study. `LearnCI/Study/` defines a shared `StudyBlock` layer with one-block playback, looping, notes, and saved words. YouTube and podcasts use it today, and active items appear under **Learn → Studying**. **Learn → Comprehensive Learning** explains the learning method.
+Covers focused study in the LearnCI iOS app. YouTube and podcasts already use the shared `StudyBlock` workspace in `LearnCI/Study/`, with one-block playback, looping, notes, and saved words. Active items appear under **Learn → Studying**. **Learn → Comprehensive Learning** explains the learning method.
 
-Story 1.1 removes the legacy guided story path. This Epic is where scene study for published stories will be planned.
+Story 1.1 removed the legacy guided story path. The planned Stories restore scene study for published stories, including Story Books: each scene runs **Read**, **Listen**, **Look Up**, and **Shadow**.
 
 ---
 
@@ -34,7 +34,7 @@ Story 1.1 removes the legacy guided story path. This Epic is where scene study f
 - **Design Lineage**: the "Client consumption and learning reuse" section of `SPEC-f02a88-0001` in `LearnCI_Mac`; [`controlled_study_mode_plan.md`](../../../../docs/plans/plans/controlled_study_mode_plan.md); [`youtube_study_mode_plan.md`](../../../../docs/plans/plans/youtube_study_mode_plan.md); [`podcast_study_mode_plan.md`](../../../../docs/plans/plans/podcast_study_mode_plan.md).
 - **Compatibility stance**: follows project phase (`pre-release`).
 - **Core Invariants**:
-  1. Each content type supplies blocks through a `StudyBlockSource` and reuses the shared study session.
+  1. YouTube and podcasts supply blocks through a `StudyBlockSource` and reuse the shared study session. Published stories use the scene path and read content only through the shared story adapter.
   2. Story study uses published vocabulary, grammar, translations, and audio, with no runtime AI calls.
   3. Study progress is private and stored outside the package. `MediaStudyState` is local only today.
 
@@ -44,10 +44,10 @@ Story 1.1 removes the legacy guided story path. This Epic is where scene study f
 
 | Story | Title | Status | Specification |
 |---|---|---|---|
-| — | No Stories yet | 🟦 Planned | Scaffold with `./govern.py new-story --epic-id ab00bc-6 --slug <slug> --title "<Title>"` |
+| [`Story ab00bc-6.1`](./stories/STORY-ab00bc-0006.0001-STORY-SCENE-STUDY.md) | Story Scene Study | 🟦 Planned | [`STORY-ab00bc-0006.0001`](./stories/STORY-ab00bc-0006.0001-STORY-SCENE-STUDY.md) |
+| [`Story ab00bc-6.2`](./stories/STORY-ab00bc-0006.0002-STORY-SCENE-LOOKUP-SHADOW.md) | Story Scene Look Up & Shadow | 🟦 Planned | [`STORY-ab00bc-0006.0002`](./stories/STORY-ab00bc-0006.0002-STORY-SCENE-LOOKUP-SHADOW.md) |
 
-**Candidate work, not yet scaffolded**
-- **Scene study**: a Read, Listen, Look Up, and Shadow path for each scene of a published story.
+**Later work, not yet scaffolded**
 - **Grammar review**: group published grammar occurrences for review.
 - **Dialogue practice**: the learner takes one character's lines while the app plays the others.
 - **Synced study state**: sync `MediaStudyState` and study notes across devices.

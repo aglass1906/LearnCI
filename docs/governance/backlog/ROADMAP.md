@@ -19,7 +19,10 @@ Target branch: Not configured
 
 > Work completed before the Roadmap was adopted
 
-_No Stories targeted at this Release yet._
+### Far
+
+- ⬜ **Epic ab00bc-0010** — Accounts, Profile & Sync — 0/1 Story
+  - ⬜ Story ab00bc-10.1 — Backend Environments (DEV, TEST, PROD)
 
 ### R1 — First Release · TBD · **Active**
 
@@ -59,5 +62,3 @@ Target branch: claude/dreamy-goldberg-wj5h22
 - ⬜ **Epic ab00bc-0007** — Resource Library & Favorites
 - ⬜ **Epic ab00bc-0008** — Progress & Coaching
 - ⬜ **Epic ab00bc-0009** — Shared Playback & CarPlay
-- ⬜ **Epic ab00bc-0010** — Accounts, Profile & Sync — 0/1 Story
-  - ⬜ Story ab00bc-10.1 — Backend Environments (DEV, TEST, PROD)

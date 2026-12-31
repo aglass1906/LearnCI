@@ -8,7 +8,7 @@ surfaces:
   - ios
 parent_epic: "docs/governance/backlog/epic-ab00bc-0010-accounts-sync/EPIC-ab00bc-0010-ACCOUNTS-SYNC.md"
 origin_workspace_id: "ab00bc"
-release: ""
+release: "R0"
 depends_on:
   - STORY-ab00bc-1.1
 ---

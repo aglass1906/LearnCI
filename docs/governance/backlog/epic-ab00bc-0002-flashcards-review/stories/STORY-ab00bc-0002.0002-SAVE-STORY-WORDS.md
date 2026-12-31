@@ -3,7 +3,7 @@ id: "STORY-ab00bc-0002.0002"
 epic_id: "EPIC-ab00bc-0002"
 title: "Save Words & Sentences from Stories"
 type: "story-spec"
-status: "closing"
+status: "completed"
 surfaces:
   - ios
 parent_epic: "docs/governance/backlog/epic-ab00bc-0002-flashcards-review/EPIC-ab00bc-0002-FLASHCARDS-REVIEW.md"
@@ -19,7 +19,7 @@ review_url: ""
 # Story ab00bc-2.2 — Save Words & Sentences from Stories
 
 > **Parent Epic:** [Epic ab00bc-2 — Flashcards & Review](../EPIC-ab00bc-0002-FLASHCARDS-REVIEW.md)  
-> **Status:** 🟪 Close-out<br>
+> **Status:** ✅ Completed  
 > **Living Tracker:** [`docs/governance/STATUS.md`](../../../STATUS.md)
 
 ---
@@ -120,3 +120,40 @@ As a LearnCI learner on iOS, I want to save words and sentences while reading a 
 - **Known gaps / deferred**: The migration is not applied to production and is uncommitted in `LearnCI_Backend`. "Updated in story" shows only in the detail view, not list rows, and the clip is hidden until updated text is accepted (the accept flow is covered by unit tests, not walked on device). Story-card saves have no part of speech. The legacy story-word clip path remains for items without a reference.
 
 - **Reviewed revision**: `4ac51c172d3a11bada144867d72e4f6a1a7e3f3b`
+
+### Integration Evidence
+- Reviewed revision: `4ac51c172d3a11bada144867d72e4f6a1a7e3f3b`
+- Integration mode: `ancestry`
+- Integration commit: `64db0b9cb2fd225e89a14878dda64b58854c3e85` on `main` (target resolved from Story override)
+- Integration evidence: Reviewed revision is an ancestor of the integration commit.
+- Final checks: `bash -c "xcodebuild test -project LearnCI.xcodeproj -scheme LearnCI -destination 'platform=iOS Simulator,name=iPhone 17' -only-testing:LearnCITests && ./govern.py lint-docs"` — passed: cated due to nil session
+DEBUG: Auth State Change Event: initialSession
+DEBUG: Session is NIL
+DEBUG: Defaulting to .unauthenticated due to nil session
+DEBUG: Auth State Change Event: initialSession
+DEBUG: Session is NIL
+DEBUG: Defaulting to .unauthenticated due to nil session
+
+Test session results, code coverage, and logs:
+	/Users/alanglass/Library/Developer/Xcode/DerivedData/LearnCI-eybipghusmblzuaqscsiiivsqevc/Logs/Test/Test-LearnCI-2026.12.31_15-06-44--0500.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
+Zero drift detected: STATUS.md, BACKLOG.md, and README views match Story specs.
+================================================================================
+Agent OS Universal Documentation Reconciler & Linter
+Scope Filters:
+  • Target:        all
+  • Status Filter: ['in_progress', 'planned']
+  • Epic Filter:   ALL
+Matched:
+  • Epics:         9
+  • Stories:       10
+Mode:              LINT / CHECK ONLY
+================================================================================
+
+================================================================================
+Summary: Checked 19 files. Found 0 with template drift.
+SUCCESS: All checked files conform to canonical templates.
+- Merge authorization: Alan Glass

@@ -17,6 +17,7 @@ struct GameView: View {
     private let initialGameType: GameConfiguration.GameType?
     private let initialDeck: DeckMetadata?
     private let locksDeck: Bool
+    private let startsAtGameSelection: Bool
 
     // State Management
     enum GameSetupStage {
@@ -65,18 +66,21 @@ struct GameView: View {
         availableGameTypes: [GameConfiguration.GameType] = Self.defaultGameTypes,
         initialGameType: GameConfiguration.GameType? = nil,
         initialDeck: DeckMetadata? = nil,
-        locksDeck: Bool = false
+        locksDeck: Bool = false,
+        startsAtGameSelection: Bool = false
     ) {
-        let filteredTypes = availableGameTypes.filter { $0 != .story }
+        // Story Mode needs a story deck, so only a locked deck may offer it.
+        let filteredTypes = locksDeck ? availableGameTypes : availableGameTypes.filter { $0 != .story }
         let normalizedTypes = filteredTypes.isEmpty ? Self.defaultGameTypes : filteredTypes
         self.availableGameTypes = normalizedTypes
         self.initialGameType = initialGameType
         self.initialDeck = initialDeck
         self.locksDeck = locksDeck
-        let initialSelection = initialGameType == .story ? nil : initialGameType
+        self.startsAtGameSelection = startsAtGameSelection && locksDeck
+        let initialSelection = (initialGameType == .story && !locksDeck) ? nil : initialGameType
         _selectedGameType = State(initialValue: initialSelection ?? normalizedTypes.first ?? .flashcards)
         _selectedDeck = State(initialValue: initialDeck)
-        _setupStage = State(initialValue: initialDeck == nil ? .gameSelection : .sessionConfiguration)
+        _setupStage = State(initialValue: (initialDeck == nil || (startsAtGameSelection && locksDeck)) ? .gameSelection : .sessionConfiguration)
     }
 
     private var isStudyFlow: Bool {
@@ -119,6 +123,10 @@ struct GameView: View {
                 }
                 .onChange(of: setupStage) { oldStage, newStage in
                     print("DEBUG: setupStage changed from \(oldStage) to \(newStage)")
+                    if newStage == .gameSpecificConfig, let selected = selectedDeck,
+                       let profile = dataManager.storyGameProfile(for: selected) {
+                        profile.clamp(&customConfig)
+                    }
                     if newStage == .playing {
                         applyGameFeedbackPreferences()
                         DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
@@ -263,7 +271,7 @@ struct GameView: View {
                 gameType: selectedGameType,
                 maxCards: deck?.cards.count,
                 onNext: { setupStage = .gameSpecificConfig },
-                onBack: { if locksDeck { dismiss() } else { setupStage = .deckSelection } },
+                onBack: leaveSessionOptions,
                 onSkipToSummary: { setupStage = .sessionSummary }
             )
         case .gameSpecificConfig:
@@ -469,13 +477,18 @@ struct GameView: View {
                             .foregroundColor(.red)
                         }
                     }
+                } else if setupStage == .gameSelection && startsAtGameSelection {
+                    Button("Done") {
+                        audioManager.stopAudio()
+                        dismiss()
+                    }
                 } else if setupStage != .gameSelection && setupStage != .starting && setupStage != .finished {
                     Button("Back") {
                         switch setupStage {
                         case .deckSelection:
                             setupStage = .gameSelection
                         case .sessionConfiguration:
-                            if locksDeck { dismiss() } else { setupStage = .deckSelection }
+                            leaveSessionOptions()
                         case .gameSpecificConfig:
                             setupStage = .sessionConfiguration
                         case .sessionSummary:
@@ -601,7 +614,22 @@ struct GameView: View {
             : deck.title
     }
 
+    /// Back from session options: a story game menu returns to game selection, a study flow leaves, and others pick a deck.
+    private func leaveSessionOptions() {
+        if startsAtGameSelection {
+            setupStage = .gameSelection
+        } else if locksDeck {
+            dismiss()
+        } else {
+            setupStage = .deckSelection
+        }
+    }
+
     private func quickStartDeck(for gameType: GameConfiguration.GameType) -> DeckMetadata? {
+        if locksDeck {
+            // A locked deck never falls back to another deck.
+            return selectedDeck?.supportedModes.contains(gameType) == true ? selectedDeck : nil
+        }
         if let selectedDeck, selectedDeck.supportedModes.contains(gameType) {
             return selectedDeck
         }
@@ -610,8 +638,13 @@ struct GameView: View {
     }
 
     private func startWithDefaults() {
-        let deckToUse = (locksDeck ? selectedDeck : nil)
-            ?? quickStartDeck(for: selectedGameType)
+        if locksDeck {
+            guard let locked = quickStartDeck(for: selectedGameType) else { return }
+            startActiveSession(using: locked)
+            return
+        }
+
+        let deckToUse = quickStartDeck(for: selectedGameType)
             ?? dataManager
                 .discoverDecks(language: sessionLanguage, proficiency: sessionLevel)
                 .first { $0.supportedModes.contains(selectedGameType) }
@@ -626,6 +659,11 @@ struct GameView: View {
     }
 
     private func configureSelectedGame() {
+        if locksDeck {
+            setupStage = .sessionConfiguration
+            return
+        }
+
         if selectedDeck?.supportedModes.contains(selectedGameType) == false {
             selectedDeck = nil
         }
@@ -723,7 +761,7 @@ struct GameView: View {
         didSaveActivityForCurrentSession = false
         viewModel?.startSession(
             deck: loadedDeck,
-            selectedPreset: selectedPreset,
+            selectedPreset: (locksDeck && selectedGameType == .story) ? .story : selectedPreset,
             customConfig: customConfig,
             gameType: selectedGameType,
             order: order,

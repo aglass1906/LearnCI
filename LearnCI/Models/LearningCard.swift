@@ -134,6 +134,9 @@ struct LearningCard: Identifiable, Codable, Hashable {
     
     var isMastered: Bool?
     var sourceReference: LearningCardSourceReference?
+    /// Story cards only: used to pick look-alike wrong answers.
+    var partOfSpeech: String?
+    var cefrLevel: String?
     
     var masteredState: Bool {
         get { isMastered ?? false }
@@ -145,13 +148,13 @@ struct LearningCard: Identifiable, Codable, Hashable {
     enum CodingKeys: String, CodingKey {
         case id, wordTarget, wordNative, sentenceTarget, sentenceNative
         case audioWordFile, audioSentenceFile, mediaFile, imageFile
-        case type, order, usage, tags, isMastered, sourceReference
+        case type, order, usage, tags, isMastered, sourceReference, partOfSpeech, cefrLevel
         
         // Legacy keys
         case targetWord, nativeTranslation, domain
     }
     
-    init(id: String, wordTarget: String, wordNative: String, sentenceTarget: String, sentenceNative: String, audioWordFile: String? = nil, audioSentenceFile: String? = nil, mediaFile: String? = nil, type: CardType = .standard, order: Int = 0, usage: Set<String>? = nil, tags: [String]? = nil, isMastered: Bool? = nil, sourceReference: LearningCardSourceReference? = nil) {
+    init(id: String, wordTarget: String, wordNative: String, sentenceTarget: String, sentenceNative: String, audioWordFile: String? = nil, audioSentenceFile: String? = nil, mediaFile: String? = nil, type: CardType = .standard, order: Int = 0, usage: Set<String>? = nil, tags: [String]? = nil, isMastered: Bool? = nil, sourceReference: LearningCardSourceReference? = nil, partOfSpeech: String? = nil, cefrLevel: String? = nil) {
         self.id = id
         self.wordTarget = wordTarget
         self.wordNative = wordNative
@@ -166,6 +169,8 @@ struct LearningCard: Identifiable, Codable, Hashable {
         self.tags = tags
         self.isMastered = isMastered
         self.sourceReference = sourceReference
+        self.partOfSpeech = partOfSpeech
+        self.cefrLevel = cefrLevel
     }
     
     init(from decoder: Decoder) throws {
@@ -196,6 +201,8 @@ struct LearningCard: Identifiable, Codable, Hashable {
         self.order = try container.decodeIfPresent(Int.self, forKey: .order) ?? 0
         self.usage = try container.decodeIfPresent(Set<String>.self, forKey: .usage)
         self.sourceReference = try container.decodeIfPresent(LearningCardSourceReference.self, forKey: .sourceReference)
+        self.partOfSpeech = try container.decodeIfPresent(String.self, forKey: .partOfSpeech)
+        self.cefrLevel = try container.decodeIfPresent(String.self, forKey: .cefrLevel)
         
         // Tags Decoding (with 'domain' fallback)
         if let tagsList = try container.decodeIfPresent([String].self, forKey: .tags) {
@@ -230,6 +237,8 @@ struct LearningCard: Identifiable, Codable, Hashable {
         try container.encodeIfPresent(usage, forKey: .usage)
         try container.encodeIfPresent(tags, forKey: .tags)
         try container.encodeIfPresent(sourceReference, forKey: .sourceReference)
+        try container.encodeIfPresent(partOfSpeech, forKey: .partOfSpeech)
+        try container.encodeIfPresent(cefrLevel, forKey: .cefrLevel)
     }
 }
 

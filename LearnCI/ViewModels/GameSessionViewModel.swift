@@ -107,6 +107,10 @@ class GameSessionViewModel {
         }
         config.order = order
         config.gameType = gameType
+        if deck.isStoryDeck {
+            // Story Mode reads the vocabulary in story order; other games stay inside what the story supports.
+            if gameType == .story { config.order = .sequential }
+        }
         if config.order == .smart {
             config.confirmation = .srs
             print("DEBUG: Smart Queue active - Enforcing SRS grading style.")
@@ -132,6 +136,9 @@ class GameSessionViewModel {
         config.audioClozeShowSentence = customConfig.audioClozeShowSentence
         config.audioClozeAudioSequence = customConfig.audioClozeAudioSequence
         config.audioClozeReplayAfterCorrect = customConfig.audioClozeReplayAfterCorrect
+        if deck.isStoryDeck {
+            StoryGameProfile(cards: deck.cards).clamp(&config)
+        }
 
         // Timer/scoring reset
         self.duration = TimeInterval(sessionDuration * 60)
@@ -149,6 +156,10 @@ class GameSessionViewModel {
         sessionCards = []
         applyDeckOverrides(to: &config, from: deck, type: gameType)
         let preparedCards = prepareSessionCards(deck.cards, config: config)
+        if deck.isStoryDeck, usesPictures(config), !preparedCards.isEmpty {
+            // One card per image can leave fewer cards than the goal; the goal must stay reachable.
+            self.sessionCardGoal = min(self.sessionCardGoal, preparedCards.count)
+        }
 
         if config.order == .smart {
             smartSessionManager.startSession(cards: preparedCards)
@@ -411,7 +422,11 @@ class GameSessionViewModel {
     // MARK: - Private: Card Preparation
 
     private func prepareSessionCards(_ allCards: [LearningCard], config: GameConfiguration) -> [LearningCard] {
-        let filtered = filterCards(allCards, for: config.gameType)
+        var filtered = filterCards(allCards, for: config.gameType)
+        if filtered.contains(where: \.isStoryCard), usesPictures(config) {
+            // Several words can share one scene image, so a picture game uses one card per image.
+            filtered = StoryGameProfile.onePerImage(filtered)
+        }
 
         let limit = sessionCardGoal
         var workingSet: [LearningCard]
@@ -435,6 +450,14 @@ class GameSessionViewModel {
         }
 
         return workingSet
+    }
+
+    private func usesPictures(_ config: GameConfiguration) -> Bool {
+        switch config.gameType {
+        case .memoryMatch: return config.memoryMatchMode != .wordToWord
+        case .wordCrush: return config.wordCrushDisplayMode == .imageToWord
+        default: return false
+        }
     }
 
     private func filterCards(_ cards: [LearningCard], for type: GameConfiguration.GameType) -> [LearningCard] {

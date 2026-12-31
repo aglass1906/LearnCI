@@ -7,8 +7,9 @@ struct GameSelectionView: View {
     let onPlayNow: () -> Void
     let onConfigure: () -> Void
 
+    /// The caller decides whether Story Mode is offered; only a story deck passes it.
     private var visibleGameTypes: [GameConfiguration.GameType] {
-        gameTypes.filter { $0 != .story }
+        gameTypes
     }
 
     private let columns = [
@@ -42,7 +43,7 @@ struct GameSelectionView: View {
                 .background(.bar)
         }
         .onAppear {
-            if selectedGameType == .story, let firstType = visibleGameTypes.first {
+            if !visibleGameTypes.contains(selectedGameType), let firstType = visibleGameTypes.first {
                 selectedGameType = firstType
             }
         }

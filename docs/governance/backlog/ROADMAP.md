@@ -34,8 +34,14 @@ Target branch: Not configured
 - 🟨 **Epic ab00bc-0001** — Published Story V1 on iOS — 1/1 Story
 - 🟨 **Epic ab00bc-0002** — Flashcards & Review — 2/3 Stories
   - ⬜ Story ab00bc-2.3 — Spaced Review Schedule
-- 🟨 **Epic ab00bc-0006** — Guided Study — 1/2 Stories
-  - 🟨 Story ab00bc-6.2 — Story Scene Look Up & Shadow
+- 🟨 **Epic ab00bc-0003** — Vocabulary Games — 0/3 Stories
+  - 🟨 Story ab00bc-3.1 — Story Vocabulary Games
+  - ⬜ Story ab00bc-3.2 — Story Listening Challenge
+  - ⬜ Story ab00bc-3.3 — Word Order & Scene Ordering Games
+
+### Past
+
+- ✅ **Epic ab00bc-0006** — Guided Study — 2/2 Stories
 
 ## Unscheduled
 
@@ -45,13 +51,6 @@ Target branch: Not configured
   - ⬜ Story ab00bc-1.2 — Chapter Comprehension Quizzes
 - 🟨 **Epic ab00bc-0004** — Podcasts — 1/2 Stories
   - ⬜ Story ab00bc-4.2 — Story Audio in the Podcasts Library
-
-### Near
-
-- ⬜ **Epic ab00bc-0003** — Vocabulary Games — 0/3 Stories
-  - ⬜ Story ab00bc-3.1 — Story Vocabulary Games
-  - ⬜ Story ab00bc-3.2 — Story Listening Challenge
-  - ⬜ Story ab00bc-3.3 — Word Order & Scene Ordering Games
 
 ### Far
 

@@ -3,12 +3,12 @@ id: "STORY-ab00bc-0003.0001"
 epic_id: "EPIC-ab00bc-0003"
 title: "Story Vocabulary Games"
 type: "story-spec"
-status: "planned"
+status: "closing"
 surfaces:
   - ios
 parent_epic: "docs/governance/backlog/epic-ab00bc-0003-vocabulary-games/EPIC-ab00bc-0003-VOCABULARY-GAMES.md"
 origin_workspace_id: "ab00bc"
-release: ""
+release: "R1"
 depends_on:
   - STORY-ab00bc-2.1
 ---
@@ -16,7 +16,7 @@ depends_on:
 # Story ab00bc-3.1 — Story Vocabulary Games
 
 > **Parent Epic:** [Epic ab00bc-3 — Vocabulary Games](../EPIC-ab00bc-0003-VOCABULARY-GAMES.md)  
-> **Status:** 🟦 Planned  
+> **Status:** 🟪 Close-out<br>
 > **Living Tracker:** [`docs/governance/STATUS.md`](../../../STATUS.md)
 
 ---
@@ -41,15 +41,15 @@ As a LearnCI learner on iOS, I want to play vocabulary games with words from a s
 ---
 
 ## 3. Atomic Tasks
-- [ ] **Task 3.1.1**: Add eligibility rules and fill `supportedModes`.
-- [ ] **Task 3.1.2**: Add locked-deck mode to `GameView` and the **Games** action to the overview.
-- [ ] **Task 3.1.3**: Add deterministic wrong answers and limit game options for story decks.
-- [ ] **Task 3.1.4**: Fix image loading in the games and enable Story Mode for story decks.
-- [ ] **Task 3.1.5**: Add unit tests for thresholds, wrong-answer selection, shared images, and unchanged bundled-deck behavior.
-- [ ] **Task 3.1.6**: Prepare a local Supabase stack with the test content described in Section 5 and verify the flow in the simulator.
-- [ ] **Task 3.1.7**: Reconcile Section 5 and record `Test plan vs actual` in Section 6.
-- [ ] **Task 3.1.8**: Documentation reconciliation — record the shipped behavior in `docs/governance/architecture/03-VOCABULARY-GAMES.md`, creating it and its `README.md` row if it does not exist, and update `agent-os/standards/game-engine.md`.
-- [ ] **Task 3.1.9**: Session handoff — record delivery evidence in Section 6.
+- [x] **Task 3.1.1**: Add eligibility rules and fill `supportedModes`.
+- [x] **Task 3.1.2**: Add locked-deck mode to `GameView` and the **Games** action to the overview.
+- [x] **Task 3.1.3**: Add deterministic wrong answers and limit game options for story decks.
+- [x] **Task 3.1.4**: Fix image loading in the games and enable Story Mode for story decks.
+- [x] **Task 3.1.5**: Add unit tests for thresholds, wrong-answer selection, shared images, and unchanged bundled-deck behavior.
+- [x] **Task 3.1.6**: Prepare a local Supabase stack with the test content described in Section 5 and verify the flow in the simulator.
+- [x] **Task 3.1.7**: Reconcile Section 5 and record `Test plan vs actual` in Section 6.
+- [x] **Task 3.1.8**: Documentation reconciliation — record the shipped behavior in `docs/governance/architecture/05-VOCABULARY-GAMES.md`, creating it and its `README.md` row if it does not exist, and update `agent-os/standards/game-engine.md`.
+- [x] **Task 3.1.9**: Session handoff — record delivery evidence in Section 6.
 
 ---
 
@@ -75,39 +75,44 @@ As a LearnCI learner on iOS, I want to play vocabulary games with words from a s
 > *Required for any functional, visual, or interactive change. Write an operator walkthrough of shipped behavior. `./govern.py set-story-status --story X.Y --status in_review` requires concrete Action and Expected Outcome steps. Operator verification enters Close-out; completion is separately gated by `./govern.py complete-story` after integration and successful final checks.*
 
 ### Prerequisites
-- A signed-in test account on a local test Backend with one story with at least six vocabulary words and recorded audio, and one story with two vocabulary words. Before review, the implementing agent fills in the exact titles.
-- A Debug build in the simulator connected to that Backend.
+- A signed-in test account on a local test Backend (the `learnci-ios-10-1-test` Supabase stack, TEST environment) with two stories: **TEST Story: Games Seven Words** (seven distinct words, recorded audio, scene images) and **TEST Story: Games Two Words** (two words).
+- A Debug build in the simulator connected to that Backend. The checked-in `Config/BackendEnvironments.json` points TEST at a different stack, so build with `BACKEND_ENVIRONMENTS_FILE` set to a file whose TEST entry targets the `learnci-ios-10-1-test` API (the simulator `LearnCI Story 10.1` already has such a build). The environment badge under your name should read the stack you chose.
+- Both test stories exist only in that stack's database (they are not in a seed file); a database reset removes them.
 
 ### Step-by-Step Verification Flow
 1. **Open story games**:
-   - **Action**: Tap **Input**, then **Stories**, then the first story, tap **Games**, then **Whole Story**.
-   - **Expected Outcome**: Game selection lists the available games and shows the story's title.
+   - **Action**: On the **Dashboard**, tap the **Stories** card, open **TEST Story: Games Seven Words**, scroll down and tap **Games**. The chooser lists **Whole Story, 7 words** and its chapters; tap **Whole Story**.
+   - **Expected Outcome**: **Choose a Game** lists Memory Match, Multiple Choice, Column Connect, Word Crush, Word Rain, and Story Mode, with the story's title under **Play Now**.
 2. **Play Multiple Choice**:
    - **Action**: Select **Multiple Choice**, tap **Play Now**, and answer a question.
-   - **Expected Outcome**: The question and answers use words from the story.
+   - **Expected Outcome**: Each question is a story sentence with a word to translate, and the answers are translations of words from this story. Only one answer is correct; a wrong answer is asked again later.
 3. **Switch games**:
-   - **Action**: Tap the stop button, then **Return to Menu**, select **Word Crush**, then tap **Play Now**.
+   - **Action**: Finish the game so the results screen appears, tap **Return to Menu**, select **Word Crush**, then tap **Play Now**.
    - **Expected Outcome**: The board uses words from the same story.
 4. **Try Story Mode**:
-   - **Action**: Tap the stop button, then **Return to Menu**, select **Story Mode**, and tap **Play Now**.
+   - **Action**: Finish the game so the results screen appears, tap **Return to Menu**, select **Story Mode**, and tap **Play Now**.
    - **Expected Outcome**: Words appear in story order with their sentences.
 5. **Check a small story**:
-   - **Action**: Go back to the library, open the second story, and tap **Games**.
+   - **Action**: Tap **Done**, go back to the library, open **TEST Story: Games Two Words**, tap **Games**, then **Whole Story**.
    - **Expected Outcome**: Only **Story Mode** is offered.
+6. **Try the other games** (optional):
+   - **Action**: Open **TEST Story: Games Seven Words** > **Games** > **Whole Story**, then play **Memory Match** (default picture mode), **Column Connect**, and **Word Rain** with **Play Now**.
+   - **Expected Outcome**: Memory Match shows 3 pairs of story scene images and words, fully inside the cards, with a goal of 3 words. Column Connect runs three rounds (words, images, audio) using the story's words. Word Rain shows "Tap the word for:" with falling story words; a correct tap scores and a miss costs a heart.
 
 ### Operator Sign-Off
-- [ ] **Human Verification Verified By**: `[Operator Name / Handle]`
-- [ ] **Verification Date**: `YYYY-MM-DD`
-- [ ] **Outcome**: Pass / Needs Revision
+- [x] **Human Verification Verified By**: `Alan Glass`
+- [x] **Verification Date**: `2026-12-31`
+- [x] **Outcome**: Pass
 
 ---
 
 ## 6. Delivery & Evidence
 > *Written before setting `status: in_review`. Commits reference this Story with a `Story: X.Y` trailer; the commit list is derived from `git log`, never pasted here. Integrated completion evidence is recorded separately after operator verification.*
 
-- **What shipped**: [Behavior, contracts, and files delivered, in a few lines]
-- **Gates passed**: [Acceptance gates from Section 4 and how each was satisfied]
-- **Test evidence**: [Commands run and their results]
-- **Test plan vs actual**: [Each Section 5 step that changed during implementation and why, or "No changes"]
-- **Known gaps / deferred**: [Anything intentionally left out, or "None"]
-- **Reviewed revision**: [Recorded by operator verification]
+- **What shipped**: A **Games** action on the story overview opens a chooser (whole story or chapter), downloads media, then opens `GameView` locked to a story deck (`PublishedStoryGamesFlowView`, `PublishedStoryGameDeckBuilder`). `StoryGameProfile` holds the eligibility thresholds and option limits. Multiple Choice uses deterministic text wrong answers that exclude the answer, duplicate meanings, and words in the question sentence. Picture games use one card per scene image, Column Connect rounds depend on content, Memory Match images load through the shared resolver, and Story Mode plays in story order. Details: `docs/governance/architecture/05-VOCABULARY-GAMES.md`.
+- **Gates passed**: `./govern.py lint-docs` passes. The unit suite passes. Docs reconciled (`05-VOCABULARY-GAMES.md`, architecture `README.md`, `game-engine.md`). Self-audit of edge cases is covered by unit tests (too few words, duplicate translations, no audio or images); a long phrase on small tiles was not checked visually. `./scripts/sync-contracts.sh` was not run.
+- **Test evidence**: `xcodebuild test -only-testing:LearnCITests` on iPhone 17: 132 tests, 0 failures (19 new in `PublishedStoryGameTests`). Simulator run on the TEST stack with an existing signed-in account: whole-story chooser (7 words plus 3 chapters), all six games listed with the story title, Multiple Choice played with story sentences and answers, Word Crush board built from story words, Story Mode played in order with image and audio and logged time, and the two-word story offered only Story Mode. Memory Match (picture mode: 3 pairs from the story's scene images, goal 3), Column Connect (all three rounds: words, images, audio; audio not heard), and Word Rain (story words fall, a correct tap scores) were also played in the simulator.
+- **Test plan vs actual**: Steps 3 and 4 no longer say "tap the stop button": the navigation bar, and its stop button, are hidden while a game runs, so the learner finishes the game and taps **Return to Menu** on the results screen. Step 1 now goes through the **Dashboard** Stories card (the **Input** tab has no Stories entry) and names the Seven Words story, since the library's first story is Two Words. Step 5 now starts with **Done**, step 6 covers the other three games, and the prerequisites name the test stories, the environment build and where the stories live. Playing Memory Match in picture mode showed the session goal still said 7 words with only 3 image pairs, and scene images overflowed the card, so the goal is now capped to the available cards and the image is cropped to the card. Playing Multiple Choice showed that a sentence can contain several vocabulary words, so wrong answers now exclude words found in the question sentence.
+- **Known gaps / deferred**: No way to stop a game mid-session (existing behavior for every game). The Multiple Choice tile still says "4 options" even when fewer are offered. Long phrases on small tiles were not checked. Column Connect's header counts links across rounds (for example 4 / 7 at the start of the three-pair image round). The two test stories were derived from the existing test story and are not in a seed file.
+
+- **Reviewed revision**: `c5ec059c4e4be5bdbf7d705cb8dee649f253b70d`

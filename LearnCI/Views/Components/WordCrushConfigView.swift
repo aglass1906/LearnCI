@@ -2,11 +2,14 @@ import SwiftUI
 
 struct WordCrushConfigView: View {
     let deck: DeckMetadata
+    @Environment(DataManager.self) private var dataManager
     @Binding var customConfig: GameConfiguration
 
     let onNext: () -> Void
     let onBack: () -> Void
     let onSkipToSummary: () -> Void
+
+    private var profile: StoryGameProfile? { dataManager.storyGameProfile(for: deck) }
 
     var body: some View {
         VStack(spacing: 24) {
@@ -14,14 +17,14 @@ struct WordCrushConfigView: View {
             Form {
                 Section(header: Text("Game Settings")) {
                     Picker("Grid Size", selection: $customConfig.wordCrushGridSize) {
-                        ForEach(GameConfiguration.WordCrushGridSize.allCases) { size in
+                        ForEach(profile?.wordCrushGridSizes ?? GameConfiguration.WordCrushGridSize.allCases) { size in
                             Text(gridSizeLabel(size)).tag(size)
                         }
                     }
                     .pickerStyle(.menu)
 
                     Picker("Display Mode", selection: $customConfig.wordCrushDisplayMode) {
-                        ForEach(GameConfiguration.WordCrushDisplayMode.allCases) { mode in
+                        ForEach(profile?.wordCrushDisplayModes ?? GameConfiguration.WordCrushDisplayMode.allCases) { mode in
                             Text(mode.rawValue).tag(mode)
                         }
                     }

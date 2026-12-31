@@ -11,11 +11,14 @@ import SwiftUI
 
 struct MemoryConfigView: View {
     let deck: DeckMetadata
+    @Environment(DataManager.self) private var dataManager
     @Binding var customConfig: GameConfiguration
 
     let onNext: () -> Void
     let onBack: () -> Void
     let onSkipToSummary: () -> Void
+
+    private var profile: StoryGameProfile? { dataManager.storyGameProfile(for: deck) }
 
     var body: some View {
         VStack(spacing: 24) {
@@ -23,7 +26,7 @@ struct MemoryConfigView: View {
             Form {
                 Section(header: Text("Game Settings")) {
                     Picker("Match Mode", selection: $customConfig.memoryMatchMode) {
-                        ForEach(GameConfiguration.MemoryMatchMode.allCases) { mode in
+                        ForEach(profile?.memoryMatchModes ?? GameConfiguration.MemoryMatchMode.allCases) { mode in
                             Text(mode.rawValue).tag(mode)
                         }
                     }

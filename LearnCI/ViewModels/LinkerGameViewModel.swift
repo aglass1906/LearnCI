@@ -100,6 +100,10 @@ class LinkerGameViewModel {
         self.config = config
         self.sessionCardGoal = sessionCardGoal
         self.onGrade = onGrade
+        if deck.isStoryDeck {
+            // A story offers only the rounds it has content for.
+            rounds = StoryGameProfile(cards: deck.cards).linkerRounds
+        }
 
         // Start the game
         startRound()
@@ -109,7 +113,12 @@ class LinkerGameViewModel {
         guard currentRoundIndex < rounds.count else { return }
         
         // Populate roundQueue with ALL session cards for this round
-        roundQueue = sessionCards.shuffled() // Shuffle for randomness
+        var roundCards = sessionCards
+        if deck.isStoryDeck, rounds[currentRoundIndex] == .image {
+            // Several words can share one scene image, so the picture round uses one card per image.
+            roundCards = StoryGameProfile.onePerImage(roundCards)
+        }
+        roundQueue = roundCards.shuffled() // Shuffle for randomness
         
         // Clear board
         leftItems.removeAll()

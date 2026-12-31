@@ -21,6 +21,7 @@ struct PublishedStoryOverviewView: View {
     @State private var attempt = 0
     @State private var readerMode: PublishedStoryReaderView.Mode?
     @State private var showFlashcards = false
+    @State private var showGames = false
     @State private var showEpisodes = false
     @State private var showStudy = false
     @State private var confirmRemoveStudy = false
@@ -55,6 +56,9 @@ struct PublishedStoryOverviewView: View {
         }
         .navigationDestination(isPresented: $showFlashcards) {
             if let story { PublishedStoryFlashcardFlowView(story: story) }
+        }
+        .navigationDestination(isPresented: $showGames) {
+            if let story { PublishedStoryGamesFlowView(story: story) }
         }
         .task(id: attempt) {
             guard story == nil else { return }
@@ -178,6 +182,19 @@ struct PublishedStoryOverviewView: View {
             .buttonStyle(.bordered)
             .controlSize(.large)
             .accessibilityLabel("Flashcards")
+        }
+
+        if PublishedStoryGameDeckBuilder.canPlay(story) {
+            Button {
+                showGames = true
+            } label: {
+                Label("Games", systemImage: "gamecontroller")
+                    .font(.headline)
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.bordered)
+            .controlSize(.large)
+            .accessibilityLabel("Games")
         }
     }
 

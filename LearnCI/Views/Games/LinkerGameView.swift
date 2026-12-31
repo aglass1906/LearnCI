@@ -100,7 +100,7 @@ struct LinkerGameView: View {
         HStack(spacing: 20) {
             VStack(spacing: 15) {
                 ForEach(viewModel.leftItems) { item in
-                    LinkerItemView(item: item, isSelected: viewModel.selectedLeftId == item.id)
+                    LinkerItemView(item: item, isSelected: viewModel.selectedLeftId == item.id, folderName: viewModel.deck.baseFolderName)
                         .onTapGesture {
                             viewModel.selectLeft(item)
                         }
@@ -111,7 +111,7 @@ struct LinkerGameView: View {
             
             VStack(spacing: 15) {
                 ForEach(viewModel.rightItems) { item in
-                    LinkerItemView(item: item, isSelected: false)
+                    LinkerItemView(item: item, isSelected: false, folderName: viewModel.deck.baseFolderName)
                         .onTapGesture {
                             viewModel.selectRight(item)
                         }
@@ -172,6 +172,7 @@ struct LinkerGameView: View {
 struct LinkerItemView: View {
     let item: LinkerItem
     let isSelected: Bool
+    var folderName: String? = nil
     
     var body: some View {
         ZStack {
@@ -203,7 +204,7 @@ struct LinkerItemView: View {
                 .multilineTextAlignment(.center)
                 .minimumScaleFactor(0.8)
         case .image(let imageName):
-            ImageLoaderView(filename: imageName, folderName: nil, fallbackText: nil)
+            ImageLoaderView(filename: imageName, folderName: folderName, fallbackText: nil)
         case .audio(_):
             Image(systemName: "speaker.wave.2.fill")
                 .font(.title)

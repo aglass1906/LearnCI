@@ -2,18 +2,21 @@ import SwiftUI
 
 struct MultipleChoiceConfigView: View {
     let deck: DeckMetadata
+    @Environment(DataManager.self) private var dataManager
     @Binding var customConfig: GameConfiguration
 
     let onNext: () -> Void
     let onBack: () -> Void
     let onSkipToSummary: () -> Void
 
+    private var profile: StoryGameProfile? { dataManager.storyGameProfile(for: deck) }
+
     var body: some View {
         VStack(spacing: 24) {
             Form {
                 Section(header: Text("Stimulus")) {
                     Picker("Stimulus", selection: $customConfig.multipleChoiceStimulusMode) {
-                        ForEach(GameConfiguration.MultipleChoiceStimulusMode.allCases) { mode in
+                        ForEach(profile?.multipleChoiceStimulusModes ?? GameConfiguration.MultipleChoiceStimulusMode.allCases) { mode in
                             Text(mode.rawValue).tag(mode)
                         }
                     }
@@ -27,9 +30,9 @@ struct MultipleChoiceConfigView: View {
 
                 Section(header: Text("Answer Options")) {
                     Picker("Number of Options", selection: $customConfig.multipleChoiceOptionCount) {
-                        Text("2 Options").tag(2)
-                        Text("3 Options").tag(3)
-                        Text("4 Options").tag(4)
+                        ForEach(profile?.multipleChoiceOptionCounts ?? [2, 3, 4], id: \.self) { count in
+                            Text("\(count) Options").tag(count)
+                        }
                     }
                     .pickerStyle(.segmented)
 

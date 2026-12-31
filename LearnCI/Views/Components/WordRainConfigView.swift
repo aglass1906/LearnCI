@@ -2,11 +2,14 @@ import SwiftUI
 
 struct WordRainConfigView: View {
     let deck: DeckMetadata
+    @Environment(DataManager.self) private var dataManager
     @Binding var customConfig: GameConfiguration
 
     let onNext: () -> Void
     let onBack: () -> Void
     let onSkipToSummary: () -> Void
+
+    private var profile: StoryGameProfile? { dataManager.storyGameProfile(for: deck) }
 
     var body: some View {
         VStack(spacing: 24) {
@@ -36,7 +39,7 @@ struct WordRainConfigView: View {
                 }
 
                 Section(header: Text("Words on Screen")) {
-                    Stepper(value: $customConfig.wordRainWordCount, in: 2...5) {
+                    Stepper(value: $customConfig.wordRainWordCount, in: (profile?.wordRainWordCounts ?? 2...5)) {
                         HStack {
                             Text("Words on Screen")
                             Spacer()

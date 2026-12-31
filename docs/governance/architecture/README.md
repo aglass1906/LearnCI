@@ -17,4 +17,5 @@ This directory contains foundational technical specifications, system invariants
 | [`02-FLASHCARDS-REVIEW.md`](./02-FLASHCARDS-REVIEW.md) | Story flashcard decks built on the device from published vocabulary, with recorded audio, images, and the existing study session | Living |
 | [`03-GUIDED-STUDY.md`](./03-GUIDED-STUDY.md) | Story scene study: ordered study chunks from the adapter, Read and Listen stages, local progress, revisions, and the Studying lists | Living |
 | [`04-PODCASTS.md`](./04-PODCASTS.md) | Story podcast episodes: ordered playable episodes from the published package, continuous playback, player, transcript, and background audio | Living |
+| [`05-VOCABULARY-GAMES.md`](./05-VOCABULARY-GAMES.md) | Story vocabulary games: deck from published vocabulary, eligibility thresholds, locked-deck mode, Multiple Choice wrong answers, and Story Mode | Living |
 | [`15-DOCUMENTATION-AND-PLANNING-GOVERNANCE.md`](./15-DOCUMENTATION-AND-PLANNING-GOVERNANCE.md) | Documentation, backlog & planning governance: Epic/Story/Task taxonomy, architecture lineage, YAML frontmatter & maintenance cadence | Living |

@@ -8,7 +8,7 @@ surfaces:
   - ios
 parent_epic: "docs/governance/backlog/epic-ab00bc-0003-vocabulary-games/EPIC-ab00bc-0003-VOCABULARY-GAMES.md"
 origin_workspace_id: "ab00bc"
-release: ""
+release: "R1"
 depends_on:
   - STORY-ab00bc-3.1
 ---
@@ -46,7 +46,7 @@ As a LearnCI learner on iOS, I want to fill in missing words while listening to 
 - [ ] **Task 3.2.4**: Add unit tests for repeated words, multi-token answers, Unicode ranges, missing audio, and two wrong answers.
 - [ ] **Task 3.2.5**: Prepare a local Supabase stack with the test content described in Section 5 and verify the flow in the simulator.
 - [ ] **Task 3.2.6**: Reconcile Section 5 and record `Test plan vs actual` in Section 6.
-- [ ] **Task 3.2.7**: Documentation reconciliation — record the shipped behavior in `docs/governance/architecture/03-VOCABULARY-GAMES.md`, creating it and its `README.md` row if it does not exist, and update `agent-os/standards/game-engine.md`.
+- [ ] **Task 3.2.7**: Documentation reconciliation — record the shipped behavior in `docs/governance/architecture/05-VOCABULARY-GAMES.md`, creating it and its `README.md` row if it does not exist, and update `agent-os/standards/game-engine.md`.
 - [ ] **Task 3.2.8**: Session handoff — record delivery evidence in Section 6.
 
 ---

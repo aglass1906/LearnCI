@@ -138,6 +138,12 @@ class DataManager {
         deckCache[deck.id] = deck
     }
     
+    /// What a story deck supports in the vocabulary games. Nil for bundled decks, which keep every option.
+    func storyGameProfile(for metadata: DeckMetadata) -> StoryGameProfile? {
+        guard let deck = deckCache[metadata.id], deck.isStoryDeck else { return nil }
+        return StoryGameProfile(cards: deck.cards)
+    }
+
     func loadDeck(from metadata: DeckMetadata) -> CardDeck? {
         // 1. Check Cache
         if let cached = deckCache[metadata.id] {

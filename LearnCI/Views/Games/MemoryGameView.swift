@@ -55,7 +55,7 @@ struct MemoryGameView: View {
                 // Grid
                 LazyVGrid(columns: columns, spacing: 10) {
                     ForEach(Array(viewModel.cards.enumerated()), id: \.element.id) { index, card in
-                        CardTile(card: card)
+                        CardTile(card: card, folderName: deck.baseFolderName)
                             .onTapGesture {
                                 GameFeedbackManager.shared.flip()
                                 withAnimation(.spring(response: 0.3, dampingFraction: 0.6)) {
@@ -169,6 +169,8 @@ struct MemoryGameView: View {
 
 struct CardTile: View {
     let card: MemoryCard
+    var folderName: String? = nil
+    @Environment(DataManager.self) private var dataManager
     
     var body: some View {
         ZStack {
@@ -192,29 +194,23 @@ struct CardTile: View {
                 .overlay(
                     Group {
                         if let mediaFile = card.mediaFile, !mediaFile.isEmpty {
-                            // Show image if available
-                            AsyncImage(url: imageURL(for: mediaFile)) { phase in
-                                switch phase {
-                                case .success(let image):
-                                    image
-                                        .resizable()
-                                        .aspectRatio(contentMode: .fill)
-                                        .clipShape(RoundedRectangle(cornerRadius: 10))
-                                        .padding(4)
-                                case .failure(_), .empty:
-                                    // Fallback to text if image fails
-                                    Text(card.content)
-                                        .font(.system(size: 14, weight: .semibold))
-                                        .multilineTextAlignment(.center)
-                                        .padding(4)
-                                        .foregroundColor(.black)
-                                @unknown default:
-                                    Text(card.content)
-                                        .font(.system(size: 14, weight: .semibold))
-                                        .multilineTextAlignment(.center)
-                                        .padding(4)
-                                        .foregroundColor(.black)
-                                }
+                            // Show image if available, through the shared resolver so story images load too
+                            if let image = dataManager.loadImage(folderName: folderName, filename: mediaFile) {
+                                // The clear base takes the card's size, so a fill-scaled image is cropped to it.
+                                Color.clear
+                                    .overlay(
+                                        Image(uiImage: image)
+                                            .resizable()
+                                            .aspectRatio(contentMode: .fill)
+                                    )
+                                    .clipShape(RoundedRectangle(cornerRadius: 10))
+                                    .padding(4)
+                            } else {
+                                Text(card.content)
+                                    .font(.system(size: 14, weight: .semibold))
+                                    .multilineTextAlignment(.center)
+                                    .padding(4)
+                                    .foregroundColor(.black)
                             }
                         } else {
                             // No image, show text
@@ -243,17 +239,4 @@ struct CardTile: View {
         .animation(.spring(response: 0.3, dampingFraction: 0.7), value: card.isMatched)
     }
     
-    // Helper to resolve image URL
-    private func imageURL(for filename: String) -> URL? {
-        // Try bundle resources first
-        let name = (filename as NSString).deletingPathExtension
-        let ext = (filename as NSString).pathExtension.isEmpty ? "jpg" : (filename as NSString).pathExtension
-        
-        if let url = Bundle.main.url(forResource: name, withExtension: ext, subdirectory: "Images") ??
-                      Bundle.main.url(forResource: name, withExtension: ext, subdirectory: "Resources/Images") {
-            return url
-        }
-        
-        return nil
-    }
 }

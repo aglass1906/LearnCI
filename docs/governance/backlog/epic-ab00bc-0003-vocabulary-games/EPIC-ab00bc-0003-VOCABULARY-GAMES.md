@@ -2,21 +2,21 @@
 id: "EPIC-ab00bc-0003"
 title: "Vocabulary Games"
 type: "epic-plan"
-status: "planned"
+status: "in_progress"
 created: "2026-12-30"
-updated: "2026-12-30"
+updated: "2026-12-31"
 surfaces:
   - ios
 stories_total: 3
 stories_done: 0
 origin_workspace_id: "ab00bc"
-horizon: "near"
+horizon: "now"
 ---
 
 # Epic ab00bc-3 — Vocabulary Games
 
 > **Category:** Master Backlog & Epic Execution Plan  
-> **Status:** 🟦 Planned  
+> **Status:** 🟨 In Progress  
 > **Master Epic Backlog:** [`docs/governance/backlog/BACKLOG.md`](../BACKLOG.md)  
 > **Living Execution Tracker:** [`docs/governance/STATUS.md`](../../STATUS.md)  
 > **Stories Directory:** [`./stories/`](./stories/)
@@ -45,7 +45,7 @@ The planned Stories let learners play these games with vocabulary and audio from
 
 | Story | Title | Status | Specification |
 |---|---|---|---|
-| [`Story ab00bc-3.1`](./stories/STORY-ab00bc-0003.0001-STORY-VOCABULARY-GAMES.md) | Story Vocabulary Games | 🟦 Planned | [`STORY-ab00bc-0003.0001`](./stories/STORY-ab00bc-0003.0001-STORY-VOCABULARY-GAMES.md) |
+| [`Story ab00bc-3.1`](./stories/STORY-ab00bc-0003.0001-STORY-VOCABULARY-GAMES.md) | Story Vocabulary Games | 🟪 Close-out | [`STORY-ab00bc-0003.0001`](./stories/STORY-ab00bc-0003.0001-STORY-VOCABULARY-GAMES.md) |
 | [`Story ab00bc-3.2`](./stories/STORY-ab00bc-0003.0002-STORY-LISTENING-CHALLENGE.md) | Story Listening Challenge | 🟦 Planned | [`STORY-ab00bc-0003.0002`](./stories/STORY-ab00bc-0003.0002-STORY-LISTENING-CHALLENGE.md) |
 | [`Story ab00bc-3.3`](./stories/STORY-ab00bc-0003.0003-ORDERING-GAMES.md) | Word Order & Scene Ordering Games | 🟦 Planned | [`STORY-ab00bc-0003.0003`](./stories/STORY-ab00bc-0003.0003-ORDERING-GAMES.md) |
 

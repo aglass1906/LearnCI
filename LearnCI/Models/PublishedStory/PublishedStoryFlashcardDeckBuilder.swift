@@ -171,6 +171,8 @@ nonisolated enum PublishedStoryFlashcardDeckBuilder {
             )
         )
         card.type = .standard
+        card.partOfSpeech = entry.partOfSpeech
+        card.cefrLevel = entry.estimatedCefr
         return card
     }
 

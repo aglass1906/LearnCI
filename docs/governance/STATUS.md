@@ -10,10 +10,11 @@
   - Next: **Story ab00bc-1.2** — Chapter Comprehension Quizzes
 - 🟨 **Epic ab00bc-0002** — Flashcards & Review (2/3 Stories complete)
   - Next: **Story ab00bc-2.3** — Spaced Review Schedule
+- 🟨 **Epic ab00bc-0003** — Vocabulary Games (0/3 Stories complete)
+  - 🟨 **Story ab00bc-3.1** (close-out; integration pending): Story Vocabulary Games
+  - Next: **Story ab00bc-3.2** — Story Listening Challenge
 - 🟨 **Epic ab00bc-0004** — Podcasts (1/2 Stories complete)
   - Next: **Story ab00bc-4.2** — Story Audio in the Podcasts Library
-- 🟨 **Epic ab00bc-0006** — Guided Study (1/2 Stories complete)
-  - 🟨 **Story ab00bc-6.2** (close-out; integration pending): Story Scene Look Up & Shadow
 
 ## Rollup
 
@@ -21,10 +22,10 @@
 |---|---|---|
 | ab00bc-0001 | Published Story V1 on iOS | 🟨 In progress |
 | ab00bc-0002 | Flashcards & Review | 🟨 In progress |
-| ab00bc-0003 | Vocabulary Games | ⬜ Planned |
+| ab00bc-0003 | Vocabulary Games | 🟨 In progress |
 | ab00bc-0004 | Podcasts | 🟨 In progress |
 | ab00bc-0005 | YouTube & Video | ⬜ Planned |
-| ab00bc-0006 | Guided Study | 🟨 In progress |
+| ab00bc-0006 | Guided Study | ✅ Complete |
 | ab00bc-0007 | Resource Library & Favorites | ⬜ Planned |
 | ab00bc-0008 | Progress & Coaching | ⬜ Planned |
 | ab00bc-0009 | Shared Playback & CarPlay | ⬜ Planned |
@@ -45,7 +46,7 @@
 - [x] [**Story ab00bc-2.2**](./backlog/epic-ab00bc-0002-flashcards-review/stories/STORY-ab00bc-0002.0002-SAVE-STORY-WORDS.md): Save Words & Sentences from Stories
 - [ ] [**Story ab00bc-2.3**](./backlog/epic-ab00bc-0002-flashcards-review/stories/STORY-ab00bc-0002.0003-SPACED-REVIEW-SCHEDULE.md): Spaced Review Schedule
 
-## Epic ab00bc-0003 — Vocabulary Games ⬜
+## Epic ab00bc-0003 — Vocabulary Games 🟨
 
 > Canonical Plan: [`EPIC-ab00bc-0003-VOCABULARY-GAMES.md`](./backlog/epic-ab00bc-0003-vocabulary-games/EPIC-ab00bc-0003-VOCABULARY-GAMES.md).
 
@@ -66,12 +67,11 @@
 
 - No Stories yet.
 
-## Epic ab00bc-0006 — Guided Study 🟨
+## Epic ab00bc-0006 — Guided Study ✅
 
 > Canonical Plan: [`EPIC-ab00bc-0006-GUIDED-STUDY.md`](./backlog/epic-ab00bc-0006-guided-study/EPIC-ab00bc-0006-GUIDED-STUDY.md).
 
-- [x] [**Story ab00bc-6.1**](./backlog/epic-ab00bc-0006-guided-study/stories/STORY-ab00bc-0006.0001-STORY-SCENE-STUDY.md): Story Scene Study
-- [ ] [**Story ab00bc-6.2**](./backlog/epic-ab00bc-0006-guided-study/stories/STORY-ab00bc-0006.0002-STORY-SCENE-LOOKUP-SHADOW.md): Story Scene Look Up & Shadow
+- ✅ **Epic ab00bc-0006 complete** (2 Stories): [Epic plan](./backlog/epic-ab00bc-0006-guided-study/EPIC-ab00bc-0006-GUIDED-STUDY.md)
 
 ## Epic ab00bc-0007 — Resource Library & Favorites ⬜
 

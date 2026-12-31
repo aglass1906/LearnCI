@@ -47,3 +47,16 @@ flowchart LR
 - **Universal Settings**: `sessionDuration`, `sessionCardGoal`, `order` (Sequential, Random, Smart Queue), `useTTSFallback`, `ttsRate`.
 - **Virtual Decks**: `DataManager.createVirtualDeck()` generates tag-filtered transient card lists without mutating local database records. Story flashcard decks are also virtual: `PublishedStoryFlashcardDeckBuilder` builds them from a published package, `DataManager.registerVirtualDeck` caches them, and `GameView` opens them locked to flashcards without changing the learner's last bundled deck.
 - **Card Constraints**: Memory Match card goal must be a multiple of 8.
+
+---
+
+## 4. Story Vocabulary Games
+
+Story games reuse the same lifecycle. `PublishedStoryGameDeckBuilder` builds a locked virtual deck from a published story, keeping cards with distinct words and translations. `GameView(locksDeck: true, startsAtGameSelection: true)` opens at game selection with only the supported games and never falls back to a bundled deck.
+
+- **Eligibility**: `StoryGameProfile` is the only place for thresholds. Story Mode from 1 card; Memory Match, Column Connect, Multiple Choice, and Word Rain from 3; Word Crush from 6. Grid sizes, Word Rain word counts, and Multiple Choice option counts are limited to what the deck supports, and `clamp` fixes saved options.
+- **Pictures and audio**: several words can share one scene image, so picture modes and the Column Connect image round use one card per image. Picture options need enough distinct images; **Audio Only** and the Column Connect audio round need audio on every card. Story images load through `DataManager.loadImage`.
+- **Multiple Choice**: story cards use text answers, with wrong answers chosen deterministically (same part of speech, close CEFR level, no duplicate meanings).
+- **Story Mode**: offered only for story decks, in story order, with translations as a hint.
+
+See [`05-VOCABULARY-GAMES.md`](../../docs/governance/architecture/05-VOCABULARY-GAMES.md).

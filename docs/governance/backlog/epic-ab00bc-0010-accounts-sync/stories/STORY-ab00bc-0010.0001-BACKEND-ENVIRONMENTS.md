@@ -3,7 +3,7 @@ id: "STORY-ab00bc-0010.0001"
 epic_id: "EPIC-ab00bc-0010"
 title: "Backend Environments (DEV, TEST, PROD)"
 type: "story-spec"
-status: "in_review"
+status: "closing"
 surfaces:
   - ios
 parent_epic: "docs/governance/backlog/epic-ab00bc-0010-accounts-sync/EPIC-ab00bc-0010-ACCOUNTS-SYNC.md"
@@ -19,7 +19,7 @@ review_url: ""
 # Story ab00bc-10.1 — Backend Environments (DEV, TEST, PROD)
 
 > **Parent Epic:** [Epic ab00bc-10 — Accounts, Profile & Sync](../EPIC-ab00bc-0010-ACCOUNTS-SYNC.md)  
-> **Status:** 🟧 In Review<br>
+> **Status:** 🟪 Close-out<br>
 > **Living Tracker:** [`docs/governance/STATUS.md`](../../../STATUS.md)
 
 ---
@@ -113,9 +113,9 @@ As a LearnCI developer testing the iOS app, I want to choose the DEV, TEST, or P
    - **Expected Outcome**: The header shows **Dana** with the **DEV** badge without asking you to sign in, and the library lists only **DEV Story: El Libro Secreto**.
 
 ### Operator Sign-Off
-- [ ] **Human Verification Verified By**: `[Operator Name / Handle]`
-- [ ] **Verification Date**: `YYYY-MM-DD`
-- [ ] **Outcome**: Pass / Needs Revision
+- [x] **Human Verification Verified By**: `Alan Glass`
+- [x] **Verification Date**: `2026-12-31`
+- [x] **Outcome**: Pass
 
 ---
 
@@ -141,4 +141,5 @@ As a LearnCI developer testing the iOS app, I want to choose the DEV, TEST, or P
   - On a first sign-in in a new environment, onboarding appears before the profile syncs and can overwrite the remote profile. This predates the Story.
 - **Next story guidance**: Put new Backend-related `UserDefaults` values in `BackendStorage.currentDefaults` and new files under `BackendStorage.current`. The disposable stacks are a ready place to work on sync isolation.
 
-- **Reviewed revision**: [Recorded by operator verification]
+
+- **Reviewed revision**: `903e913733a3d7fc546f3b3e9eaac60e07066c8c`

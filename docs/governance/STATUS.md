@@ -9,7 +9,7 @@
 - 🟨 **Epic ab00bc-0001** — Published Story V1 on iOS (1/2 Stories complete)
   - Next: **Story ab00bc-1.2** — Chapter Comprehension Quizzes
 - 🟨 **Epic ab00bc-0010** — Accounts, Profile & Sync (0/1 Stories complete)
-  - 🟧 **Story ab00bc-10.1** (awaiting verification): Backend Environments (DEV, TEST, PROD)
+  - 🟨 **Story ab00bc-10.1** (close-out; integration pending): Backend Environments (DEV, TEST, PROD)
 
 ## Rollup
 

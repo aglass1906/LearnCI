@@ -22,7 +22,7 @@ Target branch: Not configured
 ### Now
 
 - 🟨 **Epic ab00bc-0010** — Accounts, Profile & Sync — 0/1 Story
-  - 🟧 Story ab00bc-10.1 — Backend Environments (DEV, TEST, PROD)
+  - 🟨 Story ab00bc-10.1 — Backend Environments (DEV, TEST, PROD)
 
 ### R1 — First Release · TBD · **Active**
 

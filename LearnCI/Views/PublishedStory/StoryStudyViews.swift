@@ -144,15 +144,24 @@ struct StoryStudySessionView: View {
     }
 
     private var stageRail: some View {
+        ViewThatFits(in: .horizontal) {
+            railItems(fill: true)
+            ScrollView(.horizontal, showsIndicators: false) { railItems(fill: false) }
+        }
+    }
+
+    private func railItems(fill: Bool) -> some View {
         HStack(spacing: 8) {
             ForEach(session.chunk.stages) { stage in
                 let isCurrent = session.stage == stage
                 let isDone = isStageDone(stage)
                 Label(stage.title, systemImage: isDone ? "checkmark.circle.fill" : stage.icon)
-                    .font(.subheadline.weight(isCurrent ? .bold : .regular))
-                    .padding(.horizontal, 12)
+                    .font(.footnote.weight(isCurrent ? .bold : .regular))
+                    .lineLimit(1)
+                    .fixedSize(horizontal: true, vertical: false)
+                    .padding(.horizontal, 8)
                     .padding(.vertical, 6)
-                    .frame(maxWidth: .infinity)
+                    .frame(maxWidth: fill ? .infinity : nil)
                     .background(isCurrent ? Color.accentColor.opacity(0.18) : Color(.secondarySystemGroupedBackground), in: Capsule())
                     .foregroundStyle(isCurrent ? Color.accentColor : .secondary)
                     .accessibilityElement(children: .ignore)
@@ -178,6 +187,8 @@ struct StoryStudySessionView: View {
         switch session.phase {
         case .stage(.read): readStage
         case .stage(.listen): listenStage
+        case .stage(.lookUp): StoryStudyLookUpView(session: session, story: story, page: page, showTranslations: showTranslations)
+        case .stage(.shadow): StoryStudyShadowView(session: session, story: story, showTranslations: showTranslations)
         case .sceneDone: wrapUpView
         case .storyDone: storyDoneView
         }
@@ -340,7 +351,7 @@ struct StoryStudySessionView: View {
             switch session.phase {
             case .stage:
                 Button { confirmContinue = true } label: {
-                    Text("Continue").font(.headline).frame(maxWidth: .infinity)
+                    Text(isLastStage ? "Finish Scene" : "Continue").font(.headline).frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent).controlSize(.large)
             case .sceneDone:
@@ -363,11 +374,27 @@ struct StoryStudySessionView: View {
         .background(.bar)
     }
 
+    private var isLastStage: Bool {
+        guard let stage = session.stage else { return false }
+        return session.chunk.stages.last == stage
+    }
+
     private var confirmTitle: String {
-        session.stage == .listen ? "Leave Listen?" : "Leave Read?"
+        guard let stage = session.stage else { return "Continue?" }
+        return "Leave \(stage.title)?"
     }
 
     private var confirmMessage: String {
+        switch session.stage {
+        case .lookUp?:
+            let count = session.markedWords.count
+            return count == 0 ? "You haven't saved any words in this scene." : "You saved \(count) \(count == 1 ? "word" : "words") in this scene."
+        case .shadow?:
+            let total = session.chunk.shadowCards.count
+            let done = session.chunk.shadowCards.filter { $0.unitIDs.contains { session.shadowedUnitIDs.contains($0) } }.count
+            return "You recorded \(done) of \(total) lines."
+        default: break
+        }
         guard session.stage == .read else { return "This finishes the Listen stage for this scene." }
         if session.readSeconds >= StoryStudySession.readTargetSeconds { return "You reached the reading target." }
         return "You have read for \(Self.clock(session.readSeconds)) of the \(Self.clock(StoryStudySession.readTargetSeconds)) target."
@@ -433,6 +460,9 @@ struct StoryStudySessionView: View {
         case .listen?:
             player.attachStudy(story, sceneID: session.chunk.sceneID, loops: StoryStudySession.listenLoops)
             player.isInBackground = false
+        case .shadow?:
+            if !isStudyAudioCurrent { player.attachStudy(story, sceneID: session.chunk.sceneID, loops: 1) }
+            player.isInBackground = false
         default:
             stopAudio()
         }
@@ -461,6 +491,7 @@ struct StoryStudySessionView: View {
             switch session.stage {
             case .read?: session.addSeconds(1)
             case .listen?: if isStudyAudioCurrent && player.isPlaying { session.addSeconds(1) }
+            case .lookUp?, .shadow?: session.addSeconds(1)
             default: break
             }
             tick += 1

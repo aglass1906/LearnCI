@@ -1,21 +1,25 @@
 import Foundation
 import SwiftData
 
-/// The stages a scene runs through in story study. Look Up and Shadow arrive with Story ab00bc-6.2.
+/// The stages a scene runs through in story study. Look Up and Shadow follow Read and Listen.
 enum StoryStudyStage: String, Codable, CaseIterable, Identifiable, Sendable {
-    case read, listen
+    case read, listen, lookUp, shadow
 
     var id: String { rawValue }
     var title: String {
         switch self {
         case .read: return "Read"
         case .listen: return "Listen"
+        case .lookUp: return "Look Up"
+        case .shadow: return "Shadow"
         }
     }
     var icon: String {
         switch self {
         case .read: return "book"
         case .listen: return "headphones"
+        case .lookUp: return "magnifyingglass"
+        case .shadow: return "mic"
         }
     }
 }
@@ -111,6 +115,14 @@ final class StoryStudySceneProgress {
     var readCompleted: Bool
     var listenSeconds: Double
     var listenCompleted: Bool
+    var lookUpSeconds: Double = 0
+    var lookUpCompleted: Bool = false
+    /// Normalized lemmas the learner saved during Look Up, as JSON.
+    var markedWordsJSON: String = "[]"
+    var shadowSeconds: Double = 0
+    var shadowCompleted: Bool = false
+    /// Text unit IDs the learner shadowed (recorded a take for), as JSON.
+    var shadowedUnitIDsJSON: String = "[]"
     var isCompleted: Bool
     var updatedAt: Date
 
@@ -126,6 +138,30 @@ final class StoryStudySceneProgress {
         self.isCompleted = false
         self.updatedAt = now
     }
+
+    var markedWords: [String] {
+        get { Self.decode(markedWordsJSON) }
+        set { markedWordsJSON = Self.encode(newValue) }
+    }
+
+    var shadowedUnitIDs: [String] {
+        get { Self.decode(shadowedUnitIDsJSON) }
+        set { shadowedUnitIDsJSON = Self.encode(newValue) }
+    }
+
+    private static func encode(_ values: [String]) -> String {
+        (try? String(data: JSONEncoder().encode(values), encoding: .utf8)) ?? "[]"
+    }
+
+    private static func decode(_ json: String) -> [String] {
+        (try? JSONDecoder().decode([String].self, from: Data(json.utf8))) ?? []
+    }
+}
+
+/// One card in the Shadow stage: the text units of a paragraph that can be shadowed.
+struct ShadowCard: Identifiable, Equatable, Sendable {
+    let unitIDs: [String]
+    var id: String { unitIDs[0] }
 }
 
 /// One unit of story study: a prologue, scene, or epilogue page that has text.
@@ -137,11 +173,18 @@ struct StoryStudyChunk: Identifiable, Equatable, Sendable {
     let chapterTitle: String
     let unitIDs: [String]
     let hasAudio: Bool
+    /// One card per paragraph (or per unit when a paragraph has one), limited to units that have a clip
+    /// and the `shadowing` capability.
+    let shadowCards: [ShadowCard]
 
     var id: String { "\(rowID.uuidString.lowercased())/\(sceneID)" }
 
-    /// Stages offered for this chunk, in order. Listen needs recorded audio.
-    var stages: [StoryStudyStage] { hasAudio ? [.read, .listen] : [.read] }
+    /// Stages offered for this chunk, in order. Listen needs recorded audio; Shadow needs audio and a unit to shadow.
+    var stages: [StoryStudyStage] {
+        var stages: [StoryStudyStage] = hasAudio ? [.read, .listen, .lookUp] : [.read, .lookUp]
+        if hasAudio && !shadowCards.isEmpty { stages.append(.shadow) }
+        return stages
+    }
 
     /// Prologue, scene, and epilogue pages with at least one text unit, in reading order.
     /// Front matter, chapter intros, and back matter are skipped.
@@ -150,10 +193,17 @@ struct StoryStudyChunk: Identifiable, Equatable, Sendable {
         return story.pages.compactMap { page in
             guard [.prologue, .scene, .epilogue].contains(page.kind), !page.units.isEmpty,
                   seen.insert(page.sceneID).inserted else { return nil }
+            let hasAudio = !(story.playback.sceneItems[page.sceneID] ?? []).isEmpty
+            let cards: [ShadowCard] = hasAudio ? page.paragraphs.compactMap { paragraph in
+                let ids = paragraph.units.map(\.id).filter {
+                    story.clip(forUnit: $0) != nil && story.unitHasCapability($0, "shadowing")
+                }
+                return ids.isEmpty ? nil : ShadowCard(unitIDs: ids)
+            } : []
             return StoryStudyChunk(
                 rowID: story.rowID, sceneID: page.sceneID, pageID: page.id, title: page.title,
                 chapterTitle: page.chapterTitle, unitIDs: page.units.map(\.id),
-                hasAudio: !(story.playback.sceneItems[page.sceneID] ?? []).isEmpty
+                hasAudio: hasAudio, shadowCards: cards
             )
         }
     }

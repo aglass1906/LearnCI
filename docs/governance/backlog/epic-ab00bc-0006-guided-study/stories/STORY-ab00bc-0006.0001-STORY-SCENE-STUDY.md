@@ -3,7 +3,7 @@ id: "STORY-ab00bc-0006.0001"
 epic_id: "EPIC-ab00bc-0006"
 title: "Story Scene Study"
 type: "story-spec"
-status: "closing"
+status: "completed"
 surfaces:
   - ios
 parent_epic: "docs/governance/backlog/epic-ab00bc-0006-guided-study/EPIC-ab00bc-0006-GUIDED-STUDY.md"
@@ -19,7 +19,7 @@ review_url: ""
 # Story ab00bc-6.1 — Story Scene Study
 
 > **Parent Epic:** [Epic ab00bc-6 — Guided Study](../EPIC-ab00bc-0006-GUIDED-STUDY.md)  
-> **Status:** 🟪 Close-out<br>
+> **Status:** ✅ Completed  
 > **Living Tracker:** [`docs/governance/STATUS.md`](../../../STATUS.md)
 
 ---
@@ -121,3 +121,39 @@ As a LearnCI learner on iOS, I want to study a published story scene by scene, r
 - **Known gaps / deferred**: Look Up and Shadow (Story ab00bc-6.2). The Read audio plays once on request, not automatically. The overview keeps its existing tab bar. The four-pass loop was observed for the first pass only, and the loop counter in `PublishedStoryPlayer` has no automated test.
 
 - **Reviewed revision**: `4741ff58991f4f7b8318d3e5c2102e5f3674beb5`
+
+### Integration Evidence
+- Reviewed revision: `4741ff58991f4f7b8318d3e5c2102e5f3674beb5`
+- Integration mode: `ancestry`
+- Integration commit: `2b207b45b6038924bcca60f93a5c351bbd0ab063` on `main` (target resolved from Story override)
+- Integration evidence: Reviewed revision is an ancestor of the integration commit.
+- Final checks: `xcodebuild test -project LearnCI.xcodeproj -scheme LearnCI -destination 'platform=iOS Simulator,name=iPhone 17' -only-testing:LearnCITests` — passed: o .unauthenticated due to nil session
+DEBUG: Defaulting to .unauthenticated due to nil session
+DEBUG: Defaulting to .unauthenticated due to nil session
+DEBUG: Defaulting to .unauthenticated due to nil session
+DEBUG: Auth State Change Event: initialSession
+DEBUG: Session is NIL
+DEBUG: Defaulting to .unauthenticated due to nil session
+DEBUG: Auth State Change Event: initialSession
+DEBUG: Session is NIL
+DEBUG: Defaulting to .unauthenticated due to nil session
+DEBUG: Auth State Change Event: initialSession
+DEBUG: Session is NIL
+DEBUG: Defaulting to .unauthenticated due to nil session
+DEBUG: Auth State Change Event: initialSession
+DEBUG: Session is NIL
+DEBUG: Defaulting to .unauthenticated due to nil session
+DEBUG: Auth State Change Event: initialSession
+DEBUG: Session is NIL
+DEBUG: Defaulting to .unauthenticated due to nil session
+DEBUG: Auth State Change Event: initialSession
+DEBUG: Session is NIL
+DEBUG: Defaulting to .unauthenticated due to nil session
+
+Test session results, code coverage, and logs:
+	/Users/alanglass/Library/Developer/Xcode/DerivedData/LearnCI-gngpotimmxuwyodiofhucrvkaiov/Logs/Test/Test-LearnCI-2026.12.31_15-56-08--0500.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
+- Merge authorization: Alan Glass

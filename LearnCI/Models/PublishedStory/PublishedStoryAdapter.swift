@@ -95,6 +95,13 @@ nonisolated final class PublishedStoryAdapter: Sendable {
         return capabilities.byLanguage[targetLanguage]?.story.contains(name) == true
     }
 
+    /// True when the package marks this text unit with the capability, at the story level or for the target language.
+    func unitHasCapability(_ unitID: String, _ name: String) -> Bool {
+        let capabilities = package.learningManifest.capabilities
+        if capabilities.textUnits?[unitID]?.contains(name) == true { return true }
+        return capabilities.byLanguage[targetLanguage]?.textUnits[unitID]?.contains(name) == true
+    }
+
     init(rowID: UUID, package: V1.Package) {
         self.rowID = rowID
         self.package = package

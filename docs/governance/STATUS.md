@@ -12,9 +12,8 @@
   - Next: **Story ab00bc-2.3** — Spaced Review Schedule
 - 🟨 **Epic ab00bc-0004** — Podcasts (1/2 Stories complete)
   - Next: **Story ab00bc-4.2** — Story Audio in the Podcasts Library
-- 🟨 **Epic ab00bc-0006** — Guided Study (0/2 Stories complete)
-  - 🟨 **Story ab00bc-6.1** (close-out; integration pending): Story Scene Study
-  - Next: **Story ab00bc-6.2** — Story Scene Look Up & Shadow
+- 🟨 **Epic ab00bc-0006** — Guided Study (1/2 Stories complete)
+  - 🟧 **Story ab00bc-6.2** (awaiting verification): Story Scene Look Up & Shadow
 
 ## Rollup
 
@@ -71,7 +70,7 @@
 
 > Canonical Plan: [`EPIC-ab00bc-0006-GUIDED-STUDY.md`](./backlog/epic-ab00bc-0006-guided-study/EPIC-ab00bc-0006-GUIDED-STUDY.md).
 
-- [ ] [**Story ab00bc-6.1**](./backlog/epic-ab00bc-0006-guided-study/stories/STORY-ab00bc-0006.0001-STORY-SCENE-STUDY.md): Story Scene Study
+- [x] [**Story ab00bc-6.1**](./backlog/epic-ab00bc-0006-guided-study/stories/STORY-ab00bc-0006.0001-STORY-SCENE-STUDY.md): Story Scene Study
 - [ ] [**Story ab00bc-6.2**](./backlog/epic-ab00bc-0006-guided-study/stories/STORY-ab00bc-0006.0002-STORY-SCENE-LOOKUP-SHADOW.md): Story Scene Look Up & Shadow
 
 ## Epic ab00bc-0007 — Resource Library & Favorites ⬜

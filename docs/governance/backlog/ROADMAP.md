@@ -34,9 +34,8 @@ Target branch: Not configured
 - 🟨 **Epic ab00bc-0001** — Published Story V1 on iOS — 1/1 Story
 - 🟨 **Epic ab00bc-0002** — Flashcards & Review — 2/3 Stories
   - ⬜ Story ab00bc-2.3 — Spaced Review Schedule
-- 🟨 **Epic ab00bc-0006** — Guided Study — 0/2 Stories
-  - 🟨 Story ab00bc-6.1 — Story Scene Study
-  - ⬜ Story ab00bc-6.2 — Story Scene Look Up & Shadow
+- 🟨 **Epic ab00bc-0006** — Guided Study — 1/2 Stories
+  - 🟧 Story ab00bc-6.2 — Story Scene Look Up & Shadow
 
 ## Unscheduled
 

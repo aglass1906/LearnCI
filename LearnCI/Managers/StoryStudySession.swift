@@ -25,6 +25,12 @@ final class StoryStudySession {
     private(set) var phase: Phase
     private(set) var readSeconds: Double = 0
     private(set) var listenSeconds: Double = 0
+    private(set) var lookUpSeconds: Double = 0
+    private(set) var shadowSeconds: Double = 0
+    /// Normalized lemmas saved during Look Up for the current scene.
+    private(set) var markedWords: [String] = []
+    /// Text unit IDs shadowed in the current scene.
+    private(set) var shadowedUnitIDs: [String] = []
 
     @ObservationIgnored private let store: StoryStudyStore
     @ObservationIgnored private let context: ModelContext
@@ -77,6 +83,10 @@ final class StoryStudySession {
         let progress = store.sceneProgress(sceneID, state: state, in: context)
         readSeconds = progress.readSeconds
         listenSeconds = progress.listenSeconds
+        lookUpSeconds = progress.lookUpSeconds
+        shadowSeconds = progress.shadowSeconds
+        markedWords = progress.markedWords
+        shadowedUnitIDs = progress.shadowedUnitIDs
         phase = .stage(stage)
         store.save(state, in: context)
     }
@@ -96,8 +106,36 @@ final class StoryStudySession {
         case .listen:
             listenSeconds += seconds
             progress.listenSeconds = listenSeconds
+        case .lookUp:
+            lookUpSeconds += seconds
+            progress.lookUpSeconds = lookUpSeconds
+        case .shadow:
+            shadowSeconds += seconds
+            progress.shadowSeconds = shadowSeconds
         }
         progress.updatedAt = Date()
+    }
+
+    /// Records that the learner saved (or removed) a published word during Look Up.
+    func setWordMarked(_ key: String, marked: Bool) {
+        let progress = store.sceneProgress(chunk.sceneID, state: state, in: context)
+        var words = progress.markedWords.filter { $0 != key }
+        if marked { words.append(key) }
+        progress.markedWords = words
+        markedWords = words
+        progress.updatedAt = Date()
+        store.save(state, in: context)
+    }
+
+    /// Records that the learner recorded a take for a Shadow card.
+    func markShadowed(_ unitIDs: [String]) {
+        let progress = store.sceneProgress(chunk.sceneID, state: state, in: context)
+        var ids = progress.shadowedUnitIDs
+        for id in unitIDs where !ids.contains(id) { ids.append(id) }
+        progress.shadowedUnitIDs = ids
+        shadowedUnitIDs = ids
+        progress.updatedAt = Date()
+        store.save(state, in: context)
     }
 
     func persist() {
@@ -116,6 +154,12 @@ final class StoryStudySession {
         case .listen:
             progress.listenCompleted = true
             seconds = listenSeconds
+        case .lookUp:
+            progress.lookUpCompleted = true
+            seconds = lookUpSeconds
+        case .shadow:
+            progress.shadowCompleted = true
+            seconds = shadowSeconds
         }
         logActivity(stage: stage, seconds: seconds)
         let next = chunk.stages.drop { $0 != stage }.dropFirst().first
@@ -159,11 +203,20 @@ final class StoryStudySession {
         max(1, Int((seconds / 60).rounded()))
     }
 
+    static func activityType(for stage: StoryStudyStage) -> ActivityType {
+        switch stage {
+        case .read: return .reading
+        case .listen: return .listening
+        case .lookUp: return .flashcards
+        case .shadow: return .shadowing
+        }
+    }
+
     private func logActivity(stage: StoryStudyStage, seconds: Double) {
         let activity = UserActivity(
             date: Date(),
             minutes: Self.activityMinutes(forSeconds: seconds),
-            activityType: stage == .read ? .reading : .listening,
+            activityType: Self.activityType(for: stage),
             language: language,
             userID: state.userID,
             comment: "Story study (\(stage.title)): \(story.metadata.title) · Scene \(sceneNumber), \(chunk.title) [ID:\(story.rowID.uuidString.lowercased())]"

@@ -3,7 +3,7 @@ id: "STORY-ab00bc-0003.0001"
 epic_id: "EPIC-ab00bc-0003"
 title: "Story Vocabulary Games"
 type: "story-spec"
-status: "closing"
+status: "completed"
 surfaces:
   - ios
 parent_epic: "docs/governance/backlog/epic-ab00bc-0003-vocabulary-games/EPIC-ab00bc-0003-VOCABULARY-GAMES.md"
@@ -16,7 +16,7 @@ depends_on:
 # Story ab00bc-3.1 — Story Vocabulary Games
 
 > **Parent Epic:** [Epic ab00bc-3 — Vocabulary Games](../EPIC-ab00bc-0003-VOCABULARY-GAMES.md)  
-> **Status:** 🟪 Close-out<br>
+> **Status:** ✅ Completed  
 > **Living Tracker:** [`docs/governance/STATUS.md`](../../../STATUS.md)
 
 ---
@@ -116,3 +116,34 @@ As a LearnCI learner on iOS, I want to play vocabulary games with words from a s
 - **Known gaps / deferred**: No way to stop a game mid-session (existing behavior for every game). The Multiple Choice tile still says "4 options" even when fewer are offered. Long phrases on small tiles were not checked. Column Connect's header counts links across rounds (for example 4 / 7 at the start of the three-pair image round). The two test stories were derived from the existing test story and are not in a seed file.
 
 - **Reviewed revision**: `c5ec059c4e4be5bdbf7d705cb8dee649f253b70d`
+
+### Integration Evidence
+- Reviewed revision: `c5ec059c4e4be5bdbf7d705cb8dee649f253b70d`
+- Integration mode: `ancestry`
+- Integration commit: `7a752e262e01e396bb10b7c07b68b205110bc49a` on `main` (target resolved from Project default)
+- Integration evidence: Reviewed revision is an ancestor of the integration commit.
+- Final checks: `xcodebuild test -project LearnCI.xcodeproj -scheme LearnCI -destination 'platform=iOS Simulator,name=iPhone 17' -only-testing:LearnCITests` — passed: on
+DEBUG: Session is NIL
+DEBUG: Auth State Change Event: initialSession
+DEBUG: Session is NIL
+DEBUG: Defaulting to .unauthenticated due to nil session
+DEBUG: Defaulting to .unauthenticated due to nil session
+DEBUG: Defaulting to .unauthenticated due to nil session
+DEBUG: Defaulting to .unauthenticated due to nil session
+DEBUG: Defaulting to .unauthenticated due to nil session
+DEBUG: Defaulting to .unauthenticated due to nil session
+DEBUG: Defaulting to .unauthenticated due to nil session
+DEBUG: Defaulting to .unauthenticated due to nil session
+DEBUG: Defaulting to .unauthenticated due to nil session
+DEBUG: Defaulting to .unauthenticated due to nil session
+DEBUG: Defaulting to .unauthenticated due to nil session
+2026-12-31 17:12:31.752787-0500 LearnCI[98930:77977064] [player] <<<< FigFilePlayer >>>> signalled err=-12864 at <>:10696
+2026-12-31 17:12:31.753006-0500 LearnCI[98930:77977064] [player] <<<< FigFilePlayer >>>> signalled err=-12864 at <>:10696
+
+Test session results, code coverage, and logs:
+	/Users/alanglass/Library/Developer/Xcode/DerivedData/LearnCI-fsgitofmhwbvkefaluqeyxphcqhh/Logs/Test/Test-LearnCI-2026.12.31_17-11-49--0500.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
+- Merge authorization: Alan Glass

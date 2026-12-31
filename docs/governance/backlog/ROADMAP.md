@@ -44,8 +44,7 @@ Target branch: Not configured
 
 - ⬜ **Epic ab00bc-0001** — Published Story V1 on iOS — 0/1 Story
   - ⬜ Story ab00bc-1.2 — Chapter Comprehension Quizzes
-- 🟨 **Epic ab00bc-0004** — Podcasts — 0/2 Stories
-  - 🟨 Story ab00bc-4.1 — Story Podcast Episodes
+- 🟨 **Epic ab00bc-0004** — Podcasts — 1/2 Stories
   - ⬜ Story ab00bc-4.2 — Story Audio in the Podcasts Library
 
 ### Near

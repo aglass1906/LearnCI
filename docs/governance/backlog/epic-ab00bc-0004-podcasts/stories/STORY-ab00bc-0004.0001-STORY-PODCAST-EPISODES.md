@@ -3,7 +3,7 @@ id: "STORY-ab00bc-0004.0001"
 epic_id: "EPIC-ab00bc-0004"
 title: "Story Podcast Episodes"
 type: "story-spec"
-status: "closing"
+status: "completed"
 surfaces:
   - ios
 parent_epic: "docs/governance/backlog/epic-ab00bc-0004-podcasts/EPIC-ab00bc-0004-PODCASTS.md"
@@ -19,7 +19,7 @@ review_url: ""
 # Story ab00bc-4.1 — Story Podcast Episodes
 
 > **Parent Epic:** [Epic ab00bc-4 — Podcasts](../EPIC-ab00bc-0004-PODCASTS.md)  
-> **Status:** 🟪 Close-out<br>
+> **Status:** ✅ Completed  
 > **Living Tracker:** [`docs/governance/STATUS.md`](../../../STATUS.md)
 
 ---
@@ -117,3 +117,13 @@ As a LearnCI learner on iOS, I want to listen to a story as a list of podcast ep
 - **Known gaps / deferred**: Saved listening position, downloads, listing under **Input → Podcasts** (Story ab00bc-4.2), and CarPlay remain out of scope. The transcript highlights whole lines, not individual words. Speed is not saved between sessions.
 
 - **Reviewed revision**: `bb69a9807245000f609df3a4303a3fad8f9d5676`
+
+### Integration Evidence
+- Reviewed revision: `bb69a9807245000f609df3a4303a3fad8f9d5676`
+- Integration mode: `ancestry`
+- Integration commit: `3c09c3956eba66991f585d2caadfcd67abf4b0ef` on `main` (target resolved from Story override)
+- Integration evidence: Reviewed revision is an ancestor of the integration commit.
+- Final checks: `./scripts/sync-contracts.sh && xcodebuild test -project LearnCI.xcodeproj -scheme LearnCI -destination 'platform=iOS Simulator,name=iPhone 17' -only-testing:LearnCITests && ./govern.py lint-docs` — passed: Syncing contracts to /private/var/folders/dm/3pd3sk9x255_mpjk1l3d9g4w0000gn/T/governance-closeout-7y2vab62/integrated/LearnCITests/Fixtures/Contracts...
+Warning: Local LearnCI_Contracts not found. Pull from remote repository if in CI.
+✅ Contracts synchronized successfully.
+- Merge authorization: Alan Glass

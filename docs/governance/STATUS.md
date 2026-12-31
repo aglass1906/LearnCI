@@ -10,8 +10,7 @@
   - Next: **Story ab00bc-1.2** — Chapter Comprehension Quizzes
 - 🟨 **Epic ab00bc-0002** — Flashcards & Review (2/3 Stories complete)
   - Next: **Story ab00bc-2.3** — Spaced Review Schedule
-- 🟨 **Epic ab00bc-0004** — Podcasts (0/2 Stories complete)
-  - 🟨 **Story ab00bc-4.1** (close-out; integration pending): Story Podcast Episodes
+- 🟨 **Epic ab00bc-0004** — Podcasts (1/2 Stories complete)
   - Next: **Story ab00bc-4.2** — Story Audio in the Podcasts Library
 
 ## Rollup
@@ -56,7 +55,7 @@
 
 > Canonical Plan: [`EPIC-ab00bc-0004-PODCASTS.md`](./backlog/epic-ab00bc-0004-podcasts/EPIC-ab00bc-0004-PODCASTS.md).
 
-- [ ] [**Story ab00bc-4.1**](./backlog/epic-ab00bc-0004-podcasts/stories/STORY-ab00bc-0004.0001-STORY-PODCAST-EPISODES.md): Story Podcast Episodes
+- [x] [**Story ab00bc-4.1**](./backlog/epic-ab00bc-0004-podcasts/stories/STORY-ab00bc-0004.0001-STORY-PODCAST-EPISODES.md): Story Podcast Episodes
 - [ ] [**Story ab00bc-4.2**](./backlog/epic-ab00bc-0004-podcasts/stories/STORY-ab00bc-0004.0002-STORY-AUDIO-IN-PODCASTS.md): Story Audio in the Podcasts Library
 
 ## Epic ab00bc-0005 — YouTube & Video ⬜

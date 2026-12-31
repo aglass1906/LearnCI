@@ -8,7 +8,7 @@ updated: "2026-12-31"
 surfaces:
   - ios
 stories_total: 2
-stories_done: 0
+stories_done: 1
 origin_workspace_id: "ab00bc"
 horizon: "now"
 ---
@@ -45,7 +45,7 @@ Every published story also carries an in-app `podcast` playlist. The planned Sto
 
 | Story | Title | Status | Specification |
 |---|---|---|---|
-| [`Story ab00bc-4.1`](./stories/STORY-ab00bc-0004.0001-STORY-PODCAST-EPISODES.md) | Story Podcast Episodes | 🟪 Close-out | [`STORY-ab00bc-0004.0001`](./stories/STORY-ab00bc-0004.0001-STORY-PODCAST-EPISODES.md) |
+| [`Story ab00bc-4.1`](./stories/STORY-ab00bc-0004.0001-STORY-PODCAST-EPISODES.md) | Story Podcast Episodes | ✅ Completed | [`STORY-ab00bc-0004.0001`](./stories/STORY-ab00bc-0004.0001-STORY-PODCAST-EPISODES.md) |
 | [`Story ab00bc-4.2`](./stories/STORY-ab00bc-0004.0002-STORY-AUDIO-IN-PODCASTS.md) | Story Audio in the Podcasts Library | 🟦 Planned | [`STORY-ab00bc-0004.0002`](./stories/STORY-ab00bc-0004.0002-STORY-AUDIO-IN-PODCASTS.md) |
 
 **Later work, not yet scaffolded**

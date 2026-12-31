@@ -34,7 +34,7 @@ class YouTubeManager {
     var isRecommendedLoading: Bool = false
     var errorMessage: String?
     
-    private let defaults = UserDefaults.standard
+    private let defaults = BackendStorage.currentDefaults
     private let accountKey = "youtube_account"
     private let tokenKey = "youtube_access_token"
     

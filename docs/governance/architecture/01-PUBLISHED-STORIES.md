@@ -65,7 +65,7 @@ Failures are logged as the row ID and error kind only. The app never reads legac
 - Package paths have the form `<bucket>/<object key>`. Only `AppConfig.storyMediaBucket` (default `audio-stories`) is accepted. Traversal, encoded traversal, absolute URLs, and query characters are rejected.
 - `stories.remote_cover_path` is an object key inside the same bucket.
 - Audio is cached under its `content_hash`, and downloads whose SHA-256 differs are discarded.
-- Caches live in `Caches/PublishedStories`. Profile actions clear them.
+- Caches live in `Caches/PublishedStories` for PROD and in a separate directory for each other Backend environment. Profile actions clear them.
 
 ## Reading and listening
 
@@ -84,13 +84,7 @@ Tapping a line, or its speaker button, plays that unit's clip and then returns t
 
 ## Backend configuration
 
-`AppConfig` holds the Supabase URL, public key, and media bucket. Debug builds accept launch arguments:
-
-```bash
-xcrun simctl launch booted com.sankofaplex.LearnCI -supabaseURL http://127.0.0.1:54321 -supabaseKey <public key> [-supabaseMediaBucket <bucket>]
-```
-
-Both `-supabaseURL` and `-supabaseKey` are required. Release builds always use production.
+`AppConfig` holds the Supabase URL, public key, and media bucket of the active Backend. Debug builds can choose a DEV or TEST environment from `Config/BackendEnvironments.json`, as described in [02-BACKEND-ENVIRONMENTS.md](./02-BACKEND-ENVIRONMENTS.md). Release builds always use production.
 
 ## Not yet supported
 

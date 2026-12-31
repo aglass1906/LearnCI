@@ -23,6 +23,10 @@ struct AuthView: View {
                     VStack(spacing: 28) {
                         Spacer(minLength: 36)
 
+                        #if DEBUG
+                        BackendEnvironmentBadge()
+                        #endif
+
                         VStack(spacing: 14) {
                             Image(systemName: "sparkles.rectangle.stack.fill")
                                 .font(.system(size: 70))
@@ -106,6 +110,10 @@ struct AuthView: View {
                         }
                         .padding(22)
                         .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 28))
+
+                        #if DEBUG
+                        BackendEnvironmentPicker(style: .signIn)
+                        #endif
 
                         Text("By continuing, you agree to our Terms of Service.")
                             .font(.caption2)

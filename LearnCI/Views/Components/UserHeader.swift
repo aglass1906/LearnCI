@@ -4,6 +4,9 @@ import SwiftData
 struct UserHeader: View {
     @Environment(AuthManager.self) private var authManager
     @Environment(\.modelContext) private var modelContext
+    #if DEBUG
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    #endif
     @Binding var showProfile: Bool
     @Binding var currentTab: AppTab
     var onSelectTab: (AppTab) -> Void
@@ -83,10 +86,20 @@ struct UserHeader: View {
                         Image(systemName: "person.circle.fill")
                             .font(.title2)
                             .foregroundStyle(.secondary)
+                        #if DEBUG
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(profile.name)
+                                .font(.headline)
+                                .fontWeight(.bold)
+                                .foregroundStyle(.primary)
+                            if !dynamicTypeSize.isAccessibilitySize { BackendEnvironmentBadge() }
+                        }
+                        #else
                         Text(profile.name)
                             .font(.headline)
                             .fontWeight(.bold)
                             .foregroundStyle(.primary)
+                        #endif
                     }
                 }
                 .buttonStyle(.plain)
@@ -139,6 +152,9 @@ struct UserHeader: View {
                 }
                 .buttonStyle(.plain)
             }
+            #if DEBUG
+            .modifier(BackendHeaderBadgeRow(isShown: dynamicTypeSize.isAccessibilitySize))
+            #endif
             .padding(.horizontal)
             .padding(.vertical, 12)
             .background(Color(UIColor.systemBackground))

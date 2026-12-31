@@ -45,13 +45,24 @@ class AuthManager {
     var isPasswordResetRequired = false
     private let emailAuthRedirectURL = URL(string: "learnci://auth/callback")!
 
+    /// PROD keeps the SDK's default session storage. Other environments get their own
+    /// Keychain service, because the default key collides for hosts such as 127.0.0.1.
+    static func authOptions(for storage: BackendStorage) -> SupabaseClientOptions.AuthOptions {
+        guard let service = storage.sessionKeychainService else {
+            return SupabaseClientOptions.AuthOptions(emitLocalSessionAsInitialSession: true)
+        }
+        return SupabaseClientOptions.AuthOptions(
+            storage: KeychainLocalStorage(service: service),
+            storageKey: storage.sessionStorageKey,
+            emitLocalSessionAsInitialSession: true
+        )
+    }
+
     init() {
         self.supabase = SupabaseClient(
             supabaseURL: URL(string: AppConfig.supabaseProjectURL)!,
             supabaseKey: AppConfig.supabasePublicKey,
-            options: SupabaseClientOptions(
-                auth: SupabaseClientOptions.AuthOptions(emitLocalSessionAsInitialSession: true)
-            )
+            options: SupabaseClientOptions(auth: Self.authOptions(for: .current))
         )
         if UITestMode.isActive {
             state = UITestMode.startsAuthenticated

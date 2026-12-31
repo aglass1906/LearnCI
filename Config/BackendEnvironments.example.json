@@ -1,0 +1,21 @@
+{
+  "default_environment": "dev",
+  "environments": [
+    {
+      "id": "dev",
+      "name": "DEV",
+      "supabase_url": "",
+      "publishable_key": "",
+      "media_bucket": "audio-stories",
+      "web_portal_url": ""
+    },
+    {
+      "id": "test",
+      "name": "TEST",
+      "supabase_url": "",
+      "publishable_key": "",
+      "media_bucket": "audio-stories",
+      "web_portal_url": ""
+    }
+  ]
+}

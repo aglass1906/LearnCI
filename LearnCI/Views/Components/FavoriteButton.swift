@@ -37,7 +37,7 @@ struct FavoriteButton: View {
         self.sourceResourceId = sourceResourceId
         
         // Setup query to watch specific item
-        let userID = UserDefaults.standard.string(forKey: "userID") ?? "" // Fallback or need auth injection
+        let userID = BackendStorage.currentDefaults.string(forKey: "userID") ?? "" // Fallback or need auth injection
         _favorites = Query(filter: #Predicate<Favorite> {
             $0.consumptionUrl == consumptionUrl // && $0.userID == userID (predicate limitation, handled in logic)
         })

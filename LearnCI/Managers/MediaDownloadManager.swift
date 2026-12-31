@@ -30,7 +30,7 @@ final class MediaDownloadManager {
         }
     }
 
-    init(defaults: UserDefaults = .standard, rootDirectory: URL? = nil) {
+    init(defaults: UserDefaults = BackendStorage.currentDefaults, rootDirectory: URL? = nil) {
         self.defaults = defaults
         self.rootDirectory = rootDirectory
         records = defaults.dictionary(forKey: recordsKey) as? [String: String] ?? [:]
@@ -116,12 +116,12 @@ final class MediaDownloadManager {
         let base = if let rootDirectory {
             rootDirectory
         } else {
-            try fileManager.url(
+            BackendStorage.current.supportDirectory(in: try fileManager.url(
                 for: .applicationSupportDirectory,
                 in: .userDomainMask,
                 appropriateFor: nil,
                 create: true
-            )
+            ))
         }
         let directory = base.appendingPathComponent("LearnCIDownloads", isDirectory: true)
         try fileManager.createDirectory(at: directory, withIntermediateDirectories: true)

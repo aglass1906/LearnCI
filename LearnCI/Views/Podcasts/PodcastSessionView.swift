@@ -593,18 +593,18 @@ struct PodcastSessionView: View {
     private func saveSessionState() {
         guard !episodes.isEmpty else { return }
         let ids = episodes.map { $0.id.uuidString }
-        UserDefaults.standard.set(ids, forKey: "podcastSession.episodeIDs")
-        UserDefaults.standard.set(currentIndex, forKey: "podcastSession.currentIndex")
-        UserDefaults.standard.set(sessionMinutes, forKey: "podcastSession.minutes")
+        BackendStorage.currentDefaults.set(ids, forKey: "podcastSession.episodeIDs")
+        BackendStorage.currentDefaults.set(currentIndex, forKey: "podcastSession.currentIndex")
+        BackendStorage.currentDefaults.set(sessionMinutes, forKey: "podcastSession.minutes")
         if let start = sessionStartTime {
-            UserDefaults.standard.set(start, forKey: "podcastSession.startTime")
+            BackendStorage.currentDefaults.set(start, forKey: "podcastSession.startTime")
         }
     }
 
     private func clearSessionState() {
         ["podcastSession.episodeIDs", "podcastSession.currentIndex",
          "podcastSession.minutes", "podcastSession.startTime"].forEach {
-            UserDefaults.standard.removeObject(forKey: $0)
+            BackendStorage.currentDefaults.removeObject(forKey: $0)
         }
     }
 }

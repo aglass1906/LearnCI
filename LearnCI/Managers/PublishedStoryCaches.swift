@@ -4,11 +4,8 @@ import ImageIO
 import UIKit
 
 nonisolated enum PublishedStoryStorage {
-    /// Separate roots per Backend so a Debug override never mixes with production data.
-    static var root: URL {
-        let name = AppConfig.backend.isOverride ? "PublishedStories-local" : "PublishedStories"
-        return URL.cachesDirectory.appendingPathComponent(name, isDirectory: true)
-    }
+    /// Separate roots per Backend environment so their data never mixes.
+    static var root: URL { BackendStorage.current.storyCacheDirectory() }
 
     static func sha256(_ data: Data) -> String {
         SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()

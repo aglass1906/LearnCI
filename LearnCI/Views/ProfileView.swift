@@ -37,6 +37,9 @@ struct ProfileView: View {
                 }
                 
                 Section("Development") {
+                    #if DEBUG
+                    BackendEnvironmentPicker(style: .profile)
+                    #endif
                     Button("Remove All Profiles", role: .destructive) {
                         showDeleteConfirmation = true
                     }

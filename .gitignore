@@ -75,5 +75,6 @@ fastlane/screenshots/**/*.png
 fastlane/test_output
 ## Local secrets & machine files
 Config/Secrets.xcconfig
+Config/BackendEnvironments.json
 .DS_Store
 .antigravitycli/

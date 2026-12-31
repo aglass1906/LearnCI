@@ -12,33 +12,28 @@ import UIKit
 @main
 struct LearnCIApp: App {
     @UIApplicationDelegateAdaptor(LearnCIAppDelegate.self) private var appDelegate
-    @State private var dataManager = DataManager()
-    @State private var youtubeManager = YouTubeManager()
-    @State private var authManager: AuthManager
-    @State private var syncManager: SyncManager
-    @State private var locationManager = LocationManager()
-    @State private var audioManager = AudioManager.shared
-    @State private var playbackQueueManager = PlaybackQueueManager.shared
-    @State private var mediaDownloadManager = MediaDownloadManager.shared
-    @State private var savedStudyWordManager: SavedStudyWordManager
-    @State private var storyLibrary: PublishedStoryLibrary
-    @State private var storyPlayer: PublishedStoryPlayer
-    @State private var mediaStudyStore = MediaStudyStore()
-    @State private var mediaPlaybackStore = MediaPlaybackStore()
+    @State private var services: AppServices?
+    #if DEBUG
+    @State private var backendEnvironment: BackendEnvironmentManager
+    #endif
 
     init() {
         UITestMode.applyLaunchResets()
-        let auth = AuthManager()
-        _authManager = State(initialValue: auth)
-        let library = PublishedStoryLibrary(authManager: auth)
-        _storyLibrary = State(initialValue: library)
-        _storyPlayer = State(initialValue: PublishedStoryPlayer(audioManager: .shared, mediaCache: library.mediaCache))
-        _syncManager = State(initialValue: SyncManager(authManager: auth, storyLibrary: library))
-        _savedStudyWordManager = State(initialValue: SavedStudyWordManager(authManager: auth))
-        CarPlayEnvironment.shared.configure(modelContainer: Self.sharedModelContainer)
+        #if DEBUG
+        // The Backend is resolved before any manager or store exists.
+        let environment = BackendEnvironmentManager(launch: .current)
+        _backendEnvironment = State(initialValue: environment)
+        let services = environment.active == nil ? nil : AppServices()
+        if let services {
+            environment.stopAudio = { [unowned services] in services.stopAudio() }
+        }
+        #else
+        let services: AppServices? = AppServices()
+        #endif
+        _services = State(initialValue: services)
         print("Documents Directory: \(URL.documentsDirectory.path)")
     }
-    
+
     static let sharedModelContainer: ModelContainer = {
         let schema = Schema([
             UserActivity.self,
@@ -60,7 +55,7 @@ struct LearnCIApp: App {
             MediaStudyState.self,
             MediaPlaybackState.self
         ])
-        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: UITestMode.isActive)
+        let modelConfiguration = BackendStorage.current.modelConfiguration(schema: schema, inMemory: UITestMode.isActive)
 
         do {
             return try ModelContainer(for: schema, configurations: [modelConfiguration])
@@ -69,31 +64,83 @@ struct LearnCIApp: App {
         }
     }()
 
-    var sharedModelContainer: ModelContainer { Self.sharedModelContainer }
-
     var body: some Scene {
         WindowGroup {
-            ContentView()
-                .environment(dataManager)
-                .environment(youtubeManager)
-                .environment(authManager)
-                .environment(syncManager)
-                .environment(locationManager)
-                .environment(audioManager)
-                .environment(playbackQueueManager)
-                .environment(mediaDownloadManager)
-                .environment(savedStudyWordManager)
-                .environment(storyLibrary)
-                .environment(storyPlayer)
-                .environment(mediaStudyStore)
-                .environment(mediaPlaybackStore)
-                .onOpenURL { url in
-                    print("DEBUG: LearnCIApp received URL: \(url.absoluteString)")
-                    Task {
-                        try? await authManager.handleIncomingURL(url)
-                    }
-                }
+            #if DEBUG
+            if let services {
+                services.rootView
+                    .backendReopenCover(backendEnvironment)
+                    .environment(backendEnvironment)
+                    .modelContainer(Self.sharedModelContainer)
+            } else {
+                BackendLaunchProblemView()
+                    .environment(backendEnvironment)
+            }
+            #else
+            services?.rootView
+                .modelContainer(Self.sharedModelContainer)
+            #endif
         }
-        .modelContainer(sharedModelContainer)
+    }
+}
+
+/// The managers shared by the whole app for the life of the process.
+@MainActor
+private final class AppServices {
+    let dataManager = DataManager()
+    let youtubeManager = YouTubeManager()
+    let authManager: AuthManager
+    let syncManager: SyncManager
+    let locationManager = LocationManager()
+    let audioManager = AudioManager.shared
+    let playbackQueueManager = PlaybackQueueManager.shared
+    let mediaDownloadManager = MediaDownloadManager.shared
+    let savedStudyWordManager: SavedStudyWordManager
+    let storyLibrary: PublishedStoryLibrary
+    let storyPlayer: PublishedStoryPlayer
+    let mediaStudyStore = MediaStudyStore()
+    let mediaPlaybackStore = MediaPlaybackStore()
+
+    init() {
+        let auth = AuthManager()
+        authManager = auth
+        let library = PublishedStoryLibrary(authManager: auth)
+        storyLibrary = library
+        storyPlayer = PublishedStoryPlayer(audioManager: .shared, mediaCache: library.mediaCache)
+        syncManager = SyncManager(authManager: auth, storyLibrary: library)
+        savedStudyWordManager = SavedStudyWordManager(authManager: auth)
+        CarPlayEnvironment.shared.configure(modelContainer: LearnCIApp.sharedModelContainer)
+    }
+
+    #if DEBUG
+    func stopAudio() {
+        storyPlayer.stop()
+        audioManager.stopAudio()
+        audioManager.stopAmbient()
+        BackgroundPlaybackSession.shared.clear()
+    }
+    #endif
+
+    var rootView: some View {
+        ContentView()
+            .environment(dataManager)
+            .environment(youtubeManager)
+            .environment(authManager)
+            .environment(syncManager)
+            .environment(locationManager)
+            .environment(audioManager)
+            .environment(playbackQueueManager)
+            .environment(mediaDownloadManager)
+            .environment(savedStudyWordManager)
+            .environment(storyLibrary)
+            .environment(storyPlayer)
+            .environment(mediaStudyStore)
+            .environment(mediaPlaybackStore)
+            .onOpenURL { [authManager] url in
+                print("DEBUG: LearnCIApp received URL: \(url.absoluteString)")
+                Task {
+                    try? await authManager.handleIncomingURL(url)
+                }
+            }
     }
 }

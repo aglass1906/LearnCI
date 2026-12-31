@@ -217,17 +217,4 @@ final class PublishedStoryContractTests: XCTestCase {
         XCTAssertNil(resolver.url(forObjectKey: "https://example.com/a.jpg"))
         XCTAssertNil(resolver.url(forPackagePath: nil))
     }
-
-    // MARK: Backend override
-
-    func testBackendOverrideOnlyWhenAllowed() {
-        let args = ["LearnCI", "-supabaseURL", "http://127.0.0.1:54321/", "-supabaseKey", "local", "-supabaseMediaBucket", "media"]
-        let local = AppConfig.resolveBackend(arguments: args, allowsOverride: true)
-        XCTAssertEqual(local.url, "http://127.0.0.1:54321")
-        XCTAssertEqual(local.publicKey, "local")
-        XCTAssertEqual(local.mediaBucket, "media")
-        XCTAssertEqual(AppConfig.resolveBackend(arguments: args, allowsOverride: false), AppConfig.productionBackend)
-        XCTAssertEqual(AppConfig.resolveBackend(arguments: Array(args.prefix(3)), allowsOverride: true), AppConfig.productionBackend)
-        XCTAssertEqual(AppConfig.productionBackend.mediaBucket, "audio-stories")
-    }
 }

@@ -37,7 +37,7 @@ final class PlaybackQueueManager {
     init(
         audioManager: AudioManager,
         downloads: MediaDownloadManager = .shared,
-        defaults: UserDefaults = .standard
+        defaults: UserDefaults = BackendStorage.currentDefaults
     ) {
         self.audioManager = audioManager
         self.downloads = downloads

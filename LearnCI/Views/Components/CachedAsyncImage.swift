@@ -80,9 +80,11 @@ private final class ImageCacheStore {
     init() {
         memoryCache.countLimit = 200
 
+        let storage = BackendStorage.current
         urlCache = URLCache(
             memoryCapacity: 50 * 1024 * 1024,
-            diskCapacity: 200 * 1024 * 1024
+            diskCapacity: 200 * 1024 * 1024,
+            directory: storage.namespace == nil ? nil : storage.cachesDirectory().appendingPathComponent("Images", isDirectory: true)
         )
 
         let config = URLSessionConfiguration.default

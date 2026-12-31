@@ -45,4 +45,5 @@ Resolve every path through `PublishedStoryMediaResolver`.
 - **API URL**: `https://vuygqrbludhuywupcbma.supabase.co`
 - **Database Migrations**: Located in `supabase/migrations/`
 - Direct SQL execution and schema migrations during automated agent tasks must use Supabase MCP tools (`mcp__supabase__execute_sql` / `mcp__supabase__apply_migration`).
-- **Debug override**: Debug builds accept `-supabaseURL <url> -supabaseKey <key>` and optional `-supabaseMediaBucket <bucket>` launch arguments. Release builds always use production.
+- **Backend environments**: Debug builds read DEV and TEST from the gitignored `Config/BackendEnvironments.json` (template: `Config/BackendEnvironments.example.json`) and accept `-backendEnvironment <id>` for one launch. Release builds always use production. See [Backend Environments architecture](../../docs/governance/architecture/02-BACKEND-ENVIRONMENTS.md).
+- **Per-environment storage**: Read the Backend only through `AppConfig`. Store `UserDefaults` values that refer to Backend data in `BackendStorage.currentDefaults`, and files under `BackendStorage.current` directories.

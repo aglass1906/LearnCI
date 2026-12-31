@@ -579,10 +579,10 @@ struct PodcastListView: View {
     }
 
     private func refreshAllPodcastsIfStale() async {
-        let lastRefresh = UserDefaults.standard.object(forKey: Self.lastFullRefreshKey) as? Date ?? .distantPast
+        let lastRefresh = BackendStorage.currentDefaults.object(forKey: Self.lastFullRefreshKey) as? Date ?? .distantPast
         guard Date().timeIntervalSince(lastRefresh) > Self.fullRefreshInterval else { return }
         await refreshAllPodcasts(showProgress: false)
-        UserDefaults.standard.set(Date(), forKey: Self.lastFullRefreshKey)
+        BackendStorage.currentDefaults.set(Date(), forKey: Self.lastFullRefreshKey)
     }
 
     private func refreshAllPodcasts(showProgress: Bool) async {
@@ -597,13 +597,13 @@ struct PodcastListView: View {
     }
 
     private func checkForResumableSession() {
-        guard let ids = UserDefaults.standard.stringArray(forKey: "podcastSession.episodeIDs"),
+        guard let ids = BackendStorage.currentDefaults.stringArray(forKey: "podcastSession.episodeIDs"),
               !ids.isEmpty else {
             resumableSession = nil
             return
         }
-        let index = UserDefaults.standard.integer(forKey: "podcastSession.currentIndex")
-        let minutes = UserDefaults.standard.integer(forKey: "podcastSession.minutes")
+        let index = BackendStorage.currentDefaults.integer(forKey: "podcastSession.currentIndex")
+        let minutes = BackendStorage.currentDefaults.integer(forKey: "podcastSession.minutes")
         resumableSession = (episodeIDs: ids, currentIndex: index, minutes: minutes > 0 ? minutes : 30)
     }
 
@@ -629,7 +629,7 @@ struct PodcastListView: View {
     private func discardSavedSession() {
         ["podcastSession.episodeIDs", "podcastSession.currentIndex",
          "podcastSession.minutes", "podcastSession.startTime"].forEach {
-            UserDefaults.standard.removeObject(forKey: $0)
+            BackendStorage.currentDefaults.removeObject(forKey: $0)
         }
         resumableSession = nil
     }

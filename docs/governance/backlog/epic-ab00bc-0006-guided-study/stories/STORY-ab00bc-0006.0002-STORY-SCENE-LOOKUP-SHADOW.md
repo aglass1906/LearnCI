@@ -3,7 +3,7 @@ id: "STORY-ab00bc-0006.0002"
 epic_id: "EPIC-ab00bc-0006"
 title: "Story Scene Look Up & Shadow"
 type: "story-spec"
-status: "closing"
+status: "completed"
 surfaces:
   - ios
 parent_epic: "docs/governance/backlog/epic-ab00bc-0006-guided-study/EPIC-ab00bc-0006-GUIDED-STUDY.md"
@@ -20,7 +20,7 @@ review_url: ""
 # Story ab00bc-6.2 — Story Scene Look Up & Shadow
 
 > **Parent Epic:** [Epic ab00bc-6 — Guided Study](../EPIC-ab00bc-0006-GUIDED-STUDY.md)  
-> **Status:** 🟪 Close-out<br>
+> **Status:** ✅ Completed  
 > **Living Tracker:** [`docs/governance/STATUS.md`](../../../STATUS.md)
 
 ---
@@ -121,3 +121,36 @@ As a LearnCI learner on iOS, I want to look up words from a scene and shadow its
 
 
 - **Reviewed revision**: `7bf67ab93e601edae8b71a6d2061b5e68f00ed2d`
+
+### Integration Evidence
+- Reviewed revision: `7bf67ab93e601edae8b71a6d2061b5e68f00ed2d`
+- Integration mode: `ancestry`
+- Integration commit: `c5ec059c4e4be5bdbf7d705cb8dee649f253b70d` on `main` (target resolved from Story override)
+- Integration evidence: Reviewed revision is an ancestor of the integration commit.
+- Final checks: `xcodebuild test -project LearnCI.xcodeproj -scheme LearnCI -destination 'platform=iOS Simulator,name=iPhone 17' -only-testing:LearnCITests` — passed: G: Session is NIL
+DEBUG: Auth State Change Event: initialSession
+DEBUG: Session is NIL
+DEBUG: Auth State Change Event: initialSession
+DEBUG: Session is NIL
+DEBUG: Auth State Change Event: initialSession
+DEBUG: Session is NIL
+2026-12-31 16:18:58.843919-0500 LearnCI[72354:77697087] [player] <<<< Async >>>> signalled err=-12785 at <>:3762
+DEBUG: Defaulting to .unauthenticated due to nil session
+DEBUG: Defaulting to .unauthenticated due to nil session
+DEBUG: Defaulting to .unauthenticated due to nil session
+DEBUG: Defaulting to .unauthenticated due to nil session
+DEBUG: Defaulting to .unauthenticated due to nil session
+DEBUG: Defaulting to .unauthenticated due to nil session
+DEBUG: Defaulting to .unauthenticated due to nil session
+DEBUG: Defaulting to .unauthenticated due to nil session
+DEBUG: Defaulting to .unauthenticated due to nil session
+DEBUG: Defaulting to .unauthenticated due to nil session
+DEBUG: Defaulting to .unauthenticated due to nil session
+
+Test session results, code coverage, and logs:
+	/Users/alanglass/Library/Developer/Xcode/DerivedData/LearnCI-ggpglaxnmjuqhheesgdqmsacekek/Logs/Test/Test-LearnCI-2026.12.31_16-18-17--0500.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
+- Merge authorization: Alan Glass

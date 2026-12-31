@@ -46,7 +46,7 @@ The first Story delivers browsing, reading, and listening, and the second adds c
 
 | Story | Title | Status | Specification |
 |---|---|---|---|
-| [`Story ab00bc-1.1`](./stories/STORY-ab00bc-0001.0001-LIVE-STORY-LIBRARY-READER.md) | Live Story Library, Reader & Listening | 🟧 In Review | [`STORY-ab00bc-0001.0001`](./stories/STORY-ab00bc-0001.0001-LIVE-STORY-LIBRARY-READER.md) |
+| [`Story ab00bc-1.1`](./stories/STORY-ab00bc-0001.0001-LIVE-STORY-LIBRARY-READER.md) | Live Story Library, Reader & Listening | 🟪 Close-out | [`STORY-ab00bc-0001.0001`](./stories/STORY-ab00bc-0001.0001-LIVE-STORY-LIBRARY-READER.md) |
 | [`Story ab00bc-1.2`](./stories/STORY-ab00bc-0001.0002-CHAPTER-COMPREHENSION-QUIZZES.md) | Chapter Comprehension Quizzes | 🟦 Planned | [`STORY-ab00bc-0001.0002`](./stories/STORY-ab00bc-0001.0002-CHAPTER-COMPREHENSION-QUIZZES.md) |
 
 **Later work, not yet scaffolded**
@@ -90,4 +90,4 @@ git worktree prune
 git status --short
 ```
 
-The target branch is unset because current iOS work is on `claude/dreamy-goldberg-wj5h22`, ahead of `main`. Set it with `./govern.py set-release --id R1 --target-branch <branch>` before completing a Story.
+The R1 target branch is `claude/dreamy-goldberg-wj5h22`, where current iOS work lives. Change it with `./govern.py set-release --id R1 --target-branch <branch>`.

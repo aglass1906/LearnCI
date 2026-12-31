@@ -7,7 +7,7 @@ created: "2026-12-30"
 updated: "2026-12-30"
 surfaces:
   - ios
-stories_total: 0
+stories_total: 1
 stories_done: 0
 origin_workspace_id: "ab00bc"
 horizon: "far"
@@ -26,7 +26,7 @@ horizon: "far"
 ## 1. Executive Summary & Goal
 Covers the account foundation of the app: email and Google sign-in, password reset, onboarding, profile settings, and synchronization between SwiftData and Supabase.
 
-This feature already ships. The Epic collects future work on accounts, settings, and sync reliability.
+This feature already ships. The Epic collects future work on accounts, settings, and sync reliability. The first Story lets Debug builds choose a DEV, TEST, or PROD Backend.
 
 ---
 
@@ -45,7 +45,7 @@ This feature already ships. The Epic collects future work on accounts, settings,
 
 | Story | Title | Status | Specification |
 |---|---|---|---|
-| — | No Stories yet | 🟦 Planned | Scaffold with `./govern.py new-story --epic-id ab00bc-10 --slug <slug> --title "<Title>"` |
+| [`Story ab00bc-10.1`](./stories/STORY-ab00bc-0010.0001-BACKEND-ENVIRONMENTS.md) | Backend Environments (DEV, TEST, PROD) | 🟦 Planned | [`STORY-ab00bc-0010.0001`](./stories/STORY-ab00bc-0010.0001-BACKEND-ENVIRONMENTS.md) |
 
 **Candidate work, not yet scaffolded**
 - **Sync isolation**: a failure in an early `SyncManager` step, such as the profile or favorites push, still stops the remaining steps.

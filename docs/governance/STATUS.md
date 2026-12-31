@@ -7,7 +7,7 @@
 ## Active work
 
 - 🟨 **Epic ab00bc-0001** — Published Story V1 on iOS (0/2 Stories complete)
-  - 🟧 **Story ab00bc-1.1** (awaiting verification): Live Story Library, Reader & Listening
+  - 🟨 **Story ab00bc-1.1** (close-out; integration pending): Live Story Library, Reader & Listening
   - Next: **Story ab00bc-1.2** — Chapter Comprehension Quizzes
 
 ## Rollup
@@ -89,4 +89,4 @@
 
 > Canonical Plan: [`EPIC-ab00bc-0010-ACCOUNTS-SYNC.md`](./backlog/epic-ab00bc-0010-accounts-sync/EPIC-ab00bc-0010-ACCOUNTS-SYNC.md).
 
-- No Stories yet.
+- [ ] [**Story ab00bc-10.1**](./backlog/epic-ab00bc-0010-accounts-sync/stories/STORY-ab00bc-0010.0001-BACKEND-ENVIRONMENTS.md): Backend Environments (DEV, TEST, PROD)

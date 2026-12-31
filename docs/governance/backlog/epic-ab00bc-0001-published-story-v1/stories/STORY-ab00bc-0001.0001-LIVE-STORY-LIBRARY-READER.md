@@ -3,7 +3,7 @@ id: "STORY-ab00bc-0001.0001"
 epic_id: "EPIC-ab00bc-0001"
 title: "Live Story Library, Reader & Listening"
 type: "story-spec"
-status: "in_review"
+status: "closing"
 surfaces:
   - ios
 parent_epic: "docs/governance/backlog/epic-ab00bc-0001-published-story-v1/EPIC-ab00bc-0001-PUBLISHED-STORY-V1.md"
@@ -17,7 +17,7 @@ review_url: ""
 # Story ab00bc-1.1 — Live Story Library, Reader & Listening
 
 > **Parent Epic:** [Epic ab00bc-1 — Published Story V1 on iOS](../EPIC-ab00bc-0001-PUBLISHED-STORY-V1.md)  
-> **Status:** 🟧 In Review<br>
+> **Status:** 🟪 Close-out<br>
 > **Living Tracker:** [`docs/governance/STATUS.md`](../../../STATUS.md)
 
 ---
@@ -83,30 +83,30 @@ As a LearnCI learner on iOS, I want to browse stories published from LearnCI Stu
 > *Required for any functional, visual, or interactive change. Write an operator walkthrough of shipped behavior. `./govern.py set-story-status --story X.Y --status in_review` requires concrete Action and Expected Outcome steps. Operator verification enters Close-out; completion is separately gated by `./govern.py complete-story` after integration and successful final checks.*
 
 ### Prerequisites
-- The **LearnCI Story 1.1** simulator is running a Debug build, signed in as the test learner and connected to a local test Backend. The implementing agent leaves both running.
-- The Backend holds **what a fun weekend** (public, with cover and recorded audio), **Le Marché** (private to the test learner, no audio), **Broken Package** (public, invalid content), and **Legacy Story** (no published package).
+- The **LearnCI Story 1.1** simulator is open in Device Hub, running a Debug build signed in as **Tester** and connected to a local test Backend. The implementing agent leaves both running. Keep the app running during the walkthrough, because relaunching it from its icon connects to production.
+- The Backend holds **what a fun weekend** (public, with cover and recorded audio), **Le Marché** (private to the test learner, no audio), **Broken Package** (public, invalid content), and **Legacy Story** (no published package), and **Someone Else's Private Story** (owned by another account).
 
 ### Step-by-Step Verification Flow
 1. **Open the library**:
    - **Action**: Tap **Input**, then **Stories**.
-   - **Expected Outcome**: **what a fun weekend** (Story Book, Spanish, A2), **Le Marché** (Dialog Story, French, A1), and **Broken Package** appear with covers. Only **Le Marché** is labeled **Private**, and **Legacy Story** is absent.
+   - **Expected Outcome**: **what a fun weekend** (Story Book, Spanish, A2), **Le Marché** (Dialog Story, French, A1), and **Broken Package** (Story Book, Spanish, A2) appear in that order with covers. Only **Le Marché** is labeled **Private**. **Legacy Story** and **Someone Else's Private Story** are absent.
 2. **Read a story**:
-   - **Action**: Tap **what a fun weekend**, tap **Read**, and tap the **Show Translations** icon (the translation symbol left of the list icon at the top right).
-   - **Expected Outcome**: The tab bar is hidden and the story opens at **About This Book** with its cover image. English translations appear below the Spanish text.
+   - **Action**: Tap **what a fun weekend**, tap **Read** on the overview, and tap the **Show Translations** icon (the two speech bubbles left of the list icon at the top right).
+   - **Expected Outcome**: The overview shows the cover, description, **Read**, and **Listen**. In the reader the tab bar is hidden and the story opens at **About This Book** with its cover image. The icon turns blue and English translations appear in gray below the Spanish text.
 3. **Listen along**:
-   - **Action**: Tap the pink **Play** button at the bottom, then go to the Home Screen, wait a few seconds, and return to the app.
-   - **Expected Outcome**: Recorded audio plays, the active line is highlighted in yellow with the spoken word in orange, and playback continues in the background.
+   - **Action**: Tap the pink **Play** button at the bottom right, listen for a few seconds, go to the Home Screen with the Device Hub Home control, wait a few seconds, and tap the **LearnCI** icon.
+   - **Expected Outcome**: Recorded audio plays, the active line is highlighted in yellow with the spoken word in orange, and the button changes to **Pause**. Audio continues on the Home Screen, and on return the highlight has moved further along.
 4. **Check the error screen**:
-   - **Action**: Tap **Pause**, go back twice to the library, tap **Broken Package**, then tap **Back to Library**.
-   - **Expected Outcome**: **This Story Can't Be Opened** appears, and the button returns to the library.
+   - **Action**: Tap **Pause**, tap the back arrow at the top left twice to reach the library, tap **Broken Package**, then tap **Back to Library**.
+   - **Expected Outcome**: **This Story Can't Be Opened** appears with the message "This story's content is incomplete or damaged." The button returns to the library.
 5. **Check the rest of the app**:
-   - **Action**: Open **Dashboard** and **Learn**.
-   - **Expected Outcome**: Both tabs load without errors. Dashboard shows a **Stories** card, and neither tab shows legacy story entries.
+   - **Action**: Tap **Dashboard**, then **Learn**.
+   - **Expected Outcome**: Both tabs load without errors. Dashboard shows a **Stories** card subtitled **Read & Listen**. On Learn, **Continue Listening** mentions only podcasts and videos. Neither tab shows legacy story entries.
 
 ### Operator Sign-Off
-- [ ] **Human Verification Verified By**: `[Operator Name / Handle]`
-- [ ] **Verification Date**: `YYYY-MM-DD`
-- [ ] **Outcome**: Pass / Needs Revision
+- [x] **Human Verification Verified By**: `Alan Glass`
+- [x] **Verification Date**: `2026-12-30`
+- [x] **Outcome**: Pass
 
 ---
 
@@ -125,12 +125,13 @@ As a LearnCI learner on iOS, I want to browse stories published from LearnCI Stu
   - Simulator walkthrough against a local Supabase stack (`/tmp/learnci-ios-1-1`, port 57321) seeded with a LearnCI Studio package and its 119 media files: library, filters, overview, translations, playback and highlighting, section jumps, single-line playback, background audio, mini player, Audio Story opening on listening, hidden controls without audio, and accessibility text sizes.
   - Edge cases in the simulator: empty library, unreachable Backend (saved list and cached story still open), story unpublished after sync, invalid package, and missing images and audio.
   - Upgrade: installing over the previous build dropped cached `Story` and `StoryStudyState` rows and kept activity, podcast, and saved-word rows.
-- **Test plan vs actual**: Prerequisites name the simulator and seeded titles, as planned. Step 1 lists the exact titles and badges. Steps 2 and 3 describe where the icon-only translation and play controls are and what the highlight looks like. Step 4 was added to cover the invalid-package error. The former step 4 is now step 5 and mentions the Dashboard **Stories** card.
+- **Test plan vs actual**: Prerequisites name the simulator and seeded titles, as planned. Step 1 lists the exact titles and badges. Steps 2 and 3 describe where the icon-only translation and play controls are and what the highlight looks like. Step 4 was added to cover the invalid-package error. The former step 4 is now step 5 and mentions the Dashboard **Stories** card. Before operator review: Prerequisites name Device Hub, the **Tester** account, the relaunch caveat, and the other account's private story that was also seeded. Step 1 adds that hidden story, the list order, and the **Broken Package** badges. Step 2 adds the overview and the icon's appearance. Step 3 names the Device Hub Home control and how to see that playback continued. Step 4 names the back arrow and the error text. Step 5 gives concrete signs that legacy entries are gone.
 - **Known gaps / deferred**:
-  - The `published_package_json` migration is not applied to production by this Story. Until it is, the production library shows a load error and the rest of sync continues.
+  - The `published_package_json` migration was applied to production on 2026-12-30 with operator approval. The production library stays empty until a story is published there from LearnCI Studio.
   - The local Supabase stack and simulator were left running for verification. Relaunch with `/tmp/learnci-ios-1-1/launch.sh`; stop the stack afterward with `supabase stop --no-backup` in `/tmp/learnci-ios-1-1/backend`.
   - Lock-screen commands and exclusive audio focus were checked through code and unit tests; the simulator has no lock-screen player.
   - Only images with a `storage_path` or `cover_art_path` are shown; bare `url` fields are ignored.
   - A persisted playback queue that held a legacy story item is dropped once on upgrade.
 - **Next story guidance**: For Story ab00bc-1.2, stop skipping `.quiz` entries in `PublishedStoryAdapter` and read `package.learningManifest.questions`. Tests read fixtures through `PublishedStoryFixture`.
-- **Reviewed revision**: [Recorded by operator verification]
+
+- **Reviewed revision**: `e04a2a45f2eacfd9f4d3f30fd1d782ff0dfc8adb`

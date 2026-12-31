@@ -18,6 +18,7 @@ struct PublishedStoryOverviewView: View {
     @State private var failure: PublishedStoryError?
     @State private var attempt = 0
     @State private var readerMode: PublishedStoryReaderView.Mode?
+    @State private var showFlashcards = false
 
     init(storyID: UUID, summary: PublishedStorySummary?, userID: String?) {
         self.storyID = storyID
@@ -40,6 +41,9 @@ struct PublishedStoryOverviewView: View {
         .navigationBarTitleDisplayMode(.inline)
         .navigationDestination(item: $readerMode) { mode in
             if let story { PublishedStoryReaderView(story: story, mode: mode) }
+        }
+        .navigationDestination(isPresented: $showFlashcards) {
+            if let story { PublishedStoryFlashcardFlowView(story: story) }
         }
         .task(id: attempt) {
             guard story == nil else { return }
@@ -124,6 +128,19 @@ struct PublishedStoryOverviewView: View {
             }
             .buttonStyle(.bordered)
             .controlSize(.large)
+        }
+
+        if PublishedStoryFlashcardDeckBuilder.canStudy(story) {
+            Button {
+                showFlashcards = true
+            } label: {
+                Label("Flashcards", systemImage: "rectangle.stack")
+                    .font(.headline)
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.bordered)
+            .controlSize(.large)
+            .accessibilityLabel("Flashcards")
         }
     }
 

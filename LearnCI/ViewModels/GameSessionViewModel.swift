@@ -179,6 +179,7 @@ class GameSessionViewModel {
         isPlaying = false
         isGameOver = true
         timer?.cancel()
+        audioManager.stopAudio()
         finishSession()
     }
 
@@ -292,11 +293,12 @@ class GameSessionViewModel {
 
         if isFlipped {
             if sessionConfig.back.autoplay {
+                let native = deck.nativeLanguage ?? .english
                 if sessionConfig.back.translation != .hidden {
-                    sequence.append(AudioManager.AudioItem(filename: "native_word", text: card.wordNative, language: .english))
+                    sequence.append(AudioManager.AudioItem(filename: "native_word", text: card.wordNative, language: native))
                 }
                 if sessionConfig.back.sentenceMeaning != .hidden && !card.sentenceNative.isEmpty {
-                    sequence.append(AudioManager.AudioItem(filename: "native_sentence", text: card.sentenceNative, language: .english))
+                    sequence.append(AudioManager.AudioItem(filename: "native_sentence", text: card.sentenceNative, language: native))
                 }
             }
         } else {

@@ -8,13 +8,16 @@
 
 - 🟨 **Epic ab00bc-0001** — Published Story V1 on iOS (1/2 Stories complete)
   - Next: **Story ab00bc-1.2** — Chapter Comprehension Quizzes
+- 🟨 **Epic ab00bc-0002** — Flashcards & Review (0/3 Stories complete)
+  - 🟧 **Story ab00bc-2.1** (awaiting verification): Story Flashcard Decks
+  - Next: **Story ab00bc-2.2** — Save Words & Sentences from Stories
 
 ## Rollup
 
 | Epic | Name | Status |
 |---|---|---|
 | ab00bc-0001 | Published Story V1 on iOS | 🟨 In progress |
-| ab00bc-0002 | Flashcards & Review | ⬜ Planned |
+| ab00bc-0002 | Flashcards & Review | 🟨 In progress |
 | ab00bc-0003 | Vocabulary Games | ⬜ Planned |
 | ab00bc-0004 | Podcasts | ⬜ Planned |
 | ab00bc-0005 | YouTube & Video | ⬜ Planned |
@@ -31,7 +34,7 @@
 - [x] [**Story ab00bc-1.1**](./backlog/epic-ab00bc-0001-published-story-v1/stories/STORY-ab00bc-0001.0001-LIVE-STORY-LIBRARY-READER.md): Live Story Library, Reader & Listening
 - [ ] [**Story ab00bc-1.2**](./backlog/epic-ab00bc-0001-published-story-v1/stories/STORY-ab00bc-0001.0002-CHAPTER-COMPREHENSION-QUIZZES.md): Chapter Comprehension Quizzes
 
-## Epic ab00bc-0002 — Flashcards & Review ⬜
+## Epic ab00bc-0002 — Flashcards & Review 🟨
 
 > Canonical Plan: [`EPIC-ab00bc-0002-FLASHCARDS-REVIEW.md`](./backlog/epic-ab00bc-0002-flashcards-review/EPIC-ab00bc-0002-FLASHCARDS-REVIEW.md).
 

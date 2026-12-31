@@ -21,6 +21,7 @@ class AudioManager: NSObject, AVAudioPlayerDelegate {
     var player: AVAudioPlayer?
     private var onCompletion: (() -> Void)?
     private var sequenceWorkItem: DispatchWorkItem?
+    private var rangeWorkItem: DispatchWorkItem?
 
     /// Indicates whether audio is currently playing (file or TTS)
     var isPlaying: Bool = false
@@ -411,6 +412,10 @@ class AudioManager: NSObject, AVAudioPlayerDelegate {
     }
 
     private func resolveAudioURL(filename: String, folderName: String?) -> URL? {
+        if let url = StoryCardMediaCatalog.shared.url(folderName: folderName, filename: filename) {
+            return url
+        }
+
         let cacheKey = "\(folderName ?? "root")/\(filename)"
         if let cached = audioURLCache[cacheKey] {
             return cached
@@ -486,7 +491,8 @@ class AudioManager: NSObject, AVAudioPlayerDelegate {
         // Attempt 1: Specific Folder
         if let url = resolveAudioURL(filename: filename, folderName: folderName) {
             do {
-                try play(url: url)
+                let clip = StoryCardMediaCatalog.shared.clip(folderName: folderName, filename: filename)
+                try play(url: url, start: clip?.start, end: clip?.end)
                 return // Success
             } catch {
                 print("DEBUG: Primary audio file found but failed to play: \(error).")
@@ -604,13 +610,33 @@ class AudioManager: NSObject, AVAudioPlayerDelegate {
     }
 
     func play(url: URL) throws {
+        try play(url: url, start: nil, end: nil)
+    }
+
+    /// Plays a file, optionally limited to `[start, end)` seconds, then runs the current completion.
+    func play(url: URL, start: TimeInterval?, end: TimeInterval?) throws {
         stopExternalController()
         configureAudioSession()
+        rangeWorkItem?.cancel()
+        rangeWorkItem = nil
         player = try AVAudioPlayer(contentsOf: url)
         player?.delegate = self
         player?.prepareToPlay()
+        if let start, start > 0 {
+            player?.currentTime = start
+        }
         player?.play()
         isPlaying = true
+        if let end, let player {
+            let remaining = max(0.05, end - player.currentTime)
+            let work = DispatchWorkItem { [weak self] in
+                guard let self else { return }
+                self.player?.stop()
+                self.audioPlayerDidFinishPlaying(player, successfully: true)
+            }
+            rangeWorkItem = work
+            DispatchQueue.main.asyncAfter(deadline: .now() + remaining, execute: work)
+        }
     }
 
     func playOneShot(url: URL, rate: Float = 1.0) throws {
@@ -1076,6 +1102,8 @@ class AudioManager: NSObject, AVAudioPlayerDelegate {
         stopExternalController()
         sequenceWorkItem?.cancel()
         sequenceWorkItem = nil
+        rangeWorkItem?.cancel()
+        rangeWorkItem = nil
         player?.stop()
         synthesizer.stopSpeaking(at: .immediate)
         onCompletion = nil
@@ -1086,6 +1114,8 @@ class AudioManager: NSObject, AVAudioPlayerDelegate {
     
     // MARK: - AVAudioPlayerDelegate & AVSpeechSynthesizerDelegate
     func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
+        rangeWorkItem?.cancel()
+        rangeWorkItem = nil
         // Only set isPlaying=false if not in a sequence (sequence handles its own completion)
         if currentSequence.isEmpty {
             isPlaying = false

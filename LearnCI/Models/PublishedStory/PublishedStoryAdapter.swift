@@ -75,6 +75,15 @@ nonisolated final class PublishedStoryAdapter: Sendable {
     var nativeLanguage: String { package.metadata.nativeLanguage }
     var hasAudio: Bool { !playback.sections.isEmpty }
     var hasTranslations: Bool { pages.contains { $0.units.contains { $0.translation != nil } } }
+    var vocabulary: [V1.VocabularyEntry] {
+        package.learningManifest.vocabulary.filter { $0.languageCode == targetLanguage }
+    }
+
+    func hasLearningCapability(_ name: String) -> Bool {
+        let capabilities = package.learningManifest.capabilities
+        if capabilities.story.contains(name) { return true }
+        return capabilities.byLanguage[targetLanguage]?.story.contains(name) == true
+    }
 
     init(rowID: UUID, package: V1.Package) {
         self.rowID = rowID
@@ -220,7 +229,22 @@ nonisolated final class PublishedStoryAdapter: Sendable {
     func units(inScene id: String) -> [Unit] { pages.filter { $0.sceneID == id }.flatMap(\.units) }
     func panels(inScene id: String) -> [V1.Panel] { panelsByScene[id] ?? [] }
     func clip(forUnit id: String) -> V1.SpokenUnit? { clipsByUnit[id] }
+    func spokenUnit(_ id: String) -> V1.SpokenUnit? {
+        package.audioManifest.spokenUnits.first { $0.id == id && $0.languageCode == targetLanguage }
+    }
     func asset(_ id: String) -> V1.AudioAsset? { assetsByID[id] }
+
+    /// Reading order of text units on the story pages, used to pick a lemma's first occurrence.
+    func readingOrder(ofUnit id: String) -> Int {
+        var index = 0
+        for page in pages {
+            for unit in page.units {
+                if unit.id == id { return index }
+                index += 1
+            }
+        }
+        return Int.max
+    }
 
     /// Panel or scene image, then the chapter image, then the cover.
     func image(forPanel panel: V1.Panel) -> Image? {

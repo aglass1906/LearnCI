@@ -2,21 +2,21 @@
 id: "EPIC-ab00bc-0002"
 title: "Flashcards & Review"
 type: "epic-plan"
-status: "planned"
+status: "in_progress"
 created: "2026-12-30"
-updated: "2026-12-30"
+updated: "2026-12-31"
 surfaces:
   - ios
 stories_total: 3
 stories_done: 0
 origin_workspace_id: "ab00bc"
-horizon: "near"
+horizon: "now"
 ---
 
 # Epic ab00bc-2 — Flashcards & Review
 
 > **Category:** Master Backlog & Epic Execution Plan  
-> **Status:** 🟦 Planned  
+> **Status:** 🟨 In Progress  
 > **Master Epic Backlog:** [`docs/governance/backlog/BACKLOG.md`](../BACKLOG.md)  
 > **Living Execution Tracker:** [`docs/governance/STATUS.md`](../../STATUS.md)  
 > **Stories Directory:** [`./stories/`](./stories/)
@@ -45,7 +45,7 @@ The planned Stories build flashcard decks directly from published stories, let l
 
 | Story | Title | Status | Specification |
 |---|---|---|---|
-| [`Story ab00bc-2.1`](./stories/STORY-ab00bc-0002.0001-STORY-FLASHCARD-DECKS.md) | Story Flashcard Decks | 🟦 Planned | [`STORY-ab00bc-0002.0001`](./stories/STORY-ab00bc-0002.0001-STORY-FLASHCARD-DECKS.md) |
+| [`Story ab00bc-2.1`](./stories/STORY-ab00bc-0002.0001-STORY-FLASHCARD-DECKS.md) | Story Flashcard Decks | 🟧 In Review | [`STORY-ab00bc-0002.0001`](./stories/STORY-ab00bc-0002.0001-STORY-FLASHCARD-DECKS.md) |
 | [`Story ab00bc-2.2`](./stories/STORY-ab00bc-0002.0002-SAVE-STORY-WORDS.md) | Save Words & Sentences from Stories | 🟦 Planned | [`STORY-ab00bc-0002.0002`](./stories/STORY-ab00bc-0002.0002-SAVE-STORY-WORDS.md) |
 | [`Story ab00bc-2.3`](./stories/STORY-ab00bc-0002.0003-SPACED-REVIEW-SCHEDULE.md) | Spaced Review Schedule | 🟦 Planned | [`STORY-ab00bc-0002.0003`](./stories/STORY-ab00bc-0002.0003-SPACED-REVIEW-SCHEDULE.md) |
 

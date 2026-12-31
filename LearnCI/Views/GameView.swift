@@ -10,11 +10,13 @@ struct GameView: View {
     @Query private var allProfiles: [UserProfile]
 
     @Environment(AudioManager.self) private var audioManager
+    @Environment(PublishedStoryPlayer.self) private var storyPlayer
     private static let defaultGameTypes = GameConfiguration.GameType.allCases.filter { $0 != .story }
 
     private let availableGameTypes: [GameConfiguration.GameType]
     private let initialGameType: GameConfiguration.GameType?
     private let initialDeck: DeckMetadata?
+    private let locksDeck: Bool
 
     // State Management
     enum GameSetupStage {
@@ -62,13 +64,15 @@ struct GameView: View {
     init(
         availableGameTypes: [GameConfiguration.GameType] = Self.defaultGameTypes,
         initialGameType: GameConfiguration.GameType? = nil,
-        initialDeck: DeckMetadata? = nil
+        initialDeck: DeckMetadata? = nil,
+        locksDeck: Bool = false
     ) {
         let filteredTypes = availableGameTypes.filter { $0 != .story }
         let normalizedTypes = filteredTypes.isEmpty ? Self.defaultGameTypes : filteredTypes
         self.availableGameTypes = normalizedTypes
         self.initialGameType = initialGameType
         self.initialDeck = initialDeck
+        self.locksDeck = locksDeck
         let initialSelection = initialGameType == .story ? nil : initialGameType
         _selectedGameType = State(initialValue: initialSelection ?? normalizedTypes.first ?? .flashcards)
         _selectedDeck = State(initialValue: initialDeck)
@@ -96,6 +100,12 @@ struct GameView: View {
                     gameToolbar
                 }
                 .onAppear(perform: handleAppear)
+                .onDisappear {
+                    audioManager.stopAudio()
+                    if locksDeck {
+                        storyPlayer.stop()
+                    }
+                }
                 .onChange(of: scenePhase) { oldPhase, newPhase in
                     if setupStage == .playing {
                         viewModel?.handleScenePhase(old: oldPhase, new: newPhase)
@@ -103,6 +113,9 @@ struct GameView: View {
                 }
                 .onChange(of: dataManager.loadedDeck) { _, newDeck in
                     viewModel?.handleDeckLoaded(newDeck)
+                    if let newDeck, selectedDeck?.id == newDeck.id {
+                        clampSessionCardGoal(to: newDeck.cards.count)
+                    }
                 }
                 .onChange(of: setupStage) { oldStage, newStage in
                     print("DEBUG: setupStage changed from \(oldStage) to \(newStage)")
@@ -127,12 +140,14 @@ struct GameView: View {
     var deckLogic: some View {
         EmptyView()
             .onChange(of: sessionLanguage) { _, newValue in
+                if locksDeck { return }
                 if let deck = selectedDeck, deck.language == newValue { return }
                 print("DEBUG: sessionLanguage changed to \(newValue). Clearing selectedDeck.")
                 dataManager.discoverDecks(language: newValue, proficiency: sessionLevel)
                 selectedDeck = nil
             }
             .onChange(of: sessionLevel) { _, newValue in
+                if locksDeck { return }
                 if let deck = selectedDeck {
                    let deckProf = deck.proficiencyLevel ?? LevelManager.shared.normalize(deck.level)
                    if deckProf == newValue { return }
@@ -144,7 +159,7 @@ struct GameView: View {
             .onChange(of: selectedDeck) { _, newDeck in
                 if let deck = newDeck {
                     print("DEBUG: selectedDeck CHANGED to: \(deck.title). Saving to profile.")
-                    if let profile = userProfile {
+                    if !locksDeck, let profile = userProfile {
                         profile.lastSelectedDeckId = deck.id
                         try? modelContext.save()
                     }
@@ -163,7 +178,7 @@ struct GameView: View {
             }
             .onChange(of: dataManager.availableDecks) { _, decks in
                 print("DEBUG: availableDecks changed. Count: \(decks.count)")
-                if selectedDeck == nil, let profile = userProfile, let lastId = profile.lastSelectedDeckId {
+                if !locksDeck, selectedDeck == nil, let profile = userProfile, let lastId = profile.lastSelectedDeckId {
                     print("DEBUG: Trying restore from availableDecks for \(lastId)")
                     if let match = decks.first(where: { $0.id == lastId }) {
                         print("DEBUG: RESTORED deck from availableDecks: \(match.title)")
@@ -180,7 +195,7 @@ struct GameView: View {
         EmptyView()
             .onChange(of: authManager.currentUser) { _, _ in
                 print("DEBUG: authManager.currentUser changed. Profile available? \(userProfile != nil)")
-                if selectedDeck == nil, let profile = userProfile, let lastId = profile.lastSelectedDeckId {
+                if !locksDeck, selectedDeck == nil, let profile = userProfile, let lastId = profile.lastSelectedDeckId {
                      print("DEBUG: Trying restore from auth change...")
                      if let match = dataManager.availableDecks.first(where: { $0.id == lastId }) {
                         selectedDeck = match
@@ -203,13 +218,13 @@ struct GameView: View {
                 }
             }
             .onChange(of: selectedGameType) { _, newType in
-                if let profile = userProfile {
+                if !locksDeck, let profile = userProfile {
                     print("DEBUG: Saving selectedGameType \(newType.rawValue) to profile")
                     profile.currentGameType = newType
                      try? modelContext.save()
                 }
 
-                if let deck = selectedDeck, !deck.supportedModes.contains(newType) {
+                if !locksDeck, let deck = selectedDeck, !deck.supportedModes.contains(newType) {
                     selectedDeck = quickStartDeck(for: newType)
                 }
             }
@@ -248,7 +263,7 @@ struct GameView: View {
                 gameType: selectedGameType,
                 maxCards: deck?.cards.count,
                 onNext: { setupStage = .gameSpecificConfig },
-                onBack: { setupStage = .deckSelection },
+                onBack: { if locksDeck { dismiss() } else { setupStage = .deckSelection } },
                 onSkipToSummary: { setupStage = .sessionSummary }
             )
         case .gameSpecificConfig:
@@ -460,7 +475,7 @@ struct GameView: View {
                         case .deckSelection:
                             setupStage = .gameSelection
                         case .sessionConfiguration:
-                            setupStage = .deckSelection
+                            if locksDeck { dismiss() } else { setupStage = .deckSelection }
                         case .gameSpecificConfig:
                             setupStage = .sessionConfiguration
                         case .sessionSummary:
@@ -595,7 +610,8 @@ struct GameView: View {
     }
 
     private func startWithDefaults() {
-        let deckToUse = quickStartDeck(for: selectedGameType)
+        let deckToUse = (locksDeck ? selectedDeck : nil)
+            ?? quickStartDeck(for: selectedGameType)
             ?? dataManager
                 .discoverDecks(language: sessionLanguage, proficiency: sessionLevel)
                 .first { $0.supportedModes.contains(selectedGameType) }
@@ -648,8 +664,10 @@ struct GameView: View {
         if let initialDeck {
             selectedDeck = initialDeck
             dataManager.discoverDecks(language: initialDeck.language, proficiency: sessionLevel)
-            _ = dataManager.loadDeck(from: initialDeck)
-        } else if let lastId = profile.lastSelectedDeckId {
+            if let loaded = dataManager.loadDeck(from: initialDeck) {
+                clampSessionCardGoal(to: loaded.cards.count)
+            }
+        } else if !locksDeck, let lastId = profile.lastSelectedDeckId {
             DispatchQueue.global(qos: .userInitiated).async {
                 if let match = self.dataManager.findDeckMetadata(id: lastId) {
                     DispatchQueue.main.async {
@@ -692,6 +710,8 @@ struct GameView: View {
     private func startActiveSession(using metDeck: DeckMetadata) {
         print("DEBUG: ====== startActiveSession() called ======")
         print("DEBUG: Selected deck: \(metDeck.title)")
+        storyPlayer.stop()
+        audioManager.stopAudio()
         _ = dataManager.loadDeck(from: metDeck)
 
         guard let loadedDeck = deck, loadedDeck.id == metDeck.id else {
@@ -699,6 +719,7 @@ struct GameView: View {
             return
         }
 
+        clampSessionCardGoal(to: loadedDeck.cards.count)
         didSaveActivityForCurrentSession = false
         viewModel?.startSession(
             deck: loadedDeck,
@@ -714,6 +735,17 @@ struct GameView: View {
             sessionDuration: sessionDuration,
             sessionCardGoal: sessionCardGoal
         )
+    }
+
+    private func clampSessionCardGoal(to count: Int) {
+        guard count > 0 else { return }
+        if sessionCardGoal > count {
+            sessionCardGoal = count
+        }
+        let minimum = min(5, count)
+        if sessionCardGoal < minimum {
+            sessionCardGoal = minimum
+        }
     }
 
     func saveActivity() {

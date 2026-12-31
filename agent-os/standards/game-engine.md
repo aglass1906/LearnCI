@@ -45,5 +45,5 @@ flowchart LR
 ## 3. Session Settings Guidelines
 
 - **Universal Settings**: `sessionDuration`, `sessionCardGoal`, `order` (Sequential, Random, Smart Queue), `useTTSFallback`, `ttsRate`.
-- **Virtual Decks**: `DataManager.createVirtualDeck()` generates tag-filtered transient card lists without mutating local database records.
+- **Virtual Decks**: `DataManager.createVirtualDeck()` generates tag-filtered transient card lists without mutating local database records. Story flashcard decks are also virtual: `PublishedStoryFlashcardDeckBuilder` builds them from a published package, `DataManager.registerVirtualDeck` caches them, and `GameView` opens them locked to flashcards without changing the learner's last bundled deck.
 - **Card Constraints**: Memory Match card goal must be a multiple of 8.

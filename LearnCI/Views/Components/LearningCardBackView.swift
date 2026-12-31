@@ -29,7 +29,7 @@ struct LearningCardBackView: View {
                                 named: "native_word",
                                 folderName: deck.baseFolderName,
                                 text: card.wordNative,
-                                language: .english,
+                                language: deck.nativeLanguage ?? .english,
                                 voiceGender: config.ttsVoiceGender,
                                 useFallback: true,
                                 ttsRate: config.ttsRate
@@ -72,7 +72,7 @@ struct LearningCardBackView: View {
                                 named: "native_sentence",
                                 folderName: deck.baseFolderName,
                                 text: card.sentenceNative,
-                                language: .english,
+                                language: deck.nativeLanguage ?? .english,
                                 voiceGender: config.ttsVoiceGender,
                                 useFallback: true,
                                 ttsRate: config.ttsRate

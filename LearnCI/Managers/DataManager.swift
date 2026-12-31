@@ -495,6 +495,10 @@ class DataManager {
     // NOTE: For Assets.xcassets, we can't get a URL.
     // If this returns nil, UI should try UIImage(named: filename).
     func resolveURL(folderName: String?, filename: String) -> URL? {
+        if let url = StoryCardMediaCatalog.shared.url(folderName: folderName, filename: filename) {
+            return url
+        }
+
         let cacheKey = "\(folderName ?? "root")/\(filename)"
         if let cached = resourceURLCache[cacheKey] {
             return cached

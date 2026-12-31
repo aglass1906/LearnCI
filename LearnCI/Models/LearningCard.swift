@@ -87,6 +87,35 @@ enum CardType: String, Codable {
     case outro
 }
 
+/// Points a card back at the published story unit it was built from.
+struct LearningCardSourceReference: Codable, Hashable, Sendable {
+    var publishedStoryID: String
+    var storyID: String
+    var contentRevision: Int
+    var languageCode: String
+    var chapterID: String
+    var sceneID: String
+    var textUnitID: String
+    var contentHash: String
+    var tokenID: String?
+    var vocabularyID: String?
+    var spokenUnitID: String?
+
+    enum CodingKeys: String, CodingKey {
+        case publishedStoryID = "published_story_id"
+        case storyID = "story_id"
+        case contentRevision = "content_revision"
+        case languageCode = "language_code"
+        case chapterID = "chapter_id"
+        case sceneID = "scene_id"
+        case textUnitID = "text_unit_id"
+        case contentHash = "content_hash"
+        case tokenID = "token_id"
+        case vocabularyID = "vocabulary_id"
+        case spokenUnitID = "spoken_unit_id"
+    }
+}
+
 struct LearningCard: Identifiable, Codable, Hashable {
     var id: String
     var wordTarget: String
@@ -104,22 +133,25 @@ struct LearningCard: Identifiable, Codable, Hashable {
     var tags: [String]? // e.g. ["Food", "Breakfast"]
     
     var isMastered: Bool?
+    var sourceReference: LearningCardSourceReference?
     
     var masteredState: Bool {
         get { isMastered ?? false }
         set { isMastered = newValue }
     }
+
+    var isStoryCard: Bool { sourceReference != nil }
     
     enum CodingKeys: String, CodingKey {
         case id, wordTarget, wordNative, sentenceTarget, sentenceNative
         case audioWordFile, audioSentenceFile, mediaFile, imageFile
-        case type, order, usage, tags, isMastered
+        case type, order, usage, tags, isMastered, sourceReference
         
         // Legacy keys
         case targetWord, nativeTranslation, domain
     }
     
-    init(id: String, wordTarget: String, wordNative: String, sentenceTarget: String, sentenceNative: String, audioWordFile: String? = nil, audioSentenceFile: String? = nil, mediaFile: String? = nil, type: CardType = .standard, order: Int = 0, usage: Set<String>? = nil, tags: [String]? = nil, isMastered: Bool? = nil) {
+    init(id: String, wordTarget: String, wordNative: String, sentenceTarget: String, sentenceNative: String, audioWordFile: String? = nil, audioSentenceFile: String? = nil, mediaFile: String? = nil, type: CardType = .standard, order: Int = 0, usage: Set<String>? = nil, tags: [String]? = nil, isMastered: Bool? = nil, sourceReference: LearningCardSourceReference? = nil) {
         self.id = id
         self.wordTarget = wordTarget
         self.wordNative = wordNative
@@ -133,6 +165,7 @@ struct LearningCard: Identifiable, Codable, Hashable {
         self.usage = usage
         self.tags = tags
         self.isMastered = isMastered
+        self.sourceReference = sourceReference
     }
     
     init(from decoder: Decoder) throws {
@@ -162,6 +195,7 @@ struct LearningCard: Identifiable, Codable, Hashable {
         self.type = try container.decodeIfPresent(CardType.self, forKey: .type) ?? .standard
         self.order = try container.decodeIfPresent(Int.self, forKey: .order) ?? 0
         self.usage = try container.decodeIfPresent(Set<String>.self, forKey: .usage)
+        self.sourceReference = try container.decodeIfPresent(LearningCardSourceReference.self, forKey: .sourceReference)
         
         // Tags Decoding (with 'domain' fallback)
         if let tagsList = try container.decodeIfPresent([String].self, forKey: .tags) {
@@ -195,6 +229,7 @@ struct LearningCard: Identifiable, Codable, Hashable {
         try container.encode(order, forKey: .order)
         try container.encodeIfPresent(usage, forKey: .usage)
         try container.encodeIfPresent(tags, forKey: .tags)
+        try container.encodeIfPresent(sourceReference, forKey: .sourceReference)
     }
 }
 
@@ -221,7 +256,11 @@ struct CardDeck: Codable, Identifiable, Equatable {
     var defaults: DeckDefaults?
     var coverImage: String?
     
-    var baseFolderName: String? 
+    var baseFolderName: String?
+    /// Native language of the translations. Bundled decks omit this and keep using English speech.
+    var nativeLanguage: Language? = nil
+
+    var isStoryDeck: Bool { cards.contains(where: \.isStoryCard) }
     
     static func == (lhs: CardDeck, rhs: CardDeck) -> Bool {
         return lhs.id == rhs.id &&
@@ -229,6 +268,7 @@ struct CardDeck: Codable, Identifiable, Equatable {
                lhs.level == rhs.level &&
                lhs.title == rhs.title &&
                lhs.cards == rhs.cards &&
-               lhs.baseFolderName == rhs.baseFolderName
+               lhs.baseFolderName == rhs.baseFolderName &&
+               lhs.nativeLanguage == rhs.nativeLanguage
     }
 }

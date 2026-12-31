@@ -98,20 +98,24 @@ struct SessionOptionsView: View {
                 }
             }
         }
-        .onAppear {
-            if let max = maxCards {
-                if sessionCardGoal > max {
-                    sessionCardGoal = max
-                }
-                if sessionCardGoal < min(5, max) {
-                    sessionCardGoal = min(5, max)
-                }
-            }
+        .onAppear(perform: clampCardGoal)
+        .onChange(of: maxCards) { _, _ in
+            clampCardGoal()
         }
         .onChange(of: order) { _, newValue in
             if newValue == .smart {
                 confirmationStyle = .srs
             }
+        }
+    }
+
+    private func clampCardGoal() {
+        guard let max = maxCards else { return }
+        if sessionCardGoal > max {
+            sessionCardGoal = max
+        }
+        if sessionCardGoal < min(5, max) {
+            sessionCardGoal = min(5, max)
         }
     }
 }

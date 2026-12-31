@@ -32,6 +32,10 @@ Target branch: Not configured
 ### Now
 
 - 🟨 **Epic ab00bc-0001** — Published Story V1 on iOS — 1/1 Story
+- 🟨 **Epic ab00bc-0002** — Flashcards & Review — 0/3 Stories
+  - 🟧 Story ab00bc-2.1 — Story Flashcard Decks
+  - ⬜ Story ab00bc-2.2 — Save Words & Sentences from Stories
+  - ⬜ Story ab00bc-2.3 — Spaced Review Schedule
 
 ## Unscheduled
 
@@ -42,10 +46,6 @@ Target branch: Not configured
 
 ### Near
 
-- ⬜ **Epic ab00bc-0002** — Flashcards & Review — 0/3 Stories
-  - ⬜ Story ab00bc-2.1 — Story Flashcard Decks
-  - ⬜ Story ab00bc-2.2 — Save Words & Sentences from Stories
-  - ⬜ Story ab00bc-2.3 — Spaced Review Schedule
 - ⬜ **Epic ab00bc-0003** — Vocabulary Games — 0/3 Stories
   - ⬜ Story ab00bc-3.1 — Story Vocabulary Games
   - ⬜ Story ab00bc-3.2 — Story Listening Challenge

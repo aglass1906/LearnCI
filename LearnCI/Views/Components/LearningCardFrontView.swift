@@ -25,12 +25,14 @@ struct LearningCardFrontView: View {
         VStack(spacing: 15) {
             HStack {
                 Spacer()
-                SaveForStudyControl(
-                    isSaved: isSavedForStudy,
-                    style: .borderedLabel,
-                    action: { toggleCardForStudy() }
-                )
-                .disabled(authManager.currentUser == nil)
+                if !card.isStoryCard {
+                    SaveForStudyControl(
+                        isSaved: isSavedForStudy,
+                        style: .borderedLabel,
+                        action: { toggleCardForStudy() }
+                    )
+                    .disabled(authManager.currentUser == nil)
+                }
             }
 
             // Visual Media (Image or Video)

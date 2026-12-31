@@ -125,10 +125,24 @@ final class PublishedStoryMediaCache {
         images.object(forKey: url.absoluteString as NSString)
     }
 
+    func cachedImageFile(for url: URL) -> URL? {
+        let local = imageFile(for: url)
+        return FileManager.default.fileExists(atPath: local.path) ? local : nil
+    }
+
+    func imageFileURL(for url: URL) async -> URL? {
+        _ = await image(for: url)
+        return cachedImageFile(for: url)
+    }
+
+    private func imageFile(for url: URL) -> URL {
+        let key = PublishedStoryStorage.sha256(Data(url.absoluteString.utf8))
+        return directory.appendingPathComponent("images", isDirectory: true).appendingPathComponent(key)
+    }
+
     func image(for url: URL) async -> UIImage? {
         if let cached = cachedImage(for: url) { return cached }
-        let key = PublishedStoryStorage.sha256(Data(url.absoluteString.utf8))
-        let local = directory.appendingPathComponent("images", isDirectory: true).appendingPathComponent(key)
+        let local = imageFile(for: url)
         guard let file = try? await file(at: local, from: url, expectedDigest: nil) else { return nil }
         guard let image = await Self.decodeImage(file) else {
             try? FileManager.default.removeItem(at: file)

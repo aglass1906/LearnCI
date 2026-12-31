@@ -69,7 +69,7 @@ Failures are logged as the row ID and error kind only. The app never reads legac
 
 ## Reading and listening
 
-Opening a story shows an overview with **Read** and **Listen**. Audio Stories with audio go straight to the listening layout. Every book type uses `PublishedStoryReaderView`, which hides the tab bar.
+Opening a story shows an overview with **Read**, **Listen**, and, when the story has usable flashcards, **Flashcards**. Audio Stories with audio go straight to the listening layout. Every book type uses `PublishedStoryReaderView`, which hides the tab bar. Story flashcards are described in [02-FLASHCARDS-REVIEW.md](./02-FLASHCARDS-REVIEW.md).
 
 Continuous playback follows reading order. Each chapter intro and each run of a chapter's pages is one section.
 
@@ -88,4 +88,4 @@ Tapping a line, or its speaker button, plays that unit's clip and then returns t
 
 ## Not yet supported
 
-Saved progress, dedicated book-type readers, quizzes and study, saving words from stories, CarPlay, full-story downloads, and games.
+Saved progress, dedicated book-type readers, quizzes, saving words from stories, CarPlay, full-story downloads, and games. Story flashcard decks are available from the overview; see [02-FLASHCARDS-REVIEW.md](./02-FLASHCARDS-REVIEW.md).

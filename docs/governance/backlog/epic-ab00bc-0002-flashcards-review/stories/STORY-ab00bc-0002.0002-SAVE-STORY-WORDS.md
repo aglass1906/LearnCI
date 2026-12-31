@@ -8,7 +8,7 @@ surfaces:
   - ios
 parent_epic: "docs/governance/backlog/epic-ab00bc-0002-flashcards-review/EPIC-ab00bc-0002-FLASHCARDS-REVIEW.md"
 origin_workspace_id: "ab00bc"
-release: ""
+release: "R1"
 depends_on:
   - STORY-ab00bc-2.1
 ---

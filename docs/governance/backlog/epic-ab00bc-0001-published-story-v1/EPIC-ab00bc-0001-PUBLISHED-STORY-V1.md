@@ -90,4 +90,4 @@ git worktree prune
 git status --short
 ```
 
-The R1 target branch is `claude/dreamy-goldberg-wj5h22`, where current iOS work lives. Change it with `./govern.py set-release --id R1 --target-branch <branch>`.
+Stories integrate into the project default target branch, `main`. Override it for a Release with `./govern.py set-release --id R1 --target-branch <branch>`.

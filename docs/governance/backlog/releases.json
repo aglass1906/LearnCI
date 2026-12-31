@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "active_release": "R1",
-  "default_target_branch": "",
+  "default_target_branch": "main",
   "releases": [
     {
       "id": "R0",
@@ -15,7 +15,7 @@
       "name": "First Release",
       "timeframe": "TBD",
       "goal": "Learners browse, read, and listen to stories published from LearnCI Studio.",
-      "target_branch": "claude/dreamy-goldberg-wj5h22"
+      "target_branch": ""
     }
   ]
 }

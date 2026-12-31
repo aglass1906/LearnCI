@@ -11,7 +11,7 @@
 ## Release plan
 
 **Active Release:** R1
-**Default target branch:** Not configured
+**Default target branch:** main
 
 ### R0 — Foundation · Done
 
@@ -26,7 +26,7 @@ Target branch: Not configured
 
 ### R1 — First Release · TBD · **Active**
 
-Target branch: claude/dreamy-goldberg-wj5h22
+Target branch: Not configured
 
 > Learners browse, read, and listen to stories published from LearnCI Studio.
 

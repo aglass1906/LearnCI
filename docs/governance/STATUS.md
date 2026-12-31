@@ -6,8 +6,7 @@
 
 ## Active work
 
-- 🟨 **Epic ab00bc-0001** — Published Story V1 on iOS (0/2 Stories complete)
-  - 🟨 **Story ab00bc-1.1** (close-out; integration pending): Live Story Library, Reader & Listening
+- 🟨 **Epic ab00bc-0001** — Published Story V1 on iOS (1/2 Stories complete)
   - Next: **Story ab00bc-1.2** — Chapter Comprehension Quizzes
 
 ## Rollup
@@ -29,7 +28,7 @@
 
 > Canonical Plan: [`EPIC-ab00bc-0001-PUBLISHED-STORY-V1.md`](./backlog/epic-ab00bc-0001-published-story-v1/EPIC-ab00bc-0001-PUBLISHED-STORY-V1.md).
 
-- [ ] [**Story ab00bc-1.1**](./backlog/epic-ab00bc-0001-published-story-v1/stories/STORY-ab00bc-0001.0001-LIVE-STORY-LIBRARY-READER.md): Live Story Library, Reader & Listening
+- [x] [**Story ab00bc-1.1**](./backlog/epic-ab00bc-0001-published-story-v1/stories/STORY-ab00bc-0001.0001-LIVE-STORY-LIBRARY-READER.md): Live Story Library, Reader & Listening
 - [ ] [**Story ab00bc-1.2**](./backlog/epic-ab00bc-0001-published-story-v1/stories/STORY-ab00bc-0001.0002-CHAPTER-COMPREHENSION-QUIZZES.md): Chapter Comprehension Quizzes
 
 ## Epic ab00bc-0002 — Flashcards & Review ⬜

@@ -29,8 +29,7 @@ Target branch: claude/dreamy-goldberg-wj5h22
 
 ### Now
 
-- 🟨 **Epic ab00bc-0001** — Published Story V1 on iOS — 0/1 Story
-  - 🟨 Story ab00bc-1.1 — Live Story Library, Reader & Listening
+- 🟨 **Epic ab00bc-0001** — Published Story V1 on iOS — 1/1 Story
 
 ## Unscheduled
 

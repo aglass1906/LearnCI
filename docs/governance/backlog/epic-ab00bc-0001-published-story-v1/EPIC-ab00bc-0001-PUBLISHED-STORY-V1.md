@@ -8,7 +8,7 @@ updated: "2026-12-30"
 surfaces:
   - ios
 stories_total: 2
-stories_done: 0
+stories_done: 1
 origin_workspace_id: "ab00bc"
 horizon: "now"
 ---
@@ -46,7 +46,7 @@ The first Story delivers browsing, reading, and listening, and the second adds c
 
 | Story | Title | Status | Specification |
 |---|---|---|---|
-| [`Story ab00bc-1.1`](./stories/STORY-ab00bc-0001.0001-LIVE-STORY-LIBRARY-READER.md) | Live Story Library, Reader & Listening | 🟪 Close-out | [`STORY-ab00bc-0001.0001`](./stories/STORY-ab00bc-0001.0001-LIVE-STORY-LIBRARY-READER.md) |
+| [`Story ab00bc-1.1`](./stories/STORY-ab00bc-0001.0001-LIVE-STORY-LIBRARY-READER.md) | Live Story Library, Reader & Listening | ✅ Completed | [`STORY-ab00bc-0001.0001`](./stories/STORY-ab00bc-0001.0001-LIVE-STORY-LIBRARY-READER.md) |
 | [`Story ab00bc-1.2`](./stories/STORY-ab00bc-0001.0002-CHAPTER-COMPREHENSION-QUIZZES.md) | Chapter Comprehension Quizzes | 🟦 Planned | [`STORY-ab00bc-0001.0002`](./stories/STORY-ab00bc-0001.0002-CHAPTER-COMPREHENSION-QUIZZES.md) |
 
 **Later work, not yet scaffolded**

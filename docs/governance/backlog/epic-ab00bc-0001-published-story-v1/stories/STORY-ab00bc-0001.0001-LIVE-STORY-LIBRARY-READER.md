@@ -3,7 +3,7 @@ id: "STORY-ab00bc-0001.0001"
 epic_id: "EPIC-ab00bc-0001"
 title: "Live Story Library, Reader & Listening"
 type: "story-spec"
-status: "closing"
+status: "completed"
 surfaces:
   - ios
 parent_epic: "docs/governance/backlog/epic-ab00bc-0001-published-story-v1/EPIC-ab00bc-0001-PUBLISHED-STORY-V1.md"
@@ -17,7 +17,7 @@ review_url: ""
 # Story ab00bc-1.1 — Live Story Library, Reader & Listening
 
 > **Parent Epic:** [Epic ab00bc-1 — Published Story V1 on iOS](../EPIC-ab00bc-0001-PUBLISHED-STORY-V1.md)  
-> **Status:** 🟪 Close-out<br>
+> **Status:** ✅ Completed  
 > **Living Tracker:** [`docs/governance/STATUS.md`](../../../STATUS.md)
 
 ---
@@ -135,3 +135,11 @@ As a LearnCI learner on iOS, I want to browse stories published from LearnCI Stu
 - **Next story guidance**: For Story ab00bc-1.2, stop skipping `.quiz` entries in `PublishedStoryAdapter` and read `package.learningManifest.questions`. Tests read fixtures through `PublishedStoryFixture`.
 
 - **Reviewed revision**: `e04a2a45f2eacfd9f4d3f30fd1d782ff0dfc8adb`
+
+### Integration Evidence
+- Reviewed revision: `e04a2a45f2eacfd9f4d3f30fd1d782ff0dfc8adb`
+- Integration mode: `ancestry`
+- Integration commit: `b07d9bb323d2095184a62242d6f094d53ba7b6d4` on `claude/dreamy-goldberg-wj5h22` (target resolved from Release R1)
+- Integration evidence: Reviewed revision is an ancestor of the integration commit.
+- Final checks: `xcodebuild test -quiet -project LearnCI.xcodeproj -scheme LearnCI -destination 'platform=iOS Simulator,name=iPhone 17' -only-testing:LearnCITests -resultBundlePath /tmp/learnci-closeout-1-1.xcresult` — passed: 32 tests, 0 failures
+- Merge authorization: Alan Glass

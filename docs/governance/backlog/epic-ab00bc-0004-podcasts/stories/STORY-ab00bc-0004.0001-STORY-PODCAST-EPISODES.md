@@ -3,7 +3,7 @@ id: "STORY-ab00bc-0004.0001"
 epic_id: "EPIC-ab00bc-0004"
 title: "Story Podcast Episodes"
 type: "story-spec"
-status: "in_review"
+status: "closing"
 surfaces:
   - ios
 parent_epic: "docs/governance/backlog/epic-ab00bc-0004-podcasts/EPIC-ab00bc-0004-PODCASTS.md"
@@ -19,7 +19,7 @@ review_url: ""
 # Story ab00bc-4.1 — Story Podcast Episodes
 
 > **Parent Epic:** [Epic ab00bc-4 — Podcasts](../EPIC-ab00bc-0004-PODCASTS.md)  
-> **Status:** 🟧 In Review<br>
+> **Status:** 🟪 Close-out<br>
 > **Living Tracker:** [`docs/governance/STATUS.md`](../../../STATUS.md)
 
 ---
@@ -101,9 +101,9 @@ As a LearnCI learner on iOS, I want to listen to a story as a list of podcast ep
    - **Expected Outcome**: The overview shows **Read** and **Flashcards** only, with no **Episodes** action.
 
 ### Operator Sign-Off
-- [ ] **Human Verification Verified By**: `[Operator Name / Handle]`
-- [ ] **Verification Date**: `YYYY-MM-DD`
-- [ ] **Outcome**: Pass / Needs Revision
+- [x] **Human Verification Verified By**: `Alan Glass`
+- [x] **Verification Date**: `2026-12-31`
+- [x] **Outcome**: Pass
 
 ---
 
@@ -115,4 +115,5 @@ As a LearnCI learner on iOS, I want to listen to a story as a list of podcast ep
 - **Test evidence**: `./scripts/sync-contracts.sh`; `xcodebuild test -project LearnCI.xcodeproj -scheme LearnCI -destination 'platform=iOS Simulator,name=iPhone 17' -only-testing:LearnCITests` (TEST SUCCEEDED, 92 tests); `xcodebuild build -configuration Debug` for the **LearnCI Story 1.1** simulator. Simulator walkthrough against the existing local Supabase stack (`learnci-ios-1-1`, port 57321) seeded by Story ab00bc-1.1, which already holds **what a fun weekend** with 13 episodes (reading-matter episodes written first) and the audio-less **Le Marché**: episode list in reading order, playing a chapter, the transcript with translations, next episode, background audio, automatic advance to the following episode, the mini player and its reopened player, and no **Episodes** action on **Le Marché**. Interruption handling reuses the existing `AudioManager` path covered by `testPlayerControlsAndExclusiveAudioFocus`; it was not triggered by hand.
 - **Test plan vs actual**: Prerequisites now name the simulator, the **Learner Tester** account, the stack, and the exact titles. Step 1 names the three front-matter episodes first and **Cultural Notes** and **Glossary** last, so reading order is visible. Step 2 names **Gathering at the Library** as the first chapter episode and what the player shows. Step 3 says where **Transcript** is and what the highlight looks like. Step 4 adds **Done**, the Device Hub Home control, and the automatic advance. Step 5 (mini player) is new; the former step 5 is now step 6 and names **Le Marché**. Operator-review pass: section 5 was re-read against commit 37f1b2a, the observed simulator behavior and the running environment; no further changes.
 - **Known gaps / deferred**: Saved listening position, downloads, listing under **Input → Podcasts** (Story ab00bc-4.2), and CarPlay remain out of scope. The transcript highlights whole lines, not individual words. Speed is not saved between sessions.
-- **Reviewed revision**: [Recorded by operator verification]
+
+- **Reviewed revision**: `bb69a9807245000f609df3a4303a3fad8f9d5676`

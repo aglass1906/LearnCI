@@ -11,7 +11,7 @@
 - 🟨 **Epic ab00bc-0002** — Flashcards & Review (2/3 Stories complete)
   - Next: **Story ab00bc-2.3** — Spaced Review Schedule
 - 🟨 **Epic ab00bc-0004** — Podcasts (0/2 Stories complete)
-  - 🟧 **Story ab00bc-4.1** (awaiting verification): Story Podcast Episodes
+  - 🟨 **Story ab00bc-4.1** (close-out; integration pending): Story Podcast Episodes
   - Next: **Story ab00bc-4.2** — Story Audio in the Podcasts Library
 
 ## Rollup

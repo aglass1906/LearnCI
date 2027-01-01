@@ -4,7 +4,7 @@ title: "Vocabulary Games"
 type: "epic-plan"
 status: "in_progress"
 created: "2026-12-30"
-updated: "2026-12-31"
+updated: "2027-01-01"
 surfaces:
   - ios
 stories_total: 3
@@ -46,7 +46,7 @@ The planned Stories let learners play these games with vocabulary and audio from
 | Story | Title | Status | Specification |
 |---|---|---|---|
 | [`Story ab00bc-3.1`](./stories/STORY-ab00bc-0003.0001-STORY-VOCABULARY-GAMES.md) | Story Vocabulary Games | ✅ Completed | [`STORY-ab00bc-0003.0001`](./stories/STORY-ab00bc-0003.0001-STORY-VOCABULARY-GAMES.md) |
-| [`Story ab00bc-3.2`](./stories/STORY-ab00bc-0003.0002-STORY-LISTENING-CHALLENGE.md) | Story Listening Challenge | 🟧 In Review | [`STORY-ab00bc-0003.0002`](./stories/STORY-ab00bc-0003.0002-STORY-LISTENING-CHALLENGE.md) |
+| [`Story ab00bc-3.2`](./stories/STORY-ab00bc-0003.0002-STORY-LISTENING-CHALLENGE.md) | Story Listening Challenge | 🟪 Close-out | [`STORY-ab00bc-0003.0002`](./stories/STORY-ab00bc-0003.0002-STORY-LISTENING-CHALLENGE.md) |
 | [`Story ab00bc-3.3`](./stories/STORY-ab00bc-0003.0003-ORDERING-GAMES.md) | Word Order & Scene Ordering Games | 🟦 Planned | [`STORY-ab00bc-0003.0003`](./stories/STORY-ab00bc-0003.0003-ORDERING-GAMES.md) |
 
 **Later work, not yet scaffolded**

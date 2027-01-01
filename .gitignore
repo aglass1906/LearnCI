@@ -78,3 +78,6 @@ Config/Secrets.xcconfig
 Config/BackendEnvironments.json
 .DS_Store
 .antigravitycli/
+
+# Supabase CLI temporary state
+supabase/.temp/

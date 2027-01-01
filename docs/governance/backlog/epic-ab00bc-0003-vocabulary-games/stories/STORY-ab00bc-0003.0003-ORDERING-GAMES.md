@@ -3,7 +3,7 @@ id: "STORY-ab00bc-0003.0003"
 epic_id: "EPIC-ab00bc-0003"
 title: "Word Order & Scene Ordering Games"
 type: "story-spec"
-status: "planned"
+status: "in_review"
 surfaces:
   - ios
 parent_epic: "docs/governance/backlog/epic-ab00bc-0003-vocabulary-games/EPIC-ab00bc-0003-VOCABULARY-GAMES.md"
@@ -11,12 +11,15 @@ origin_workspace_id: "ab00bc"
 release: "R1"
 depends_on:
   - STORY-ab00bc-3.1
+branch: "claude/story-ab00bc-3-3-word-order-scene-ordering-games"
+target_branch: "main"
+review_url: ""
 ---
 
 # Story ab00bc-3.3 — Word Order & Scene Ordering Games
 
 > **Parent Epic:** [Epic ab00bc-3 — Vocabulary Games](../EPIC-ab00bc-0003-VOCABULARY-GAMES.md)  
-> **Status:** 🟦 Planned  
+> **Status:** 🟧 In Review<br>
 > **Living Tracker:** [`docs/governance/STATUS.md`](../../../STATUS.md)
 
 ---
@@ -39,32 +42,32 @@ As a LearnCI learner on iOS, I want to put shuffled words and scenes back in ord
 ---
 
 ## 3. Atomic Tasks
-- [ ] **Task 3.3.1**: Add exercise generation for both games.
-- [ ] **Task 3.3.2**: Add the two game types and their view models.
-- [ ] **Task 3.3.3**: Build both game views and connect them to `ActiveSessionView`.
-- [ ] **Task 3.3.4**: Add unit tests for selection, shuffling, repeated tokens, languages without spaces, and scoring.
-- [ ] **Task 3.3.5**: Prepare a local Supabase stack with the test content described in Section 5 and verify the flow in the simulator.
-- [ ] **Task 3.3.6**: Reconcile Section 5 and record `Test plan vs actual` in Section 6.
-- [ ] **Task 3.3.7**: Documentation reconciliation — record the shipped behavior in `docs/governance/architecture/05-VOCABULARY-GAMES.md`, creating it and its `README.md` row if it does not exist, and update `agent-os/standards/game-engine.md`.
-- [ ] **Task 3.3.8**: Session handoff — record delivery evidence in Section 6.
+- [x] **Task 3.3.1**: Add exercise generation for both games.
+- [x] **Task 3.3.2**: Add the two game types and their view models.
+- [x] **Task 3.3.3**: Build both game views and connect them to `ActiveSessionView`.
+- [x] **Task 3.3.4**: Add unit tests for selection, shuffling, repeated tokens, languages without spaces, and scoring.
+- [x] **Task 3.3.5**: Prepare a local Supabase stack with the test content described in Section 5 and verify the flow in the simulator.
+- [x] **Task 3.3.6**: Reconcile Section 5 and record `Test plan vs actual` in Section 6.
+- [x] **Task 3.3.7**: Documentation reconciliation — record the shipped behavior in `docs/governance/architecture/05-VOCABULARY-GAMES.md`, creating it and its `README.md` row if it does not exist, and update `agent-os/standards/game-engine.md`.
+- [x] **Task 3.3.8**: Session handoff — record delivery evidence in Section 6.
 
 ---
 
 ## 4. Acceptance Gates & AI Self-Audit
 
 ### Automated Verification Gates
-- [ ] `./scripts/sync-contracts.sh`
-- [ ] `xcodebuild test -project LearnCI.xcodeproj -scheme LearnCI -destination 'platform=iOS Simulator,name=iPhone 17' -only-testing:LearnCITests`
-- [ ] `./govern.py lint-docs`
+- [x] `./scripts/sync-contracts.sh`
+- [x] `xcodebuild test -project LearnCI.xcodeproj -scheme LearnCI -destination 'platform=iOS Simulator,name=iPhone 17' -only-testing:LearnCITests`
+- [x] `./govern.py lint-docs`
 
 ### AI Self-Audit & Defect Remediation (Mandatory for Code Changes)
 > *The AI agent MUST complete this audit and resolve all issues prior to setting the story to `in_review` or submitting work. Agents stop at `in_review`. Only an operator verifies into `closing`; completion requires integrated checks and separately authorized integration.*
-- [ ] **Diff Hygiene**: Inspect `git diff` to verify only intended files/lines were touched. Ensure no leftover debugging statements, temporary prints, or commented-out code.
-- [ ] **Defect & Regression Triage**: Investigate and fix any newly failing tests, compilation errors, or linter warnings immediately. Never bypass or silence failing checks.
-- [ ] **Documentation Reconciliation**: Verify that relevant design specs (`docs/governance/design-specs`) and architecture docs (`docs/governance/architecture`) were updated to reflect actual shipped behavior, contracts, and flags.
-- [ ] **Handoff Document Maintenance**: Record test evidence and next-story guidance in Section 6.
-- [ ] **Edge Cases & Error Handling**: Verify no eligible sentences, chapters with fewer than 3 scenes, missing images, and missing translations.
-- [ ] **State & Resource Teardown**: Confirm timers and audio stop when leaving a game.
+- [x] **Diff Hygiene**: Inspect `git diff` to verify only intended files/lines were touched. Ensure no leftover debugging statements, temporary prints, or commented-out code.
+- [x] **Defect & Regression Triage**: Investigate and fix any newly failing tests, compilation errors, or linter warnings immediately. Never bypass or silence failing checks.
+- [x] **Documentation Reconciliation**: Verify that relevant design specs (`docs/governance/design-specs`) and architecture docs (`docs/governance/architecture`) were updated to reflect actual shipped behavior, contracts, and flags.
+- [x] **Handoff Document Maintenance**: Record test evidence and next-story guidance in Section 6.
+- [x] **Edge Cases & Error Handling**: Verify no eligible sentences, chapters with fewer than 3 scenes, missing images, and missing translations.
+- [x] **State & Resource Teardown**: Confirm timers and audio stop when leaving a game.
 
 ---
 
@@ -72,22 +75,29 @@ As a LearnCI learner on iOS, I want to put shuffled words and scenes back in ord
 > *Required for any functional, visual, or interactive change. Write an operator walkthrough of shipped behavior. `./govern.py set-story-status --story X.Y --status in_review` requires concrete Action and Expected Outcome steps. Operator verification enters Close-out; completion is separately gated by `./govern.py complete-story` after integration and successful final checks.*
 
 ### Prerequisites
-- A signed-in test account on a local test Backend with one story with short sentences and a chapter of at least three scenes. Before review, the implementing agent fills in the exact titles.
-- A Debug build in the simulator connected to that Backend.
+- A signed-in test account (**Tess**) on the local test Backend, the `learnci-ios-10-1-test` Supabase stack (TEST environment). It already holds **TEST Story: Listening Audio** (Spanish), which has sentences with the `word_order` capability (9 in **Epilogue**, 4 in **Back Matter**), the `scene_ordering` capability, and two chapters with three scenes each (**The Hidden Clue** and **Unraveling the Mystery**). No data has to be added.
+- A Debug build in the simulator **LearnCI Story 10.1** connected to that Backend. The checked-in `Config/BackendEnvironments.json` points TEST at a different stack, so build with `BACKEND_ENVIRONMENTS_FILE` set to a file whose TEST entry targets `http://127.0.0.1:58421` (this build is already installed). The environment badge under your name should read TEST.
+- Sound output unmuted if you want to hear the recorded sentence after an answer. I could not hear it when I ran this.
 
 ### Step-by-Step Verification Flow
-1. **Play Word Order**:
-   - **Action**: Tap **Input**, then **Stories**, then the story, tap **Games**, **Whole Story**, **Word Order**, and **Play Now**.
-   - **Expected Outcome**: Shuffled words and a translation hint appear.
-2. **Check a sentence**:
-   - **Action**: Tap the words in the correct order and tap **Check**.
-   - **Expected Outcome**: The sentence is marked correct and the score increases.
-3. **Play Scene Ordering**:
-   - **Action**: Tap the stop button, then **Return to Menu**, select **Scene Ordering**, and tap **Play Now**.
-   - **Expected Outcome**: Shuffled scenes from one chapter appear.
-4. **Get it wrong**:
-   - **Action**: Tap **Check** with the scenes out of order twice.
-   - **Expected Outcome**: The first try allows a retry and the second shows the correct order.
+1. **Open the story games**:
+   - **Action**: On the **Dashboard**, tap the **Stories** card, open **TEST Story: Listening Audio**, scroll down, tap **Games**, then tap **Whole Story, 7 words**. Scroll **Choose a Game**.
+   - **Expected Outcome**: **Word Order** and **Scene Ordering** are listed with the other games. (Back on the story's **Games** list, **Back Matter, 4 sentences** offers only **Word Order**, because that chapter has no scenes.)
+2. **Play Word Order**:
+   - **Action**: Select **Word Order**, tap **Play Now**, then tap the words in the right order (for example "Entonces, los cuatro amigos se sientan y reflexionan sobre su amistad." for the hint "Then, the four friends sit and reflect on their friendship."). Tap one placed word to take it back, then tap it again. Tap **Check**.
+   - **Expected Outcome**: The screen shows a translation hint and shuffled words, with **Check** disabled until every word is placed. A tapped word moves up into **Your sentence** and a tapped placed word goes back down. After **Check** the sentence turns green with **Correct!**, the original sentence (with its punctuation) appears, the top-right count goes up by one, and **Continue** shows the next sentence.
+3. **Get Word Order wrong**:
+   - **Action**: On the next sentence, place every word in a wrong order and tap **Check**, then tap **Check** again without changing anything.
+   - **Expected Outcome**: The first **Check** shows "Not quite. Rearrange the words and check again." and lets you keep editing. The second shows **The correct order** in red with the right sentence, and the count does not go up.
+4. **Play Scene Ordering**:
+   - **Action**: Tap the **X** at the top left, then **Return to Menu**, select **Scene Ordering**, and tap **Play Now**.
+   - **Expected Outcome**: A round shows a chapter title ("Unraveling the Mystery" or "The Hidden Clue") and three scenes, each with a picture, a title, and its first line, in a shuffled order, with up and down buttons and a drag handle on each.
+5. **Reorder and check**:
+   - **Action**: Tap the up and down buttons on a scene, then drag a scene by its handle to a new place. Tap **Check** with the scenes out of order, then tap **Check** again.
+   - **Expected Outcome**: The buttons and the drag both move the scene. The first **Check** shows "Not quite. Rearrange the scenes and check again." and the second shows **This is the correct order** with the scenes numbered 1 to 3 and **Continue**. When you arrange the scenes correctly and tap **Check**, the round is marked **Correct!** in green instead.
+6. **Finish**:
+   - **Action**: Tap **Continue** to reach the next round, then tap the **X**.
+   - **Expected Outcome**: The results screen appears for **Scene Ordering** with the time played, and the dashboard clock at the top has gone up.
 
 ### Operator Sign-Off
 - [ ] **Human Verification Verified By**: `[Operator Name / Handle]`
@@ -99,9 +109,9 @@ As a LearnCI learner on iOS, I want to put shuffled words and scenes back in ord
 ## 6. Delivery & Evidence
 > *Written before setting `status: in_review`. Commits reference this Story with a `Story: X.Y` trailer; the commit list is derived from `git log`, never pasted here. Integrated completion evidence is recorded separately after operator verification.*
 
-- **What shipped**: [Behavior, contracts, and files delivered, in a few lines]
-- **Gates passed**: [Acceptance gates from Section 4 and how each was satisfied]
-- **Test evidence**: [Commands run and their results]
-- **Test plan vs actual**: [Each Section 5 step that changed during implementation and why, or "No changes"]
-- **Known gaps / deferred**: [Anything intentionally left out, or "None"]
+- **What shipped**: Word Order and Scene Ordering for published stories, each playing its own deck like Listening Challenge. `PublishedStoryOrderingDeckBuilder` builds one Word Order card per text unit with the `word_order` capability and 3 to 12 tokens, excluding units whose tokens are all the same word (token text, or its Unicode code-point range when empty), and Scene Ordering rounds of 3 to 5 consecutive scenes per chapter when the story has `scene_ordering`, as evenly as `roundSizes` allows (chapters with fewer than 3 scenes make none). `GameConfiguration.GameType` gains `.wordOrder` and `.sceneOrdering`; `StoryGameProfile` keeps each deck to its own game; `PublishedStoryGameDeckBuilder.ownDecks` and the games flow prepare the vocabulary, listening, and both ordering decks together, and a scope is offered when any of them has content. `OrderingGameViewModels.swift` holds `OrderingRules` (never-correct shuffle by text or ID, two attempts, 10 rounds) and the two `@Observable` round models. `WordOrderGameView` (tap to place and remove, translation hint, recorded sentence after an answer when present) and `SceneOrderGameView` (list in edit mode: drag handle plus move buttons and VoiceOver actions) plug into `ActiveSessionView`; `GameSessionViewModel` caps ordering sessions at 10 rounds and drops the smart queue. `PublishedStoryFlashcardPreparer` downloads scene pictures per round and limits a shared clip to the card's own unit. Docs: `05-VOCABULARY-GAMES.md` and `game-engine.md`. Compatibility stance: no legacy handling (pre-release); nothing persisted or migrated, no backend change, no runtime AI calls.
+- **Gates passed**: `./scripts/sync-contracts.sh` ran. `xcodebuild test ... -only-testing:LearnCITests` passes. `./govern.py lint-docs` passes. Self-audit: `git diff` reviewed, no debug output or commented-out code added; edge cases are unit tested (no eligible sentences, chapters with fewer than 3 scenes, missing capability, repeated tokens, languages without spaces, missing clip) and seen in the simulator (chapter with no scenes offers only Word Order); missing scene pictures show a placeholder (covered by the builder and preparer, not seen); missing translations hide the hint; audio stops when `WordOrderGameView` disappears (not heard, as in Story ab00bc-3.2); UI pattern followed (`ios-swiftui.md`, matches the other games, every drag has a tap or accessibility action, Dynamic Type text styles, VoiceOver labels); architecture and standards docs reconciled.
+- **Test evidence**: `xcodebuild build` (Debug, iPhone 17) succeeded. `xcodebuild test -project LearnCI.xcodeproj -scheme LearnCI -destination 'platform=iOS Simulator,name=iPhone 17' -only-testing:LearnCITests`: 197 tests, 0 failures (18 new in `StoryOrderingGamesTests`; the 24 in `StoryListeningChallengeTests` ran for the first time, see Known gaps). Simulator run on the `learnci-ios-10-1-test` stack as Tess: **Word Order** listed for the whole story and for Epilogue and Back Matter; a full correct round (green, original sentence, **Continue**); a wrong round with the retry message and then the correct order in red; **Scene Ordering** played with three scenes, up and down buttons, and a drag of the handle; wrong checks gave the retry message and then the numbered correct order; **Continue** reached the next round (three rounds exist); the X ended the session on the results screen and the time was logged. Not observed: hearing the recorded sentence, a correctly ordered Scene Ordering round (covered by unit tests), VoiceOver, and Dynamic Type at large sizes.
+- **Test plan vs actual**: Step 1 now goes through the **Dashboard** Stories card (the **Input** tab has no Stories entry), opens the story before **Games**, and names the whole-story list entry; it also notes that **Back Matter** offers only Word Order. The original Step 2 is split into Step 2 (play and correct) and Step 3 (wrong answer), because Word Order shows the original sentence and count change only after **Check**, and a wrong Word Order round needs two **Check** taps. The original Step 3 is now Step 4 and starts with the **X**, then **Return to Menu**, since the stop control is an X. The original Step 4 is now Step 5 and also covers the move buttons and the drag, and Step 6 (results) is new. Prerequisites name the existing test story and its chapters instead of asking for a new one, because it already has word-order sentences, the scene-ordering capability, and two chapters with three scenes.
+- **Known gaps / deferred**: The session goal is limited by the story's vocabulary deck when the settings open (the test story shows 0/7 for Word Order and 0/3 for Scene Ordering), not by the ordering deck; this is how Listening Challenge already behaved and is not changed here. `StoryListeningChallengeTests.swift` from Story ab00bc-3.2 was never part of the Xcode test target, so its tests did not run; it also did not compile (`TextUnitKind.narration`). It is now in the target and fixed, and one of its assertions changed because the ordering games keep a story without recorded audio playable. Scene pictures are decorative, so a round is not dropped when its pictures fail to download. Scene Ordering has no per-chapter setting and no game settings.
 - **Reviewed revision**: [Recorded by operator verification]

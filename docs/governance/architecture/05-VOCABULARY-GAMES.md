@@ -16,6 +16,9 @@ This page covers playing the vocabulary games with the words of a published stor
 | `GameView` (`locksDeck`, `startsAtGameSelection`) | `LearnCI/Views/GameView.swift` | Locked-deck mode and the game menu for a story |
 | `PublishedStoryClozeDeckBuilder` | `LearnCI/Models/PublishedStory/PublishedStoryClozeDeckBuilder.swift` | Builds the Listening Challenge deck from `learning_manifest.cloze` |
 | `ClozeManager` | `LearnCI/Managers/ClozeManager.swift` | Uses a card's prepared challenge for story cards; bundled decks keep their behavior |
+| `PublishedStoryOrderingDeckBuilder` | `LearnCI/Models/PublishedStory/PublishedStoryOrderingDeckBuilder.swift` | Builds the Word Order and Scene Ordering decks |
+| `WordOrderGameViewModel`, `SceneOrderGameViewModel`, `OrderingRules` | `LearnCI/ViewModels/OrderingGameViewModels.swift` | Round state, shuffling and the two-attempt rule |
+| `WordOrderGameView`, `SceneOrderGameView` | `LearnCI/Views/Games/` | The two game screens |
 | `MultipleChoiceManager` | `LearnCI/Managers/MultipleChoiceManager.swift` | Deterministic wrong answers for story cards |
 
 ## Deck
@@ -34,7 +37,7 @@ Thresholds count cards with distinct words and translations. They live in `Story
 | Memory Match, Column Connect, Multiple Choice, Word Rain | 3 cards |
 | Word Crush | 6 cards |
 
-The **Games** action on the story overview appears when the whole story supports at least one game. The ordering games are a separate story. Listening Challenge is described below.
+The **Games** action on the story overview appears when the whole story supports at least one game. Listening Challenge, Word Order and Scene Ordering are described below.
 
 Options are limited the same way:
 
@@ -71,6 +74,17 @@ Listening Challenge plays its own deck, built by `PublishedStoryClozeDeckBuilder
 - **Eligibility**: Listening Challenge is offered from 3 usable exercises (`Threshold.audioCloze`), even when the vocabulary deck is too small for any other game. The deck supports only this game.
 - **Teardown**: `AudioClozeGameView` stops audio when it disappears.
 
+## Word Order and Scene Ordering
+
+Both games play their own decks, passed to `GameView` through `gameDecks` like Listening Challenge, and `PublishedStoryGameDeckBuilder.ownDecks` prepares all three together. A story with too few words for the vocabulary games can still offer a game scope when one of them has content (the chooser then counts sentences or scene rounds). Each deck supports only its own game and is offered from one exercise (`Threshold.wordOrder`, `Threshold.sceneOrdering`). They have no game-specific settings, so **Game Settings** shows the game's description (`PlaceholderConfigView`).
+
+- **Word Order cards** (deck ID `story-word-order:<story>:<scope>`, media folder `story-word-order-<story>`): one per text unit with the `word_order` capability and 3 to 12 tokens, excluding units whose tokens are all the same word (compared without case). Token text comes from the token, or from its Unicode code-point range when the token has no text, so languages without spaces work. The card carries `PreparedWordOrder` (token texts in order, and the sentence); the translation is the hint. The recorded clip is downloaded when the unit has one, limited to the unit when a clip voices several, and is played after a correct or revealed answer; with no clip nothing plays (no spoken fallback).
+- **Scene Ordering cards** (deck ID `story-scene-order:<story>:<scope>`, media folder `story-scene-order-<story>`): offered when the story has the `scene_ordering` capability. Each chapter's scenes of type `scene`, in story order, are split into rounds of 3 to 5 consecutive scenes as evenly as possible (`roundSizes`); a chapter with fewer than 3 scenes makes none. A round is one card with `PreparedSceneOrder`: the chapter title and, for each scene, its title, its first text line and its picture. Pictures are downloaded per round and scene; a scene whose picture is missing or fails to download shows a placeholder.
+- **Shuffling**: `OrderingRules.shuffledIndices` compares by text (tokens) or ID (scenes), so an arrangement that reads like the original is never the starting order, even with repeated words. When every token is the same word nothing can be shuffled, which is why such units are excluded.
+- **Play**: **Word Order** shows the bank of shuffled tokens and the placed sentence; tapping a token places it and tapping a placed token returns it. **Check** is enabled when every token is placed, and comparison is by token text, so repeated words are interchangeable. **Scene Ordering** is a list in edit mode: scenes are dragged by their handle or moved with the up and down buttons, which are also VoiceOver actions ("Move up", "Move down"). Both screens use Dynamic Type and label every control.
+- **Checking**: a wrong first **Check** allows one retry (`OrderingRules.maxAttempts` is 2); a second wrong **Check** shows the correct order. A correct answer on either check counts as learned and grades `.good`; a revealed round grades `.again`. The header count includes the round just answered correctly.
+- **Session**: up to 10 rounds (`OrderingRules.maxRounds`), each round once. `GameSessionViewModel` caps the goal at that and at the deck's cards and replaces the smart queue with random order. Scoring, `GameFeedbackManager`, the results screen and `UserActivity` logging are the shared ones. `WordOrderGameView` stops audio when it disappears.
+
 ## Not yet supported
 
-The ordering games (Story ab00bc-3.3), comprehension questions, text-only fill-in-the-blank, typed answers, and curated game banks.
+Comprehension questions, text-only fill-in-the-blank, typed answers, and curated game banks.

@@ -28,6 +28,8 @@
 		AGT000000000000000000040 /* PublishedStoryFlashcardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AGT000000000000000000041 /* PublishedStoryFlashcardTests.swift */; };
 		AGT000000000000000000050 /* PublishedStorySavedItemTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AGT000000000000000000051 /* PublishedStorySavedItemTests.swift */; };
 		AGT000000000000000000060 /* StoryStudyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AGT000000000000000000061 /* StoryStudyTests.swift */; };
+		AGT0000000000000000000A0 /* StoryListeningChallengeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AGT0000000000000000000A1 /* StoryListeningChallengeTests.swift */; };
+		AGT0000000000000000000B0 /* StoryOrderingGamesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AGT0000000000000000000B1 /* StoryOrderingGamesTests.swift */; };
 		AGT000000000000000000070 /* PublishedStoryGameTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AGT000000000000000000071 /* PublishedStoryGameTests.swift */; };
 		AGT000000000000000000080 /* ReviewScheduleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AGT000000000000000000081 /* ReviewScheduleTests.swift */; };
 		AGT0000000000000000000E1 /* PublishedStoryEpisodeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AGT0000000000000000000EF /* PublishedStoryEpisodeTests.swift */; };
@@ -69,6 +71,8 @@
 		AGT000000000000000000041 /* PublishedStoryFlashcardTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PublishedStoryFlashcardTests.swift; sourceTree = "<group>"; };
 		AGT000000000000000000051 /* PublishedStorySavedItemTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PublishedStorySavedItemTests.swift; sourceTree = "<group>"; };
 		AGT000000000000000000061 /* StoryStudyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoryStudyTests.swift; sourceTree = "<group>"; };
+		AGT0000000000000000000A1 /* StoryListeningChallengeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoryListeningChallengeTests.swift; sourceTree = "<group>"; };
+		AGT0000000000000000000B1 /* StoryOrderingGamesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoryOrderingGamesTests.swift; sourceTree = "<group>"; };
 		AGT000000000000000000071 /* PublishedStoryGameTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PublishedStoryGameTests.swift; sourceTree = "<group>"; };
 		AGT000000000000000000081 /* ReviewScheduleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewScheduleTests.swift; sourceTree = "<group>"; };
 		AGT0000000000000000000EF /* PublishedStoryEpisodeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PublishedStoryEpisodeTests.swift; sourceTree = "<group>"; };
@@ -244,6 +248,8 @@
 				AGT000000000000000000081 /* ReviewScheduleTests.swift */,
 				AGT000000000000000000061 /* StoryStudyTests.swift */,
 				AGT000000000000000000071 /* PublishedStoryGameTests.swift */,
+				AGT0000000000000000000B1 /* StoryOrderingGamesTests.swift */,
+				AGT0000000000000000000A1 /* StoryListeningChallengeTests.swift */,
 				AGT000000000000000000002 /* PublishedStoryContractTests.swift */,
 				AGT000000000000000000011 /* UserProfileOnboardingTests.swift */,
 			);
@@ -450,6 +456,8 @@
 				AGT000000000000000000080 /* ReviewScheduleTests.swift in Sources */,
 				AGT000000000000000000060 /* StoryStudyTests.swift in Sources */,
 				AGT000000000000000000070 /* PublishedStoryGameTests.swift in Sources */,
+				AGT0000000000000000000B0 /* StoryOrderingGamesTests.swift in Sources */,
+				AGT0000000000000000000A0 /* StoryListeningChallengeTests.swift in Sources */,
 				AGT000000000000000000001 /* PublishedStoryContractTests.swift in Sources */,
 				AGT000000000000000000010 /* UserProfileOnboardingTests.swift in Sources */,
 			);

@@ -128,6 +128,31 @@ struct PreparedCloze: Hashable, Sendable {
     var answerTokenIDs: [String]
 }
 
+/// A Word Order exercise prepared from a published story's text unit. It lives in memory with the deck and is
+/// never part of a deck file.
+struct PreparedWordOrder: Hashable, Sendable {
+    /// The sentence's token texts in their correct order.
+    var tokens: [String]
+    /// The original sentence, shown after a correct answer.
+    var sentence: String
+}
+
+/// One round of Scene Ordering: consecutive scenes of a chapter. It lives in memory with the deck and is never
+/// part of a deck file.
+struct PreparedSceneOrder: Hashable, Sendable {
+    struct Scene: Hashable, Sendable, Identifiable {
+        var id: String
+        var title: String
+        var firstLine: String
+        /// A downloaded picture in the deck's media folder; nil when the scene has none or it failed to download.
+        var imageFile: String?
+    }
+
+    var chapterTitle: String
+    /// The scenes in their correct order.
+    var scenes: [Scene]
+}
+
 struct LearningCard: Identifiable, Codable, Hashable {
     var id: String
     var wordTarget: String
@@ -154,6 +179,10 @@ struct LearningCard: Identifiable, Codable, Hashable {
     var cefrLevel: String?
     /// Listening Challenge cards built from a story's cloze entries.
     var cloze: PreparedCloze?
+    /// Word Order cards built from a story's text units.
+    var wordOrder: PreparedWordOrder?
+    /// Scene Ordering cards built from a story chapter's scenes.
+    var sceneOrder: PreparedSceneOrder?
     
     var masteredState: Bool {
         get { isMastered ?? false }

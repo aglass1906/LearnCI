@@ -152,6 +152,11 @@ class GameSessionViewModel {
         // Timer/scoring reset
         self.duration = TimeInterval(sessionDuration * 60)
         self.sessionCardGoal = sessionCardGoal
+        if usesOrdering(gameType) {
+            // An ordering session plays up to ten rounds, each round once, so the smart queue is not used.
+            self.sessionCardGoal = min(sessionCardGoal, OrderingRules.maxRounds, max(1, deck.cards.count))
+            if config.order == .smart { config.order = .random }
+        }
         self.timeRemaining = self.duration
         self.isPlaying = true
         self.isPaused = false
@@ -480,6 +485,10 @@ class GameSessionViewModel {
         }
 
         return workingSet
+    }
+
+    private func usesOrdering(_ type: GameConfiguration.GameType) -> Bool {
+        type == .wordOrder || type == .sceneOrdering
     }
 
     private func usesPictures(_ config: GameConfiguration) -> Bool {

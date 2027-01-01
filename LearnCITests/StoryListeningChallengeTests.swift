@@ -12,7 +12,7 @@ final class StoryListeningChallengeTests: XCTestCase {
 
     private func unit(_ text: String, tokens: [(String, Int, Int)]) -> PublishedStoryAdapter.Unit {
         PublishedStoryAdapter.Unit(
-            id: "u", chapterID: "c", sceneID: "s", kind: .narration, text: text, translation: nil,
+            id: "u", chapterID: "c", sceneID: "s", kind: .narrationSentence, text: text, translation: nil,
             tokens: tokens.map { PublishedStoryV1.Token(id: $0.0, text: "", characterStart: $0.1, characterEnd: $0.2) },
             speaker: nil, paragraphStart: true, heading: nil, contentHash: "h"
         )
@@ -85,7 +85,8 @@ final class StoryListeningChallengeTests: XCTestCase {
         let deck = PublishedStoryClozeDeckBuilder.build(story: story, scope: .wholeStory)
         XCTAssertTrue(deck.cards.isEmpty)
         XCTAssertFalse(PublishedStoryClozeDeckBuilder.isPlayable(deck))
-        XCTAssertFalse(PublishedStoryGameDeckBuilder.canPlay(story))
+        // The ordering games can still play, but Listening Challenge is not offered.
+        XCTAssertNil(PublishedStoryGameDeckBuilder.ownDecks(story: story, scope: .wholeStory)[.audioCloze])
     }
 
     func testCardsOtherThanTheTargetLanguageOrWithoutCapabilityAreSkipped() throws {
@@ -135,7 +136,7 @@ final class StoryListeningChallengeTests: XCTestCase {
         XCTAssertTrue(PublishedStoryGameDeckBuilder.canPlay(story))
         let choices = PublishedStoryGameDeckBuilder.choices(for: story)
         XCTAssertEqual(choices.first?.noun, "listening exercise")
-        let listening = PublishedStoryGameDeckBuilder.listeningDeck(story: story, scope: .wholeStory)
+        let listening = try XCTUnwrap(PublishedStoryGameDeckBuilder.ownDecks(story: story, scope: .wholeStory)[.audioCloze])
         XCTAssertEqual(PublishedStoryGameDeckBuilder.gameTypes(forDecks: [listening]), [.audioCloze])
     }
 

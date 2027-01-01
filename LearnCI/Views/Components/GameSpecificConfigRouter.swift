@@ -73,6 +73,14 @@ struct GameSpecificConfigRouter: View {
                     onBack: onBack,
                     onSkipToSummary: onSkipToSummary
                 )
+            case .wordOrder, .sceneOrdering:
+                // The ordering games have no settings of their own.
+                PlaceholderConfigView(
+                    gameType: gameType,
+                    onNext: onNext,
+                    onBack: onBack,
+                    onSkipToSummary: onSkipToSummary
+                )
             }
         }
     }

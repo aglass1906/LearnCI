@@ -261,7 +261,8 @@ final class PublishedStoryGameTests: XCTestCase {
         let choices = PublishedStoryGameDeckBuilder.choices(for: adapter)
         XCTAssertEqual(choices.first?.title, "Whole Story")
         XCTAssertGreaterThanOrEqual(choices.count, 2)
-        for choice in choices {
+        // A scope with no vocabulary games is still listed when another game can play there.
+        for choice in choices where choice.noun == "word" {
             let deck = PublishedStoryGameDeckBuilder.build(story: adapter, scope: choice.scope)
             XCTAssertEqual(choice.cardCount, deck.cards.count)
             XCTAssertFalse(PublishedStoryGameDeckBuilder.gameTypes(for: deck).isEmpty)

@@ -139,6 +139,8 @@ struct GameConfiguration: Codable, Equatable {
         case linker = "Column Connect"
         case story = "Story Mode"
         case wordRain = "Word Rain"
+        case wordOrder = "Word Order"
+        case sceneOrdering = "Scene Ordering"
 
         var id: String { rawValue }
 
@@ -152,6 +154,8 @@ struct GameConfiguration: Codable, Equatable {
             case .linker: return "link"
             case .story: return "book.fill"
             case .wordRain: return "cloud.rain.fill"
+            case .wordOrder: return "text.word.spacing"
+            case .sceneOrdering: return "rectangle.3.group"
             }
         }
 
@@ -165,6 +169,8 @@ struct GameConfiguration: Codable, Equatable {
             case .linker: return "Connect matching items between two columns."
             case .story: return "Read and listen to immersive stories."
             case .wordRain: return "Tap the falling word that matches the translation."
+            case .wordOrder: return "Tap the words in the right order to rebuild the sentence."
+            case .sceneOrdering: return "Put the scenes of a chapter back in story order."
             }
         }
 
@@ -178,6 +184,8 @@ struct GameConfiguration: Codable, Equatable {
             case .linker: return "game_linker"
             case .story: return "game_story"
             case .wordRain: return "game_word_crush"
+            case .wordOrder: return "game_linker"
+            case .sceneOrdering: return "game_memory_match"
             }
         }
 
@@ -191,6 +199,8 @@ struct GameConfiguration: Codable, Equatable {
             case .linker: return .cyan
             case .story: return .orange
             case .wordRain: return .teal
+            case .wordOrder: return .mint
+            case .sceneOrdering: return .brown
             }
         }
 

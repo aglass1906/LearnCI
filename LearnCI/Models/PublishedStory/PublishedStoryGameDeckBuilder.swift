@@ -52,9 +52,15 @@ enum PublishedStoryGameDeckBuilder {
         if !vocabulary.supportedModesOrEmpty.isEmpty {
             return Choice(id: id, title: title, cardCount: vocabulary.cards.count, noun: "word", scope: scope)
         }
-        let listening = PublishedStoryClozeDeckBuilder.build(story: story, scope: scope)
-        guard PublishedStoryClozeDeckBuilder.isPlayable(listening) else { return nil }
-        return Choice(id: id, title: title, cardCount: listening.cards.count, noun: "listening exercise", scope: scope)
+        // A story with too few words for the vocabulary games can still offer the games that play their own deck.
+        for (deck, noun) in [
+            (PublishedStoryClozeDeckBuilder.build(story: story, scope: scope), "listening exercise"),
+            (PublishedStoryOrderingDeckBuilder.buildWordOrder(story: story, scope: scope), "sentence"),
+            (PublishedStoryOrderingDeckBuilder.buildSceneOrder(story: story, scope: scope), "scene round")
+        ] where deck.supportedModesOrEmpty.isEmpty == false {
+            return Choice(id: id, title: title, cardCount: deck.cards.count, noun: noun, scope: scope)
+        }
+        return nil
     }
 
     /// The vocabulary deck, or an empty one when the story has no flashcard vocabulary.
@@ -67,9 +73,22 @@ enum PublishedStoryGameDeckBuilder {
         return build(story: story, scope: scope)
     }
 
-    /// The Listening Challenge deck for the same scope.
-    static func listeningDeck(story: PublishedStoryAdapter, scope: Scope) -> CardDeck {
-        PublishedStoryClozeDeckBuilder.build(story: story, scope: scope)
+    /// The decks of the games that play their own cards, for the same scope: Listening Challenge, Word Order and
+    /// Scene Ordering. A game with no exercises is left out.
+    static func ownDecks(story: PublishedStoryAdapter, scope: Scope) -> [GameConfiguration.GameType: CardDeck] {
+        let decks: [GameConfiguration.GameType: CardDeck] = [
+            .audioCloze: PublishedStoryClozeDeckBuilder.build(story: story, scope: scope),
+            .wordOrder: PublishedStoryOrderingDeckBuilder.buildWordOrder(story: story, scope: scope),
+            .sceneOrdering: PublishedStoryOrderingDeckBuilder.buildSceneOrder(story: story, scope: scope)
+        ]
+        return decks.filter { !$0.value.cards.isEmpty }
+    }
+
+    /// Recomputes what an own-deck game supports after its media is prepared.
+    static func refreshingOwnDeck(_ deck: CardDeck, for type: GameConfiguration.GameType) -> CardDeck {
+        type == .audioCloze
+            ? PublishedStoryClozeDeckBuilder.refreshingModes(of: deck)
+            : PublishedStoryOrderingDeckBuilder.refreshingModes(of: deck)
     }
 
     static func build(story: PublishedStoryAdapter, scope: Scope) -> CardDeck {

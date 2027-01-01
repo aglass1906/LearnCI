@@ -41,6 +41,12 @@ struct PublishedStoryFlashcardPreparer {
                let remote = mediaCache.resolver.url(forPackagePath: image.storagePath) {
                 jobs.append(.image(cardID: card.id, remote: remote, filename: card.mediaFile ?? "\(card.id)-image"))
             }
+            for scene in card.sceneOrder?.scenes ?? [] {
+                if let filename = scene.imageFile, let image = story.image(forScene: scene.id),
+                   let remote = mediaCache.resolver.url(forPackagePath: image.storagePath) {
+                    jobs.append(.sceneImage(cardID: card.id, sceneID: scene.id, remote: remote, filename: filename))
+                }
+            }
             if let spokenID = source.spokenUnitID,
                let clip = story.spokenUnit(spokenID),
                let asset = story.asset(clip.audioAssetID) {
@@ -70,12 +76,13 @@ struct PublishedStoryFlashcardPreparer {
 
     private enum Job {
         case image(cardID: String, remote: URL, filename: String)
+        case sceneImage(cardID: String, sceneID: String, remote: URL, filename: String)
         case sentence(cardID: String, asset: PublishedStoryV1.AudioAsset, clip: PublishedStoryV1.SpokenUnit, filename: String)
         case word(cardID: String, asset: PublishedStoryV1.AudioAsset, clip: PublishedStoryV1.SpokenUnit, tokenID: String?, filename: String)
 
         var cardID: String {
             switch self {
-            case .image(let cardID, _, _), .sentence(let cardID, _, _, _), .word(let cardID, _, _, _, _):
+            case .image(let cardID, _, _), .sceneImage(let cardID, _, _, _), .sentence(let cardID, _, _, _), .word(let cardID, _, _, _, _):
                 return cardID
             }
         }
@@ -83,7 +90,7 @@ struct PublishedStoryFlashcardPreparer {
 
     private func run(_ job: Job, folder: String, deck: inout CardDeck) async -> Bool {
         switch job {
-        case .image(_, let remote, let filename):
+        case .image(_, let remote, let filename), .sceneImage(_, _, let remote, let filename):
             guard let file = await mediaCache.imageFileURL(for: remote) else { return false }
             catalog.register(folderName: folder, filename: filename, url: file)
             return true
@@ -136,8 +143,8 @@ struct PublishedStoryFlashcardPreparer {
               let source = card.sourceReference,
               let unit = story.unit(source.textUnitID)
         else { return nil }
-        // A clip can voice several text units, so a Listening Challenge plays only its own unit.
-        if card.cloze != nil {
+        // A clip can voice several text units, so a Listening Challenge or Word Order plays only its own unit.
+        if card.cloze != nil || card.wordOrder != nil {
             guard clip.textUnitIDs.count > 1 else { return nil }
             return PublishedStoryFlashcardDeckBuilder.sentenceRange(
                 in: clip, unitID: unit.id, start: 0, end: unit.text.unicodeScalars.count
@@ -159,6 +166,10 @@ struct PublishedStoryFlashcardPreparer {
         switch job {
         case .image:
             deck.cards[index].mediaFile = nil
+        case .sceneImage(_, let sceneID, _, _):
+            if let sceneIndex = deck.cards[index].sceneOrder?.scenes.firstIndex(where: { $0.id == sceneID }) {
+                deck.cards[index].sceneOrder?.scenes[sceneIndex].imageFile = nil
+            }
         case .sentence:
             deck.cards[index].audioSentenceFile = nil
         case .word:

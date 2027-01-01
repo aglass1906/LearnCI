@@ -108,7 +108,7 @@ struct PublishedStoryGamesFlowView: View {
         errorMessage = nil
         progress = .init(completed: 0, total: 0)
         let vocabulary = PublishedStoryGameDeckBuilder.vocabularyDeck(for: story, scope: choice.scope)
-        let listening = PublishedStoryGameDeckBuilder.listeningDeck(story: story, scope: choice.scope)
+        let ownDecks = PublishedStoryGameDeckBuilder.ownDecks(story: story, scope: choice.scope)
         let preparer = PublishedStoryFlashcardPreparer(story: story, mediaCache: library.mediaCache)
         prepareTask = Task {
             do {
@@ -130,32 +130,38 @@ struct PublishedStoryGamesFlowView: View {
                     }
                     offset = finished.total
                 }
-                var listeningResult: CardDeck?
-                if !listening.cards.isEmpty {
+                var ownResults: [GameConfiguration.GameType: CardDeck] = [:]
+                for type in GameConfiguration.GameType.allCases {
+                    guard let deck = ownDecks[type] else { continue }
+                    var finished = PublishedStoryFlashcardPreparer.Progress(completed: offset, total: offset)
                     do {
-                        let prepared = try await preparer.prepare(deck: listening) { update in
-                            progress = .init(completed: offset + update.completed, total: offset + update.total)
+                        let prepared = try await preparer.prepare(deck: deck) { update in
+                            finished = .init(completed: offset + update.completed, total: offset + update.total)
+                            progress = finished
                         }
-                        listeningResult = PublishedStoryClozeDeckBuilder.refreshingModes(of: prepared)
+                        ownResults[type] = PublishedStoryGameDeckBuilder.refreshingOwnDeck(prepared, for: type)
                     } catch is CancellationError {
                         throw CancellationError()
                     } catch {
-                        // A Listening Challenge cannot be played without its recording.
-                        listeningResult = PublishedStoryClozeDeckBuilder.refreshingModes(of: withoutMedia(listening))
+                        // Without its media a round may be unplayable, so the game is checked again.
+                        ownResults[type] = PublishedStoryGameDeckBuilder.refreshingOwnDeck(withoutMedia(deck), for: type)
                     }
+                    offset = finished.total
                 }
                 try Task.checkCancellation()
-                open(vocabulary: vocabularyResult, listening: listeningResult)
+                open(vocabulary: vocabularyResult, ownDecks: ownResults)
             } catch {
                 preparingTitle = nil
             }
         }
     }
 
-    private func open(vocabulary: CardDeck?, listening: CardDeck?) {
+    private func open(vocabulary: CardDeck?, ownDecks: [GameConfiguration.GameType: CardDeck]) {
         let playableVocabulary = vocabulary.flatMap { $0.supportedModes?.isEmpty == false ? $0 : nil }
-        let playableListening = listening.flatMap { PublishedStoryClozeDeckBuilder.isPlayable($0) ? $0 : nil }
-        let decks = [playableVocabulary, playableListening].compactMap { $0 }
+        let playableOwn = ownDecks.filter { type, deck in
+            type == .audioCloze ? PublishedStoryClozeDeckBuilder.isPlayable(deck) : PublishedStoryOrderingDeckBuilder.isPlayable(deck)
+        }
+        let decks = [playableVocabulary].compactMap { $0 } + GameConfiguration.GameType.allCases.compactMap { playableOwn[$0] }
         let types = PublishedStoryGameDeckBuilder.gameTypes(forDecks: decks)
         guard let primary = decks.first, !types.isEmpty else {
             errorMessage = "This story doesn't have enough content for a game yet."
@@ -163,10 +169,7 @@ struct PublishedStoryGamesFlowView: View {
             return
         }
         for deck in decks { dataManager.registerVirtualDeck(deck) }
-        var gameDecks: [GameConfiguration.GameType: DeckMetadata] = [:]
-        if let playableListening {
-            gameDecks[.audioCloze] = PublishedStoryGameDeckBuilder.metadata(for: playableListening)
-        }
+        let gameDecks = playableOwn.mapValues { PublishedStoryGameDeckBuilder.metadata(for: $0) }
         gameDeck = PreparedGameDeck(
             metadata: PublishedStoryGameDeckBuilder.metadata(for: primary),
             gameDecks: gameDecks,
@@ -180,6 +183,9 @@ struct PublishedStoryGamesFlowView: View {
             stripped.cards[index].mediaFile = nil
             stripped.cards[index].audioWordFile = nil
             stripped.cards[index].audioSentenceFile = nil
+            for scene in stripped.cards[index].sceneOrder?.scenes.indices ?? 0..<0 {
+                stripped.cards[index].sceneOrder?.scenes[scene].imageFile = nil
+            }
         }
         return stripped
     }

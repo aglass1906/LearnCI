@@ -144,6 +144,30 @@ struct ActiveSessionView: View {
                         onNext: onNext,
                         onGrade: onGrade
                     )
+                case .wordOrder:
+                    WordOrderGameView(
+                        deck: deck,
+                        sessionCards: sessionCards,
+                        currentCardIndex: currentCardIndex,
+                        learnedCount: learnedCount,
+                        sessionCardGoal: sessionCardGoal,
+                        sessionConfig: sessionConfig,
+                        onLearned: onLearned,
+                        onFinish: onFinish,
+                        onGrade: onGrade
+                    )
+                case .sceneOrdering:
+                    SceneOrderGameView(
+                        deck: deck,
+                        sessionCards: sessionCards,
+                        currentCardIndex: currentCardIndex,
+                        learnedCount: learnedCount,
+                        sessionCardGoal: sessionCardGoal,
+                        sessionConfig: sessionConfig,
+                        onLearned: onLearned,
+                        onFinish: onFinish,
+                        onGrade: onGrade
+                    )
                 case .linker:
                     LinkerGameView(
                         deck: deck,

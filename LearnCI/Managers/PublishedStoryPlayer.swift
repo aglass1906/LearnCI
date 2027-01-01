@@ -52,6 +52,23 @@ final class PublishedStoryPlayer: NSObject, ExternalAudioController {
     @ObservationIgnored private var hasStarted = false
     @ObservationIgnored private var studySections: [Plan.Section] = []
 
+    /// Where listening stood, across the whole story. Reported for reading sections only.
+    struct ListeningProgress {
+        let story: PublishedStoryAdapter
+        let sectionIndex: Int
+        let sectionTitle: String
+        /// Seconds from the start of the story.
+        let position: Double
+        let duration: Double
+        let isComplete: Bool
+    }
+
+    /// Called when listening pauses, stops, changes section, finishes, and every few seconds while playing.
+    @ObservationIgnored var progressSink: ((ListeningProgress) -> Void)?
+    /// Asked on first play of a story: the section and seconds within it to pick up from.
+    @ObservationIgnored var resumeProvider: ((PublishedStoryAdapter) -> (section: Int, seconds: Double)?)?
+    @ObservationIgnored private var lastProgressReport = Date.distantPast
+
     init(audioManager: AudioManager, mediaCache: PublishedStoryMediaCache) {
         self.audioManager = audioManager
         self.mediaCache = mediaCache
@@ -123,11 +140,18 @@ final class PublishedStoryPlayer: NSObject, ExternalAudioController {
             updateNowPlaying()
         } else if loadTask == nil {
             hasStarted = true
-            start(section: sectionIndex, item: itemIndex, at: 0)
+            if mode == .story, sectionIndex == 0, itemIndex == 0,
+               let point = resumeProvider?(story), sections.indices.contains(point.section) {
+                start(section: point.section, item: 0, at: 0)
+                if point.seconds > 0 { seek(to: point.seconds) }
+            } else {
+                start(section: sectionIndex, item: itemIndex, at: 0)
+            }
         }
     }
 
     func pause() {
+        reportProgress()
         isPlaying = false
         player?.pause()
         effects.forEach { $0.pause() }
@@ -136,6 +160,7 @@ final class PublishedStoryPlayer: NSObject, ExternalAudioController {
     }
 
     func stop() {
+        reportProgress()
         teardown()
         audioManager.releaseExternalControl(self)
         artworkTask?.cancel()
@@ -235,6 +260,7 @@ final class PublishedStoryPlayer: NSObject, ExternalAudioController {
 
     private func start(section: Int, item: Int, at time: Double) {
         guard sections.indices.contains(section), sections[section].items.indices.contains(item) else { return }
+        let changedSection = section != sectionIndex
         sectionIndex = section
         itemIndex = item
         let next = sections[section].items[item]
@@ -242,6 +268,7 @@ final class PublishedStoryPlayer: NSObject, ExternalAudioController {
         highlight = next.highlight(atMs: Int(time * 1000))
         load(next, at: time)
         prefetchFollowing()
+        if changedSection { reportProgress(force: true) }
     }
 
     private func load(_ item: Plan.Item, at time: Double) {
@@ -333,6 +360,7 @@ final class PublishedStoryPlayer: NSObject, ExternalAudioController {
                 start(section: 0, item: 0, at: 0)
                 return
             }
+            reportProgress(complete: true)
             teardown(keepEffects: true)
             audioManager.releaseExternalControl(self)
             sectionIndex = 0
@@ -405,6 +433,25 @@ final class PublishedStoryPlayer: NSObject, ExternalAudioController {
         if next != highlight { highlight = next }
         let elapsed = isPlayingSingleUnit ? time : offset(ofItem: itemIndex) + time
         if abs(elapsed - sectionElapsed) >= 0.25 || !isPlaying { sectionElapsed = elapsed }
+        if isPlaying, Date().timeIntervalSince(lastProgressReport) >= 10 { reportProgress() }
+    }
+
+    /// Reports how far into the whole story listening has reached.
+    private func reportProgress(complete: Bool = false, force: Bool = false) {
+        guard mode == .story, hasStarted, !isPlayingSingleUnit, let story, let section = currentSection,
+              let sink = progressSink else { return }
+        lastProgressReport = Date()
+        let elapsed = player.map { offset(ofItem: itemIndex) + $0.currentTime } ?? sectionElapsed
+        let before = sections.prefix(sectionIndex).reduce(0) { $0 + $1.durationMs }
+        let total = sections.reduce(0) { $0 + $1.durationMs }
+        sink(ListeningProgress(
+            story: story,
+            sectionIndex: sectionIndex,
+            sectionTitle: section.title,
+            position: Double(before) / 1000 + elapsed,
+            duration: Double(total) / 1000,
+            isComplete: complete
+        ))
     }
 
     private func teardown(keepPlaying: Bool = false, keepEffects: Bool = false) {

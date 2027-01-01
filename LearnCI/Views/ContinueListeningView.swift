@@ -10,18 +10,20 @@ struct ContinueListeningView: View {
     private enum Item: Identifiable {
         case podcast(PodcastEpisode)
         case youtube(MediaPlaybackState)
+        case story(MediaPlaybackState)
 
         var id: String {
             switch self {
             case .podcast(let episode): return "podcast:\(episode.id)"
             case .youtube(let state): return "youtube:\(state.resourceId)"
+            case .story(let state): return "story:\(state.resourceId)"
             }
         }
 
         var updatedAt: Date {
             switch self {
             case .podcast(let episode): return episode.publishedDate
-            case .youtube(let state): return state.updatedAt
+            case .youtube(let state), .story(let state): return state.updatedAt
             }
         }
     }
@@ -39,9 +41,12 @@ struct ContinueListeningView: View {
 
         let youtubeItems = mediaPlaybackStates.compactMap { state -> Item? in
             guard state.userID == authManager.currentUser,
-                  state.resourceType == .youtube,
                   MediaPlaybackStore.canResume(state) else { return nil }
-            return .youtube(state)
+            switch state.resourceType {
+            case .youtube: return .youtube(state)
+            case .story: return .story(state)
+            default: return nil
+            }
         }
 
         return Array((podcastItems + youtubeItems).sorted { $0.updatedAt > $1.updatedAt }.prefix(8))
@@ -53,7 +58,7 @@ struct ContinueListeningView: View {
                 ContentUnavailableView {
                     Label("Nothing to Resume", systemImage: "play.circle")
                 } description: {
-                    Text("Podcasts and videos appear here after you begin playing them.")
+                    Text("Podcasts, videos and stories appear here after you begin playing them.")
                 }
             } else {
                 List(items) { item in
@@ -84,6 +89,20 @@ struct ContinueListeningView: View {
                     icon: "mic.fill",
                     progress: episode.duration > 0 ? episode.playbackPosition / episode.duration : nil
                 )
+            }
+
+        case .story(let state):
+            if let storyID = UUID(uuidString: state.resourceId) {
+                NavigationLink(destination: PublishedStoryOverviewView(
+                    storyID: storyID, summary: nil, userID: authManager.currentUser
+                )) {
+                    listeningRow(
+                        title: state.title,
+                        subtitle: "Listen · \(state.subtitle ?? "Story")",
+                        icon: "book.fill",
+                        progress: state.progressFraction
+                    )
+                }
             }
 
         case .youtube(let state):

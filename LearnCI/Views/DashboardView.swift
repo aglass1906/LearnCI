@@ -41,18 +41,20 @@ struct DashboardView: View {
     private enum ContinueLearningItem: Identifiable {
         case podcast(PodcastEpisode, Date)
         case youtube(MediaPlaybackState)
+        case story(MediaPlaybackState)
 
         var id: String {
             switch self {
             case .podcast(let episode, _): return "podcast:\(episode.id)"
             case .youtube(let state): return "youtube:\(state.resourceId)"
+            case .story(let state): return "story:\(state.resourceId)"
             }
         }
 
         var updatedAt: Date {
             switch self {
             case .podcast(_, let date): return date
-            case .youtube(let state): return state.updatedAt
+            case .youtube(let state), .story(let state): return state.updatedAt
             }
         }
     }
@@ -192,9 +194,12 @@ struct DashboardView: View {
 
         candidates += mediaPlaybackStates.compactMap { state in
             guard state.userID == authManager.currentUser,
-                  state.resourceType == .youtube,
                   MediaPlaybackStore.canResume(state) else { return nil }
-            return .youtube(state)
+            switch state.resourceType {
+            case .youtube: return .youtube(state)
+            case .story: return .story(state)
+            default: return nil
+            }
         }
 
         return recentUniqueItems(from: candidates)
@@ -244,6 +249,22 @@ struct DashboardView: View {
                 )
             }
             .buttonStyle(.plain)
+
+        case .story(let state):
+            if let storyID = UUID(uuidString: state.resourceId) {
+                NavigationLink {
+                    PublishedStoryOverviewView(storyID: storyID, summary: nil, userID: authManager.currentUser)
+                } label: {
+                    continueLearningRow(
+                        title: state.title,
+                        subtitle: "Listen · \(state.subtitle ?? "Story")",
+                        icon: "book.fill",
+                        color: .purple,
+                        progress: state.progressFraction
+                    )
+                }
+                .buttonStyle(.plain)
+            }
 
         case .youtube(let state):
             Button {

@@ -113,6 +113,15 @@ private final class AppServices {
         let library = PublishedStoryLibrary(authManager: auth)
         storyLibrary = library
         storyPlayer = PublishedStoryPlayer(audioManager: .shared, mediaCache: library.mediaCache)
+        let playbackStore = mediaPlaybackStore
+        storyPlayer.progressSink = { [auth] progress in
+            let context = LearnCIApp.sharedModelContainer.mainContext
+            playbackStore.saveStoryProgress(progress, userID: auth.currentUser, in: context)
+        }
+        storyPlayer.resumeProvider = { [auth] story in
+            let context = LearnCIApp.sharedModelContainer.mainContext
+            return playbackStore.storyResumePoint(for: story, userID: auth.currentUser, in: context)
+        }
         syncManager = SyncManager(authManager: auth, storyLibrary: library)
         savedStudyWordManager = SavedStudyWordManager(authManager: auth)
         CarPlayEnvironment.shared.configure(modelContainer: LearnCIApp.sharedModelContainer)

@@ -32,7 +32,7 @@ struct LearnHubView: View {
                         NavigationLink(destination: ContinueListeningView()) {
                             HubPanelHero(
                                 title: "Continue Listening",
-                                subtitle: "Resume podcasts and videos where you left off",
+                                subtitle: "Resume podcasts, videos and stories where you left off",
                                 icon: "play.circle.fill",
                                 gradient: Gradient(colors: [.indigo, .purple])
                             )

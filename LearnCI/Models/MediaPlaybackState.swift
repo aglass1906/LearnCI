@@ -15,6 +15,8 @@ final class MediaPlaybackState {
     var artworkUrl: String?
     var durationSeconds: Double
     var lastPositionSeconds: Double
+    /// Published stories only: the reading section playback reached.
+    var sectionIndex: Int?
     var startedAt: Date
     var updatedAt: Date
 
@@ -37,6 +39,7 @@ final class MediaPlaybackState {
         artworkUrl: String? = nil,
         durationSeconds: Double = 0,
         lastPositionSeconds: Double = 0,
+        sectionIndex: Int? = nil,
         startedAt: Date = Date(),
         updatedAt: Date = Date()
     ) {
@@ -49,6 +52,7 @@ final class MediaPlaybackState {
         self.artworkUrl = artworkUrl
         self.durationSeconds = durationSeconds
         self.lastPositionSeconds = lastPositionSeconds
+        self.sectionIndex = sectionIndex
         self.startedAt = startedAt
         self.updatedAt = updatedAt
     }

@@ -76,6 +76,56 @@ final class MediaPlaybackStore {
         try? context.save()
     }
 
+    // MARK: Published stories
+
+    func saveStoryProgress(
+        _ progress: PublishedStoryPlayer.ListeningProgress,
+        userID: String?,
+        in context: ModelContext
+    ) {
+        let id = progress.story.rowID.uuidString
+        let existing = state(resourceType: .story, resourceId: id, userID: userID, in: context)
+        if progress.isComplete || Self.isComplete(position: progress.position, duration: progress.duration) {
+            if let existing { context.delete(existing); try? context.save() }
+            return
+        }
+        guard progress.position >= Self.minimumResumePosition else { return }
+        let title = progress.story.metadata.title
+        if let existing {
+            existing.title = title
+            existing.subtitle = progress.sectionTitle
+            existing.sectionIndex = progress.sectionIndex
+            existing.lastPositionSeconds = progress.position
+            existing.durationSeconds = progress.duration
+            existing.updatedAt = Date()
+        } else {
+            context.insert(MediaPlaybackState(
+                userID: userID,
+                resourceType: .story,
+                resourceId: id,
+                title: title,
+                subtitle: progress.sectionTitle,
+                durationSeconds: progress.duration,
+                lastPositionSeconds: progress.position,
+                sectionIndex: progress.sectionIndex
+            ))
+        }
+        try? context.save()
+    }
+
+    /// The section and seconds within it where listening to `story` last stopped.
+    func storyResumePoint(
+        for story: PublishedStoryAdapter,
+        userID: String?,
+        in context: ModelContext
+    ) -> (section: Int, seconds: Double)? {
+        guard let saved = state(resourceType: .story, resourceId: story.rowID.uuidString, userID: userID, in: context),
+              Self.canResume(saved), let section = saved.sectionIndex,
+              story.playback.sections.indices.contains(section) else { return nil }
+        let before = story.playback.sections.prefix(section).reduce(0) { $0 + $1.durationMs }
+        return (section, max(0, saved.lastPositionSeconds - Double(before) / 1000))
+    }
+
     static func canResume(_ state: MediaPlaybackState) -> Bool {
         state.lastPositionSeconds >= minimumResumePosition &&
         !isComplete(position: state.lastPositionSeconds, duration: state.durationSeconds)

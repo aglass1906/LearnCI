@@ -161,6 +161,18 @@ struct PreGameSummaryView: View {
                 ConfigItem(icon: "arrow.counterclockwise", label: "Replay", value: config.audioClozeReplayAfterCorrect ? "On" : "Off", color: .teal),
                 ConfigItem(icon: "text.bubble", label: "Show Translation", value: config.audioClozeShowTranslation ? "On" : "Off", color: .teal),
             ]
+        case .wordOrder:
+            return [
+                ConfigItem(icon: "speaker.wave.2", label: "Audio", value: config.wordOrderAudio.rawValue, color: .mint),
+                ConfigItem(icon: "text.bubble", label: "Translation", value: config.wordOrderTranslation.rawValue, color: .teal),
+                ConfigItem(icon: "arrow.counterclockwise", label: "Play After Answer", value: config.wordOrderReplayAfterAnswer ? "On" : "Off", color: .teal),
+            ]
+        case .sceneOrdering:
+            return [
+                ConfigItem(icon: "speaker.wave.2", label: "Scene Audio", value: config.sceneOrderAudioButtons ? "On" : "Off", color: .brown),
+                ConfigItem(icon: "photo", label: "Pictures", value: config.sceneOrderShowPictures ? "Shown" : "Hidden", color: .brown),
+                ConfigItem(icon: "text.alignleft", label: "First Line", value: config.sceneOrderShowFirstLine ? "Shown" : "Hidden", color: .teal),
+            ]
         case .flashcards:
             return [
                 ConfigItem(icon: "rectangle.stack.fill", label: "Preset", value: preset.rawValue, color: .blue),

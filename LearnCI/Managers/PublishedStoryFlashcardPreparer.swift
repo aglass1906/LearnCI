@@ -47,6 +47,12 @@ struct PublishedStoryFlashcardPreparer {
                     jobs.append(.sceneImage(cardID: card.id, sceneID: scene.id, remote: remote, filename: filename))
                 }
             }
+            for scene in card.sceneOrder?.scenes ?? [] {
+                if let filename = scene.audioFile, let unitID = scene.firstLineUnitID,
+                   let clip = story.clip(forUnit: unitID), let asset = story.asset(clip.audioAssetID) {
+                    jobs.append(.sceneAudio(cardID: card.id, sceneID: scene.id, asset: asset, clip: clip, unitID: unitID, filename: filename))
+                }
+            }
             if let spokenID = source.spokenUnitID,
                let clip = story.spokenUnit(spokenID),
                let asset = story.asset(clip.audioAssetID) {
@@ -77,12 +83,13 @@ struct PublishedStoryFlashcardPreparer {
     private enum Job {
         case image(cardID: String, remote: URL, filename: String)
         case sceneImage(cardID: String, sceneID: String, remote: URL, filename: String)
+        case sceneAudio(cardID: String, sceneID: String, asset: PublishedStoryV1.AudioAsset, clip: PublishedStoryV1.SpokenUnit, unitID: String, filename: String)
         case sentence(cardID: String, asset: PublishedStoryV1.AudioAsset, clip: PublishedStoryV1.SpokenUnit, filename: String)
         case word(cardID: String, asset: PublishedStoryV1.AudioAsset, clip: PublishedStoryV1.SpokenUnit, tokenID: String?, filename: String)
 
         var cardID: String {
             switch self {
-            case .image(let cardID, _, _), .sceneImage(let cardID, _, _, _), .sentence(let cardID, _, _, _), .word(let cardID, _, _, _, _):
+            case .image(let cardID, _, _), .sceneImage(let cardID, _, _, _), .sceneAudio(let cardID, _, _, _, _, _), .sentence(let cardID, _, _, _), .word(let cardID, _, _, _, _):
                 return cardID
             }
         }
@@ -94,6 +101,21 @@ struct PublishedStoryFlashcardPreparer {
             guard let file = await mediaCache.imageFileURL(for: remote) else { return false }
             catalog.register(folderName: folder, filename: filename, url: file)
             return true
+        case .sceneAudio(_, _, let asset, let clip, let unitID, let filename):
+            do {
+                let file = try await mediaCache.audioURL(for: asset)
+                // A clip can voice several text units, so the scene plays only its own first line.
+                var range: (start: TimeInterval, end: TimeInterval)?
+                if clip.textUnitIDs.count > 1, let unit = story.unit(unitID) {
+                    range = PublishedStoryFlashcardDeckBuilder.sentenceRange(
+                        in: clip, unitID: unitID, start: 0, end: unit.text.unicodeScalars.count
+                    )
+                }
+                catalog.register(folderName: folder, filename: filename, url: file, start: range?.start, end: range?.end)
+                return true
+            } catch {
+                return false
+            }
         case .sentence(let cardID, let asset, let clip, let filename):
             do {
                 let file = try await mediaCache.audioURL(for: asset)
@@ -169,6 +191,10 @@ struct PublishedStoryFlashcardPreparer {
         case .sceneImage(_, let sceneID, _, _):
             if let sceneIndex = deck.cards[index].sceneOrder?.scenes.firstIndex(where: { $0.id == sceneID }) {
                 deck.cards[index].sceneOrder?.scenes[sceneIndex].imageFile = nil
+            }
+        case .sceneAudio(_, let sceneID, _, _, _, _):
+            if let sceneIndex = deck.cards[index].sceneOrder?.scenes.firstIndex(where: { $0.id == sceneID }) {
+                deck.cards[index].sceneOrder?.scenes[sceneIndex].audioFile = nil
             }
         case .sentence:
             deck.cards[index].audioSentenceFile = nil

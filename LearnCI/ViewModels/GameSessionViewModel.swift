@@ -145,6 +145,12 @@ class GameSessionViewModel {
         config.audioClozeShowSentence = customConfig.audioClozeShowSentence
         config.audioClozeAudioSequence = customConfig.audioClozeAudioSequence
         config.audioClozeReplayAfterCorrect = customConfig.audioClozeReplayAfterCorrect
+        config.wordOrderAudio = customConfig.wordOrderAudio
+        config.wordOrderTranslation = customConfig.wordOrderTranslation
+        config.wordOrderReplayAfterAnswer = customConfig.wordOrderReplayAfterAnswer
+        config.sceneOrderAudioButtons = customConfig.sceneOrderAudioButtons
+        config.sceneOrderShowPictures = customConfig.sceneOrderShowPictures
+        config.sceneOrderShowFirstLine = customConfig.sceneOrderShowFirstLine
         if deck.isStoryDeck {
             StoryGameProfile(cards: deck.cards).clamp(&config)
         }

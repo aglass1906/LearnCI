@@ -185,6 +185,7 @@ struct PublishedStoryGamesFlowView: View {
             stripped.cards[index].audioSentenceFile = nil
             for scene in stripped.cards[index].sceneOrder?.scenes.indices ?? 0..<0 {
                 stripped.cards[index].sceneOrder?.scenes[scene].imageFile = nil
+                stripped.cards[index].sceneOrder?.scenes[scene].audioFile = nil
             }
         }
         return stripped

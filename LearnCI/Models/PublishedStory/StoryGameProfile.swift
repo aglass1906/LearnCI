@@ -36,6 +36,10 @@ struct StoryGameProfile: Equatable, Sendable {
     let isWordOrderDeck: Bool
     /// True for a Scene Ordering deck, whose cards are rounds of consecutive scenes.
     let isSceneOrderDeck: Bool
+    /// True when any Word Order sentence has a recording.
+    let hasSentenceAudio: Bool
+    /// True when any Scene Ordering scene has a recording of its first line.
+    let hasSceneAudio: Bool
     /// The fewest published wrong answers on any card of a Listening Challenge deck.
     let fewestWrongAnswers: Int
 
@@ -44,6 +48,8 @@ struct StoryGameProfile: Equatable, Sendable {
         isClozeDeck = !cards.isEmpty && cards.allSatisfy { $0.cloze != nil }
         isWordOrderDeck = !cards.isEmpty && cards.allSatisfy { $0.wordOrder != nil }
         isSceneOrderDeck = !cards.isEmpty && cards.allSatisfy { $0.sceneOrder != nil }
+        hasSentenceAudio = cards.contains { $0.wordOrder != nil && $0.audioSentenceFile != nil }
+        hasSceneAudio = cards.contains { $0.sceneOrder?.scenes.contains { $0.audioFile != nil } == true }
         fewestWrongAnswers = cards.compactMap { $0.cloze?.wrongAnswers.count }.min() ?? 0
         distinctImageCount = Set(cards.compactMap(Self.imageKey)).count
         allCardsHaveWordAudio = !cards.isEmpty && cards.allSatisfy { $0.audioWordFile != nil }

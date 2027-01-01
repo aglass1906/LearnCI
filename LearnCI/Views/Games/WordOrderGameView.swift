@@ -15,6 +15,7 @@ struct WordOrderGameView: View {
 
     @Environment(AudioManager.self) private var audioManager
     @State private var model = WordOrderGameViewModel()
+    @State private var translationRevealed = false
 
     private var currentCard: LearningCard? {
         sessionCards.indices.contains(currentCardIndex) ? sessionCards[currentCardIndex] : nil
@@ -31,22 +32,8 @@ struct WordOrderGameView: View {
 
             ScrollView {
                 VStack(spacing: 20) {
-                    if let translation = currentCard?.sentenceNative, !translation.isEmpty {
-                        VStack(spacing: 4) {
-                            Text("Translation")
-                                .font(.caption)
-                                .foregroundColor(.secondary)
-                            Text(translation)
-                                .font(.title3)
-                                .multilineTextAlignment(.center)
-                        }
-                        .padding()
-                        .frame(maxWidth: .infinity)
-                        .background(Color.gray.opacity(0.1))
-                        .cornerRadius(12)
-                        .accessibilityElement(children: .combine)
-                        .accessibilityLabel("Translation hint: \(translation)")
-                    }
+                    audioButton
+                    translationHint
 
                     answerArea
                     bankArea
@@ -65,6 +52,51 @@ struct WordOrderGameView: View {
     }
 
     // MARK: - Subviews
+
+    private var audioEnabled: Bool { sessionConfig.wordOrderAudio != .off && currentCard?.audioSentenceFile != nil }
+
+    /// Plays the recorded sentence. Shown only when the story has a recording for this sentence.
+    @ViewBuilder
+    private var audioButton: some View {
+        if audioEnabled {
+            Button(action: playSentence) {
+                Image(systemName: "speaker.wave.3.fill")
+                    .font(.title2)
+                    .foregroundColor(.blue)
+                    .frame(width: 56, height: 56)
+                    .background(Color.blue.opacity(0.1))
+                    .clipShape(Circle())
+            }
+            .accessibilityLabel("Play sentence")
+            .accessibilityHint("Plays the recording")
+        }
+    }
+
+    @ViewBuilder
+    private var translationHint: some View {
+        if sessionConfig.wordOrderTranslation != .hidden, let translation = currentCard?.sentenceNative, !translation.isEmpty {
+            let concealed = sessionConfig.wordOrderTranslation == .hint && !translationRevealed
+            VStack(spacing: 4) {
+                Text(concealed ? "Translation (tap to show)" : "Translation")
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+                Text(translation)
+                    .font(.title3)
+                    .multilineTextAlignment(.center)
+                    .blur(radius: concealed ? 8 : 0)
+            }
+            .padding()
+            .frame(maxWidth: .infinity)
+            .background(Color.gray.opacity(0.1))
+            .cornerRadius(12)
+            .contentShape(Rectangle())
+            .onTapGesture { translationRevealed = true }
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel(concealed ? "Translation hint, hidden" : "Translation hint: \(translation)")
+            .accessibilityHint(concealed ? "Double tap to show" : "")
+            .accessibilityAddTraits(concealed ? .isButton : [])
+        }
+    }
 
     private var header: some View {
         HStack {
@@ -229,7 +261,14 @@ struct WordOrderGameView: View {
     private func loadRound() {
         guard let exercise = currentCard?.wordOrder else { return }
         audioManager.stopAudio()
+        translationRevealed = false
         model.load(exercise)
+        guard sessionConfig.wordOrderAudio == .autoplay, let card = currentCard, card.audioSentenceFile != nil else { return }
+        let expectedID = card.id
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+            guard currentCardId == expectedID, !model.isFinished else { return }
+            playSentence()
+        }
     }
 
     private func handleCheck() {
@@ -237,12 +276,12 @@ struct WordOrderGameView: View {
         switch result {
         case .correct:
             GameFeedbackManager.shared.correct()
-            playSentence()
+            playAfterAnswer()
         case .retry:
             GameFeedbackManager.shared.incorrect()
         case .revealed:
             GameFeedbackManager.shared.incorrect()
-            playSentence()
+            playAfterAnswer()
         }
     }
 
@@ -255,9 +294,14 @@ struct WordOrderGameView: View {
         }
     }
 
+    private func playAfterAnswer() {
+        guard sessionConfig.wordOrderReplayAfterAnswer else { return }
+        playSentence()
+    }
+
     /// Plays the recorded sentence when the story has one. There is no spoken fallback.
     private func playSentence() {
-        guard let card = currentCard, let file = card.audioSentenceFile else { return }
+        guard sessionConfig.wordOrderAudio != .off, let card = currentCard, let file = card.audioSentenceFile else { return }
         let item = AudioManager.AudioItem(
             filename: file, text: card.sentenceTarget, language: deck.language, voiceGender: sessionConfig.ttsVoiceGender
         )

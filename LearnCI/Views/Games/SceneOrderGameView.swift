@@ -14,6 +14,7 @@ struct SceneOrderGameView: View {
     var onGrade: ((SmartSessionManager.Grade) -> Void)?
 
     @Environment(DataManager.self) private var dataManager
+    @Environment(AudioManager.self) private var audioManager
     @State private var model = SceneOrderGameViewModel()
 
     private var currentCard: LearningCard? {
@@ -50,6 +51,7 @@ struct SceneOrderGameView: View {
                 .padding(.bottom)
         }
         .onAppear(perform: loadRound)
+        .onDisappear { audioManager.stopAudio() }
         .onChange(of: currentCardId) { _, _ in loadRound() }
     }
 
@@ -112,26 +114,37 @@ struct SceneOrderGameView: View {
                     .accessibilityHidden(true)
             }
 
-            thumbnail(for: scene)
+            if sessionConfig.sceneOrderShowPictures {
+                thumbnail(for: scene)
+            }
 
             VStack(alignment: .leading, spacing: 2) {
                 if !scene.title.isEmpty {
                     Text(scene.title)
                         .font(.headline)
                 }
-                if !scene.firstLine.isEmpty {
+                if sessionConfig.sceneOrderShowFirstLine && !scene.firstLine.isEmpty {
                     Text(scene.firstLine)
                         .font(.subheadline)
                         .foregroundColor(.secondary)
                         .lineLimit(3)
                 }
-                if scene.title.isEmpty && scene.firstLine.isEmpty {
+                if scene.title.isEmpty && (scene.firstLine.isEmpty || !sessionConfig.sceneOrderShowFirstLine) {
                     Text("Untitled scene")
                         .font(.subheadline)
                         .foregroundColor(.secondary)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
+
+            if sessionConfig.sceneOrderAudioButtons, scene.audioFile != nil {
+                Button { playFirstLine(of: scene) } label: {
+                    Image(systemName: "speaker.wave.2.fill")
+                        .frame(minWidth: 32, minHeight: 32)
+                }
+                .buttonStyle(.borderless)
+                .accessibilityLabel("Play \(spokenName(scene))")
+            }
 
             if !model.isFinished {
                 VStack(spacing: 4) {
@@ -153,7 +166,7 @@ struct SceneOrderGameView: View {
         }
         .padding(.vertical, 4)
         .accessibilityElement(children: .contain)
-        .accessibilityLabel("Position \(position + 1) of \(model.arranged.count). \(spokenName(scene)). \(scene.firstLine)")
+        .accessibilityLabel("Position \(position + 1) of \(model.arranged.count). \(spokenName(scene)). \(sessionConfig.sceneOrderShowFirstLine ? scene.firstLine : "")")
         .accessibilityAction(named: "Move up") { model.move(scene, by: -1) }
         .accessibilityAction(named: "Move down") { model.move(scene, by: 1) }
     }
@@ -233,7 +246,18 @@ struct SceneOrderGameView: View {
 
     // MARK: - Logic
 
+    /// Plays the recording of the scene's first line; tapping another scene switches to it.
+    private func playFirstLine(of scene: PreparedSceneOrder.Scene) {
+        guard let file = scene.audioFile else { return }
+        audioManager.stopAudio()
+        let item = AudioManager.AudioItem(
+            filename: file, text: scene.firstLine, language: deck.language, voiceGender: sessionConfig.ttsVoiceGender
+        )
+        audioManager.playSequence(items: [item], folderName: deck.baseFolderName, useFallback: false, ttsRate: sessionConfig.ttsRate)
+    }
+
     private func loadRound() {
+        audioManager.stopAudio()
         guard let exercise = currentCard?.sceneOrder else { return }
         model.load(exercise)
     }

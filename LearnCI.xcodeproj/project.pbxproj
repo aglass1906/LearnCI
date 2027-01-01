@@ -28,10 +28,10 @@
 		AGT000000000000000000040 /* PublishedStoryFlashcardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AGT000000000000000000041 /* PublishedStoryFlashcardTests.swift */; };
 		AGT000000000000000000050 /* PublishedStorySavedItemTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AGT000000000000000000051 /* PublishedStorySavedItemTests.swift */; };
 		AGT000000000000000000060 /* StoryStudyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AGT000000000000000000061 /* StoryStudyTests.swift */; };
-		AGT0000000000000000000A0 /* StoryListeningChallengeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AGT0000000000000000000A1 /* StoryListeningChallengeTests.swift */; };
-		AGT0000000000000000000B0 /* StoryOrderingGamesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AGT0000000000000000000B1 /* StoryOrderingGamesTests.swift */; };
 		AGT000000000000000000070 /* PublishedStoryGameTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AGT000000000000000000071 /* PublishedStoryGameTests.swift */; };
 		AGT000000000000000000080 /* ReviewScheduleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AGT000000000000000000081 /* ReviewScheduleTests.swift */; };
+		AGT0000000000000000000A0 /* StoryListeningChallengeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AGT0000000000000000000A1 /* StoryListeningChallengeTests.swift */; };
+		AGT0000000000000000000B0 /* StoryOrderingGamesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AGT0000000000000000000B1 /* StoryOrderingGamesTests.swift */; };
 		AGT0000000000000000000E1 /* PublishedStoryEpisodeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AGT0000000000000000000EF /* PublishedStoryEpisodeTests.swift */; };
 		E282E34D2CC353C4D5708AEC /* WordOfTheDayUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 876ADBF378956E3CE7C8E23D /* WordOfTheDayUITests.swift */; };
 		E3DEEA4400C39230724566F2 /* OnboardingUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69CCFD21820D53E1DCBAE894 /* OnboardingUITests.swift */; };
@@ -71,10 +71,10 @@
 		AGT000000000000000000041 /* PublishedStoryFlashcardTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PublishedStoryFlashcardTests.swift; sourceTree = "<group>"; };
 		AGT000000000000000000051 /* PublishedStorySavedItemTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PublishedStorySavedItemTests.swift; sourceTree = "<group>"; };
 		AGT000000000000000000061 /* StoryStudyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoryStudyTests.swift; sourceTree = "<group>"; };
-		AGT0000000000000000000A1 /* StoryListeningChallengeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoryListeningChallengeTests.swift; sourceTree = "<group>"; };
-		AGT0000000000000000000B1 /* StoryOrderingGamesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoryOrderingGamesTests.swift; sourceTree = "<group>"; };
 		AGT000000000000000000071 /* PublishedStoryGameTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PublishedStoryGameTests.swift; sourceTree = "<group>"; };
 		AGT000000000000000000081 /* ReviewScheduleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewScheduleTests.swift; sourceTree = "<group>"; };
+		AGT0000000000000000000A1 /* StoryListeningChallengeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoryListeningChallengeTests.swift; sourceTree = "<group>"; };
+		AGT0000000000000000000B1 /* StoryOrderingGamesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoryOrderingGamesTests.swift; sourceTree = "<group>"; };
 		AGT0000000000000000000EF /* PublishedStoryEpisodeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PublishedStoryEpisodeTests.swift; sourceTree = "<group>"; };
 		BDBC1EC24D096F4737B6AB98 /* UITestSupport.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = UITestSupport.swift; sourceTree = "<group>"; };
 		CFG000000000000000000001 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Base.xcconfig; path = Config/Base.xcconfig; sourceTree = "<group>"; };

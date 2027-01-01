@@ -348,6 +348,23 @@ struct GameConfiguration: Codable, Equatable {
         }
     }
     
+    /// How a Word Order sentence recording is played.
+    enum OrderingAudioMode: String, Codable, CaseIterable, Identifiable {
+        case autoplay = "Auto-play"
+        case manual = "Tap to Play"
+        case off = "Off"
+
+        var id: String { rawValue }
+
+        var description: String {
+            switch self {
+            case .autoplay: return "The recorded sentence plays when each round starts. Tap the speaker to hear it again."
+            case .manual: return "The recorded sentence plays when you tap the speaker."
+            case .off: return "No audio during the round."
+            }
+        }
+    }
+
     var gameType: GameType = .flashcards
     var word: SectionConfiguration
     var sentence: SectionConfiguration
@@ -379,6 +396,12 @@ struct GameConfiguration: Codable, Equatable {
     var audioClozeShowSentence: Bool = true
     var audioClozeAudioSequence: AudioClozeAudioSequence = .wordThenSentence
     var audioClozeReplayAfterCorrect: Bool = false
+    var wordOrderAudio: OrderingAudioMode = .autoplay
+    var wordOrderTranslation: ElementVisibility = .visible
+    var wordOrderReplayAfterAnswer: Bool = true
+    var sceneOrderAudioButtons: Bool = true
+    var sceneOrderShowPictures: Bool = true
+    var sceneOrderShowFirstLine: Bool = true
 
     enum CodingKeys: String, CodingKey {
         case gameType, word, sentence, image, back, isRandomOrder, order, useTTSFallback, ttsRate, ttsVoiceGender
@@ -387,6 +410,8 @@ struct GameConfiguration: Codable, Equatable {
         case wordRainSpeed, wordRainWordCount, wordRainDifficulty
         case multipleChoiceOptionCount, multipleChoiceShowTranslation, multipleChoiceStimulusMode
         case audioClozeOptionCount, audioClozeShowTranslation, audioClozeShowSentence, audioClozeAudioSequence, audioClozeReplayAfterCorrect
+        case wordOrderAudio, wordOrderTranslation, wordOrderReplayAfterAnswer
+        case sceneOrderAudioButtons, sceneOrderShowPictures, sceneOrderShowFirstLine
     }
     
     init(gameType: GameType = .flashcards, 
@@ -486,6 +511,12 @@ struct GameConfiguration: Codable, Equatable {
         audioClozeShowSentence = try container.decodeIfPresent(Bool.self, forKey: .audioClozeShowSentence) ?? true
         audioClozeAudioSequence = try container.decodeIfPresent(AudioClozeAudioSequence.self, forKey: .audioClozeAudioSequence) ?? .wordThenSentence
         audioClozeReplayAfterCorrect = try container.decodeIfPresent(Bool.self, forKey: .audioClozeReplayAfterCorrect) ?? false
+        wordOrderAudio = try container.decodeIfPresent(OrderingAudioMode.self, forKey: .wordOrderAudio) ?? .autoplay
+        wordOrderTranslation = try container.decodeIfPresent(ElementVisibility.self, forKey: .wordOrderTranslation) ?? .visible
+        wordOrderReplayAfterAnswer = try container.decodeIfPresent(Bool.self, forKey: .wordOrderReplayAfterAnswer) ?? true
+        sceneOrderAudioButtons = try container.decodeIfPresent(Bool.self, forKey: .sceneOrderAudioButtons) ?? true
+        sceneOrderShowPictures = try container.decodeIfPresent(Bool.self, forKey: .sceneOrderShowPictures) ?? true
+        sceneOrderShowFirstLine = try container.decodeIfPresent(Bool.self, forKey: .sceneOrderShowFirstLine) ?? true
     }
     
     
@@ -518,6 +549,12 @@ struct GameConfiguration: Codable, Equatable {
         try container.encode(audioClozeShowSentence, forKey: .audioClozeShowSentence)
         try container.encode(audioClozeAudioSequence, forKey: .audioClozeAudioSequence)
         try container.encode(audioClozeReplayAfterCorrect, forKey: .audioClozeReplayAfterCorrect)
+        try container.encode(wordOrderAudio, forKey: .wordOrderAudio)
+        try container.encode(wordOrderTranslation, forKey: .wordOrderTranslation)
+        try container.encode(wordOrderReplayAfterAnswer, forKey: .wordOrderReplayAfterAnswer)
+        try container.encode(sceneOrderAudioButtons, forKey: .sceneOrderAudioButtons)
+        try container.encode(sceneOrderShowPictures, forKey: .sceneOrderShowPictures)
+        try container.encode(sceneOrderShowFirstLine, forKey: .sceneOrderShowFirstLine)
 
         // Backward Compatibility
         try container.encode(order == .random, forKey: .isRandomOrder)

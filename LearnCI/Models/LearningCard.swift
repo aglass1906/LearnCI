@@ -146,6 +146,10 @@ struct PreparedSceneOrder: Hashable, Sendable {
         var firstLine: String
         /// A downloaded picture in the deck's media folder; nil when the scene has none or it failed to download.
         var imageFile: String?
+        /// The text unit the first line comes from, and the recording of it in the deck's media folder when the
+        /// story has one and it downloaded.
+        var firstLineUnitID: String?
+        var audioFile: String?
     }
 
     var chapterTitle: String

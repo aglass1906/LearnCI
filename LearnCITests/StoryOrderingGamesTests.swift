@@ -388,4 +388,80 @@ final class StoryOrderingGamesTests: XCTestCase {
         XCTAssertEqual(model.sessionCards.count, 10)
         XCTAssertNotEqual(model.sessionConfig.order, .smart)
     }
+
+    // MARK: - Settings and audio
+
+    func testOrderingSettingsDefaultToAutoplayAndEverythingShown() {
+        let config = GameConfiguration.from(preset: .inputFocus)
+        XCTAssertEqual(config.wordOrderAudio, .autoplay)
+        XCTAssertEqual(config.wordOrderTranslation, .visible)
+        XCTAssertTrue(config.wordOrderReplayAfterAnswer)
+        XCTAssertTrue(config.sceneOrderAudioButtons)
+        XCTAssertTrue(config.sceneOrderShowPictures)
+        XCTAssertTrue(config.sceneOrderShowFirstLine)
+    }
+
+    func testOrderingSettingsSurviveSavingAndOldSettingsGetDefaults() throws {
+        var config = GameConfiguration.from(preset: .inputFocus)
+        config.wordOrderAudio = .manual
+        config.wordOrderTranslation = .hint
+        config.wordOrderReplayAfterAnswer = false
+        config.sceneOrderAudioButtons = false
+        config.sceneOrderShowPictures = false
+        config.sceneOrderShowFirstLine = false
+        let decoded = try JSONDecoder().decode(GameConfiguration.self, from: JSONEncoder().encode(config))
+        XCTAssertEqual(decoded.wordOrderAudio, .manual)
+        XCTAssertEqual(decoded.wordOrderTranslation, .hint)
+        XCTAssertFalse(decoded.wordOrderReplayAfterAnswer)
+        XCTAssertFalse(decoded.sceneOrderAudioButtons)
+        XCTAssertFalse(decoded.sceneOrderShowPictures)
+        XCTAssertFalse(decoded.sceneOrderShowFirstLine)
+
+        // Settings saved before these options existed decode with the defaults.
+        var object = try XCTUnwrap(JSONSerialization.jsonObject(with: JSONEncoder().encode(config)) as? [String: Any])
+        for key in ["wordOrderAudio", "wordOrderTranslation", "wordOrderReplayAfterAnswer",
+                    "sceneOrderAudioButtons", "sceneOrderShowPictures", "sceneOrderShowFirstLine"] {
+            object.removeValue(forKey: key)
+        }
+        let legacy = try JSONDecoder().decode(GameConfiguration.self, from: JSONSerialization.data(withJSONObject: object))
+        XCTAssertEqual(legacy.wordOrderAudio, .autoplay)
+        XCTAssertTrue(legacy.sceneOrderShowPictures)
+    }
+
+    func testSceneAudioBelongsToTheFirstLineWhenItHasARecording() throws {
+        let story = try story(sceneCount: 3)
+        let deck = PublishedStoryOrderingDeckBuilder.buildSceneOrder(story: story, scope: .wholeStory)
+        let scenes = try XCTUnwrap(deck.cards.first?.sceneOrder).scenes
+        for scene in scenes {
+            // A scene with no text has no first line and so nothing to play.
+            guard let unitID = scene.firstLineUnitID else {
+                XCTAssertNil(scene.audioFile)
+                continue
+            }
+            XCTAssertEqual(story.unit(unitID)?.text, scene.firstLine)
+            XCTAssertEqual(scene.audioFile != nil, story.clip(forUnit: unitID) != nil)
+        }
+        let silent = try adapter { package in
+            package.learningManifest.capabilities.story.append("scene_ordering")
+            package.audioManifest.spokenUnits = []
+        }
+        XCTAssertTrue(PublishedStoryOrderingDeckBuilder.buildSceneOrder(story: silent, scope: .wholeStory)
+            .cards.allSatisfy { $0.sceneOrder?.scenes.allSatisfy { $0.audioFile == nil } == true })
+    }
+
+    func testProfileReportsWhetherTheOrderingDecksHaveAudio() throws {
+        let word = PublishedStoryOrderingDeckBuilder.buildWordOrder(story: try adapter(), scope: .wholeStory)
+        XCTAssertEqual(StoryGameProfile(cards: word.cards).hasSentenceAudio, word.cards.contains { $0.audioSentenceFile != nil })
+        var silent = word
+        for index in silent.cards.indices { silent.cards[index].audioSentenceFile = nil }
+        XCTAssertFalse(StoryGameProfile(cards: silent.cards).hasSentenceAudio)
+
+        var scenes = PublishedStoryOrderingDeckBuilder.buildSceneOrder(story: try story(sceneCount: 3), scope: .wholeStory)
+        for index in scenes.cards.indices {
+            for scene in scenes.cards[index].sceneOrder?.scenes.indices ?? 0..<0 {
+                scenes.cards[index].sceneOrder?.scenes[scene].audioFile = nil
+            }
+        }
+        XCTAssertFalse(StoryGameProfile(cards: scenes.cards).hasSceneAudio)
+    }
 }

@@ -132,14 +132,17 @@ enum PublishedStoryOrderingDeckBuilder {
             start += size
             let id = "scene-order:\(chapter.id):\(group[0].id)"
             let prepared = group.map { scene -> PreparedSceneOrder.Scene in
-                let line = story.units(inScene: scene.id).map(\.text)
-                    .first { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty } ?? ""
+                let first = story.units(inScene: scene.id)
+                    .first { !$0.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+                let hasClip = first.flatMap { story.clip(forUnit: $0.id) } != nil
                 return PreparedSceneOrder.Scene(
                     id: scene.id,
                     title: scene.title.trimmingCharacters(in: .whitespacesAndNewlines),
-                    firstLine: line.trimmingCharacters(in: .whitespacesAndNewlines),
-                    // Each picture is saved under a name that belongs to this round and scene.
-                    imageFile: story.image(forScene: scene.id) == nil ? nil : imageFilename(roundID: id, sceneID: scene.id)
+                    firstLine: first?.text.trimmingCharacters(in: .whitespacesAndNewlines) ?? "",
+                    // Each picture and recording is saved under a name that belongs to this round and scene.
+                    imageFile: story.image(forScene: scene.id) == nil ? nil : imageFilename(roundID: id, sceneID: scene.id),
+                    firstLineUnitID: first?.id,
+                    audioFile: hasClip ? "\(id)-\(scene.id)-audio.mp3" : nil
                 )
             }
             var card = LearningCard(

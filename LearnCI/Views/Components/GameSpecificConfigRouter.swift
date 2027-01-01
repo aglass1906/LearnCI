@@ -74,9 +74,10 @@ struct GameSpecificConfigRouter: View {
                     onSkipToSummary: onSkipToSummary
                 )
             case .wordOrder, .sceneOrdering:
-                // The ordering games have no settings of their own.
-                PlaceholderConfigView(
+                OrderingConfigView(
                     gameType: gameType,
+                    deck: deck,
+                    customConfig: $customConfig,
                     onNext: onNext,
                     onBack: onBack,
                     onSkipToSummary: onSkipToSummary

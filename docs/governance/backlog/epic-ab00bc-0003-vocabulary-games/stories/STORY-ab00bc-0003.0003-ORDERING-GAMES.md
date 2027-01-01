@@ -3,7 +3,7 @@ id: "STORY-ab00bc-0003.0003"
 epic_id: "EPIC-ab00bc-0003"
 title: "Word Order & Scene Ordering Games"
 type: "story-spec"
-status: "in_review"
+status: "closing"
 surfaces:
   - ios
 parent_epic: "docs/governance/backlog/epic-ab00bc-0003-vocabulary-games/EPIC-ab00bc-0003-VOCABULARY-GAMES.md"
@@ -19,7 +19,7 @@ review_url: ""
 # Story ab00bc-3.3 — Word Order & Scene Ordering Games
 
 > **Parent Epic:** [Epic ab00bc-3 — Vocabulary Games](../EPIC-ab00bc-0003-VOCABULARY-GAMES.md)  
-> **Status:** 🟧 In Review<br>
+> **Status:** 🟪 Close-out<br>
 > **Living Tracker:** [`docs/governance/STATUS.md`](../../../STATUS.md)
 
 ---
@@ -106,9 +106,9 @@ As a LearnCI learner on iOS, I want to put shuffled words and scenes back in ord
    - **Expected Outcome**: **Game Settings** shows **Show Pictures**, **Show First Line** and **Speaker Button on Each Scene**, all on by default. **Review** shows Pictures "Hidden". In the game the scene pictures are gone, each scene has a speaker button that plays its first line (tapping another scene switches to it), and turning the options off removes the first line text or the buttons. Reordering and **Check** work as before.
 
 ### Operator Sign-Off
-- [ ] **Human Verification Verified By**: `[Operator Name / Handle]`
-- [ ] **Verification Date**: `YYYY-MM-DD`
-- [ ] **Outcome**: Pass / Needs Revision
+- [x] **Human Verification Verified By**: `Alan Glass`
+- [x] **Verification Date**: `2027-01-01`
+- [x] **Outcome**: Pass
 
 ---
 
@@ -120,4 +120,5 @@ As a LearnCI learner on iOS, I want to put shuffled words and scenes back in ord
 - **Test evidence**: `xcodebuild build` (Debug, iPhone 17) succeeded. `xcodebuild test -project LearnCI.xcodeproj -scheme LearnCI -destination 'platform=iOS Simulator,name=iPhone 17' -only-testing:LearnCITests`: 201 tests, 0 failures (22 new in `StoryOrderingGamesTests`, 4 of them for the settings and scene audio; the 24 in `StoryListeningChallengeTests` ran for the first time, see Known gaps). Simulator run on the `learnci-ios-10-1-test` stack as Tess: **Word Order** listed for the whole story and for Epilogue and Back Matter; a full correct round (green, original sentence, **Continue**); a wrong round with the retry message and then the correct order in red; **Game Settings** for both games (toggling Pictures off showed "Hidden" in **Review** and removed the pictures; Word Order **Hint** blurred the translation until tapped; speaker buttons present and tapping one did not crash); **Scene Ordering** played with three scenes, up and down buttons, and a drag of the handle; wrong checks gave the retry message and then the numbered correct order; **Continue** reached the next round (three rounds exist); the X ended the session on the results screen and the time was logged. Not observed: hearing any recording (auto-play, clip after answer, scene speaker), a correctly ordered Scene Ordering round (covered by unit tests), VoiceOver, and Dynamic Type at large sizes.
 - **Test plan vs actual**: Step 1 now goes through the **Dashboard** Stories card (the **Input** tab has no Stories entry), opens the story before **Games**, and names the whole-story list entry; it also notes that **Back Matter** offers only Word Order. The original Step 2 is split into Step 2 (play and correct) and Step 3 (wrong answer), because Word Order shows the original sentence and count change only after **Check**, and a wrong Word Order round needs two **Check** taps. The original Step 3 is now Step 4 and starts with the **X**, then **Return to Menu**, since the stop control is an X. The original Step 4 is now Step 5 and also covers the move buttons and the drag, and Step 6 (results) is new. Step 2 now says sentences come in random order and shows the hint for the example answer. Steps 7 and 8 are new and step 2 mentions the auto-played sentence, because the games now have their own settings pages with audio (Word Order: auto-play sentence audio, translation hint modes, play after answer; Scene Ordering: pictures, first line, per-scene speaker button); they were added at your request after the first review. Prerequisites now also ask for sound on, and name the existing test story and its chapters instead of asking for a new one, because it already has word-order sentences, the scene-ordering capability, and two chapters with three scenes.
 - **Known gaps / deferred**: The session goal is limited by the story's vocabulary deck when the settings open (the test story shows 0/7 for Word Order and 0/3 for Scene Ordering), not by the ordering deck; this is how Listening Challenge already behaved and is not changed here. `StoryListeningChallengeTests.swift` from Story ab00bc-3.2 was never part of the Xcode test target, so its tests did not run; it also did not compile (`TextUnitKind.narration`). It is now in the target and fixed, and one of its assertions changed because the ordering games keep a story without recorded audio playable. Scene pictures are decorative, so a round is not dropped when its pictures fail to download. Scene Ordering has no per-chapter setting. The Review screen still says "Smart Queue" although ordering sessions always use random order. Auto-play cannot be tested by ear here, and Scene Ordering does not narrate the whole round after **Check** (an idea for a follow-up).
-- **Reviewed revision**: [Recorded by operator verification]
+
+- **Reviewed revision**: `f350b008ebb525a143dce6725257063ace3ca609`

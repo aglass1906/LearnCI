@@ -47,7 +47,7 @@ The planned Stories let learners play these games with vocabulary and audio from
 |---|---|---|---|
 | [`Story ab00bc-3.1`](./stories/STORY-ab00bc-0003.0001-STORY-VOCABULARY-GAMES.md) | Story Vocabulary Games | ✅ Completed | [`STORY-ab00bc-0003.0001`](./stories/STORY-ab00bc-0003.0001-STORY-VOCABULARY-GAMES.md) |
 | [`Story ab00bc-3.2`](./stories/STORY-ab00bc-0003.0002-STORY-LISTENING-CHALLENGE.md) | Story Listening Challenge | ✅ Completed | [`STORY-ab00bc-0003.0002`](./stories/STORY-ab00bc-0003.0002-STORY-LISTENING-CHALLENGE.md) |
-| [`Story ab00bc-3.3`](./stories/STORY-ab00bc-0003.0003-ORDERING-GAMES.md) | Word Order & Scene Ordering Games | 🟧 In Review | [`STORY-ab00bc-0003.0003`](./stories/STORY-ab00bc-0003.0003-ORDERING-GAMES.md) |
+| [`Story ab00bc-3.3`](./stories/STORY-ab00bc-0003.0003-ORDERING-GAMES.md) | Word Order & Scene Ordering Games | 🟪 Close-out | [`STORY-ab00bc-0003.0003`](./stories/STORY-ab00bc-0003.0003-ORDERING-GAMES.md) |
 
 **Later work, not yet scaffolded**
 - **Curated game banks**: load `GameBankPayload` banks from LearnCI Studio's Game Content Forge (Epic f02a88-4) once a delivery path exists.

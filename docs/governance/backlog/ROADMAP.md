@@ -32,12 +32,11 @@ Target branch: Not configured
 ### Now
 
 - 🟨 **Epic ab00bc-0001** — Published Story V1 on iOS — 1/1 Story
-- 🟨 **Epic ab00bc-0003** — Vocabulary Games — 2/3 Stories
-  - 🟨 Story ab00bc-3.3 — Word Order & Scene Ordering Games
 
 ### Past
 
 - ✅ **Epic ab00bc-0002** — Flashcards & Review — 3/3 Stories
+- ✅ **Epic ab00bc-0003** — Vocabulary Games — 3/3 Stories
 - ✅ **Epic ab00bc-0006** — Guided Study — 2/2 Stories
 
 ## Unscheduled

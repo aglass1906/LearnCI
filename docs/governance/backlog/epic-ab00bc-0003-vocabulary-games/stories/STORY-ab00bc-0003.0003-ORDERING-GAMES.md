@@ -3,7 +3,7 @@ id: "STORY-ab00bc-0003.0003"
 epic_id: "EPIC-ab00bc-0003"
 title: "Word Order & Scene Ordering Games"
 type: "story-spec"
-status: "closing"
+status: "completed"
 surfaces:
   - ios
 parent_epic: "docs/governance/backlog/epic-ab00bc-0003-vocabulary-games/EPIC-ab00bc-0003-VOCABULARY-GAMES.md"
@@ -19,7 +19,7 @@ review_url: ""
 # Story ab00bc-3.3 — Word Order & Scene Ordering Games
 
 > **Parent Epic:** [Epic ab00bc-3 — Vocabulary Games](../EPIC-ab00bc-0003-VOCABULARY-GAMES.md)  
-> **Status:** 🟪 Close-out<br>
+> **Status:** ✅ Completed  
 > **Living Tracker:** [`docs/governance/STATUS.md`](../../../STATUS.md)
 
 ---
@@ -122,3 +122,38 @@ As a LearnCI learner on iOS, I want to put shuffled words and scenes back in ord
 - **Known gaps / deferred**: The session goal is limited by the story's vocabulary deck when the settings open (the test story shows 0/7 for Word Order and 0/3 for Scene Ordering), not by the ordering deck; this is how Listening Challenge already behaved and is not changed here. `StoryListeningChallengeTests.swift` from Story ab00bc-3.2 was never part of the Xcode test target, so its tests did not run; it also did not compile (`TextUnitKind.narration`). It is now in the target and fixed, and one of its assertions changed because the ordering games keep a story without recorded audio playable. Scene pictures are decorative, so a round is not dropped when its pictures fail to download. Scene Ordering has no per-chapter setting. The Review screen still says "Smart Queue" although ordering sessions always use random order. Auto-play cannot be tested by ear here, and Scene Ordering does not narrate the whole round after **Check** (an idea for a follow-up).
 
 - **Reviewed revision**: `f350b008ebb525a143dce6725257063ace3ca609`
+
+### Integration Evidence
+- Reviewed revision: `f350b008ebb525a143dce6725257063ace3ca609`
+- Integration mode: `ancestry`
+- Integration commit: `8f76ff3464dc0eabaf2aade878cd79110cea4d0a` on `main` (target resolved from Story override)
+- Integration evidence: Reviewed revision is an ancestor of the integration commit.
+- Final checks: `xcodebuild test -project LearnCI.xcodeproj -scheme LearnCI -destination 'platform=iOS Simulator,name=iPhone 17' -only-testing:LearnCITests` — passed: Auth State Change Event: initialSession
+DEBUG: Session is NIL
+DEBUG: Auth State Change Event: initialSession
+DEBUG: Session is NIL
+DEBUG: Auth State Change Event: initialSession
+DEBUG: Session is NIL
+DEBUG: Auth State Change Event: initialSession
+DEBUG: Session is NIL
+DEBUG: Auth State Change Event: initialSession
+DEBUG: Session is NIL
+DEBUG: Defaulting to .unauthenticated due to nil session
+DEBUG: Defaulting to .unauthenticated due to nil session
+DEBUG: Defaulting to .unauthenticated due to nil session
+DEBUG: Defaulting to .unauthenticated due to nil session
+DEBUG: Defaulting to .unauthenticated due to nil session
+DEBUG: Defaulting to .unauthenticated due to nil session
+DEBUG: Defaulting to .unauthenticated due to nil session
+DEBUG: Defaulting to .unauthenticated due to nil session
+DEBUG: Defaulting to .unauthenticated due to nil session
+DEBUG: Defaulting to .unauthenticated due to nil session
+DEBUG: Defaulting to .unauthenticated due to nil session
+
+Test session results, code coverage, and logs:
+	/Users/alanglass/Library/Developer/Xcode/DerivedData/LearnCI-dceacmkqefbrgmehpkkcncafbnlj/Logs/Test/Test-LearnCI-2027.01.01_10-42-43--0500.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
+- Merge authorization: Alan Glass

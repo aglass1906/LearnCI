@@ -8,8 +8,6 @@
 
 - 🟨 **Epic ab00bc-0001** — Published Story V1 on iOS (1/2 Stories complete)
   - Next: **Story ab00bc-1.2** — Chapter Comprehension Quizzes
-- 🟨 **Epic ab00bc-0003** — Vocabulary Games (2/3 Stories complete)
-  - 🟨 **Story ab00bc-3.3** (close-out; integration pending): Word Order & Scene Ordering Games
 - 🟨 **Epic ab00bc-0004** — Podcasts (1/2 Stories complete)
   - Next: **Story ab00bc-4.2** — Story Audio in the Podcasts Library
 
@@ -19,7 +17,7 @@
 |---|---|---|
 | ab00bc-0001 | Published Story V1 on iOS | 🟨 In progress |
 | ab00bc-0002 | Flashcards & Review | ✅ Complete |
-| ab00bc-0003 | Vocabulary Games | 🟨 In progress |
+| ab00bc-0003 | Vocabulary Games | ✅ Complete |
 | ab00bc-0004 | Podcasts | 🟨 In progress |
 | ab00bc-0005 | YouTube & Video | ⬜ Planned |
 | ab00bc-0006 | Guided Study | ✅ Complete |
@@ -41,13 +39,11 @@
 
 - ✅ **Epic ab00bc-0002 complete** (3 Stories): [Epic plan](./backlog/epic-ab00bc-0002-flashcards-review/EPIC-ab00bc-0002-FLASHCARDS-REVIEW.md)
 
-## Epic ab00bc-0003 — Vocabulary Games 🟨
+## Epic ab00bc-0003 — Vocabulary Games ✅
 
 > Canonical Plan: [`EPIC-ab00bc-0003-VOCABULARY-GAMES.md`](./backlog/epic-ab00bc-0003-vocabulary-games/EPIC-ab00bc-0003-VOCABULARY-GAMES.md).
 
-- [x] [**Story ab00bc-3.1**](./backlog/epic-ab00bc-0003-vocabulary-games/stories/STORY-ab00bc-0003.0001-STORY-VOCABULARY-GAMES.md): Story Vocabulary Games
-- [x] [**Story ab00bc-3.2**](./backlog/epic-ab00bc-0003-vocabulary-games/stories/STORY-ab00bc-0003.0002-STORY-LISTENING-CHALLENGE.md): Story Listening Challenge
-- [ ] [**Story ab00bc-3.3**](./backlog/epic-ab00bc-0003-vocabulary-games/stories/STORY-ab00bc-0003.0003-ORDERING-GAMES.md): Word Order & Scene Ordering Games
+- ✅ **Epic ab00bc-0003 complete** (3 Stories): [Epic plan](./backlog/epic-ab00bc-0003-vocabulary-games/EPIC-ab00bc-0003-VOCABULARY-GAMES.md)
 
 ## Epic ab00bc-0004 — Podcasts 🟨
 

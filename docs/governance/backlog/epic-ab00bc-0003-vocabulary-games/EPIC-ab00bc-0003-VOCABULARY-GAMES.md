@@ -2,13 +2,13 @@
 id: "EPIC-ab00bc-0003"
 title: "Vocabulary Games"
 type: "epic-plan"
-status: "in_progress"
+status: "completed"
 created: "2026-12-30"
 updated: "2027-01-01"
 surfaces:
   - ios
 stories_total: 3
-stories_done: 2
+stories_done: 3
 origin_workspace_id: "ab00bc"
 horizon: "now"
 ---
@@ -16,7 +16,7 @@ horizon: "now"
 # Epic ab00bc-3 — Vocabulary Games
 
 > **Category:** Master Backlog & Epic Execution Plan  
-> **Status:** 🟨 In Progress  
+> **Status:** ✅ Completed  
 > **Master Epic Backlog:** [`docs/governance/backlog/BACKLOG.md`](../BACKLOG.md)  
 > **Living Execution Tracker:** [`docs/governance/STATUS.md`](../../STATUS.md)  
 > **Stories Directory:** [`./stories/`](./stories/)
@@ -47,7 +47,7 @@ The planned Stories let learners play these games with vocabulary and audio from
 |---|---|---|---|
 | [`Story ab00bc-3.1`](./stories/STORY-ab00bc-0003.0001-STORY-VOCABULARY-GAMES.md) | Story Vocabulary Games | ✅ Completed | [`STORY-ab00bc-0003.0001`](./stories/STORY-ab00bc-0003.0001-STORY-VOCABULARY-GAMES.md) |
 | [`Story ab00bc-3.2`](./stories/STORY-ab00bc-0003.0002-STORY-LISTENING-CHALLENGE.md) | Story Listening Challenge | ✅ Completed | [`STORY-ab00bc-0003.0002`](./stories/STORY-ab00bc-0003.0002-STORY-LISTENING-CHALLENGE.md) |
-| [`Story ab00bc-3.3`](./stories/STORY-ab00bc-0003.0003-ORDERING-GAMES.md) | Word Order & Scene Ordering Games | 🟪 Close-out | [`STORY-ab00bc-0003.0003`](./stories/STORY-ab00bc-0003.0003-ORDERING-GAMES.md) |
+| [`Story ab00bc-3.3`](./stories/STORY-ab00bc-0003.0003-ORDERING-GAMES.md) | Word Order & Scene Ordering Games | ✅ Completed | [`STORY-ab00bc-0003.0003`](./stories/STORY-ab00bc-0003.0003-ORDERING-GAMES.md) |
 
 **Later work, not yet scaffolded**
 - **Curated game banks**: load `GameBankPayload` banks from LearnCI Studio's Game Content Forge (Epic f02a88-4) once a delivery path exists.
